@@ -4,36 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="开博第一篇：这座信号站是用来做什么的，以后会发送哪些信号。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="信号站 SIGNAL.BASE">
+  <meta property="og:title" content="初次连接 // HELLO WORLD · 信号站 SIGNAL.BASE">
+  <meta property="og:description" content="开博第一篇：这座信号站是用来做什么的，以后会发送哪些信号。">
+  <meta property="og:url" content="https://barley111.github.io/posts/hello-world.html">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0a0e13">
   <title>初次连接 // HELLO WORLD · 信号站 SIGNAL.BASE</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
   <script src="../assets/js/theme.js"></script>
   <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="../feed.xml">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body class="rail-page">
 
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="logo" href="../index.html">
-        <span class="logo-mark">▲</span>
-        <span class="logo-text">信号站<small>SIGNAL.BASE</small></span>
-      </a>
-      <nav class="nav-links">
-        <a class="active" href="../index.html"><span>首页</span></a>
-        <a href="../archive.html"><span>归档</span></a>
-        <a href="../schedule.html"><span>日程</span></a>
-        <a href="../countdown/index.html"><span>倒计时</span></a>
-        <a href="../life.html"><span>生活</span></a>
-        <a href="../about.html"><span>关于</span></a>
-        <a href="../feedback.html"><span>留言</span></a>
-        <a href="../links.html"><span>友链</span></a>
-        <a href="../games.html"><span>游戏</span></a>
-        <a href="https://github.com/Barley111" target="_blank" rel="noopener"><span>GITHUB ↗</span></a>
-      </nav>
-      <div class="nav-status"><span class="dot"></span>ONLINE</div>
-    </div>
-  </header>
+    <!-- ===== 顶部导航：菜单项在 assets/js/site-config.js 里配置，全站同步 ===== -->
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
 
   <!-- ===== 左侧导览（文章目录自动生成） ===== -->
   <aside class="rail" id="rail">
@@ -43,11 +31,11 @@
     </nav>
     <div class="rail-foot">
       <a href="../index.html">◂ 返回首页</a>
-      <span class="rail-ver">VER 1.1.0</span>
+      <span class="rail-ver">VER 1.4.0</span>
     </div>
   </aside>
   <div class="scrim" id="scrim"></div>
-  <button class="menu-fab" id="menuBtn">▤ MENU</button>
+  <button class="menu-fab" id="menuBtn">▤ 目录</button>
 
   <main>
     <article class="article narrow">
@@ -114,6 +102,9 @@
     </div>
   </footer>
 
+  <script src="../assets/js/site-config.js"></script>
+  <script src="../assets/js/site-nav.js"></script>
+  <script src="../assets/js/article.js"></script>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/comments.js"></script>
   <script src="../assets/js/bg-pokemon.js"></script>

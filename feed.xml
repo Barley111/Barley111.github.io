@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>信号站 SIGNAL.BASE</title>
+    <link>https://barley111.github.io/</link>
+    <description>一个接收并转播「热爱」的中继站——游戏、音乐、故事，以及一切值得折腾的事。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <item>
+      <title>来自深渊的信号 —— 信号站深夜观测记录</title>
+      <link>https://barley111.github.io/posts/cthulhu-signal.html</link>
+      <guid>https://barley111.github.io/posts/cthulhu-signal.html</guid>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 +0800</pubDate>
+      <description>0:39，频谱图上出现了一座不该存在的尖峰。本次观测附带克苏鲁神话入门包与 SAN 值保管指南。</description>
+    </item>
+    <item>
+      <title>信号站搭建记录 —— 一个人也能点亮一座基站</title>
+      <link>https://barley111.github.io/posts/build-log.html</link>
+      <guid>https://barley111.github.io/posts/build-log.html</guid>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0800</pubDate>
+      <description>零依赖、离线可写、随时可以搬上 GitHub Pages：这个博客是怎么从零搭起来的。</description>
+    </item>
+    <item>
+      <title>初次连接 // HELLO WORLD</title>
+      <link>https://barley111.github.io/posts/hello-world.html</link>
+      <guid>https://barley111.github.io/posts/hello-world.html</guid>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0800</pubDate>
+      <description>开博第一篇：这座信号站是用来做什么的，以后会发送哪些信号。</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="信号站标签索引 —— 按标签浏览全部文章。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="信号站 SIGNAL.BASE">
+  <meta property="og:title" content="标签索引 // TAGS · 信号站 SIGNAL.BASE">
+  <meta property="og:description" content="信号站标签索引 —— 按标签浏览全部文章。">
+  <meta property="og:url" content="https://barley111.github.io/tags.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0a0e13">
+  <title>标签索引 // TAGS · 信号站 SIGNAL.BASE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script src="assets/js/theme.js"></script>
+  <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ===== 顶部导航：菜单项在 assets/js/site-config.js 里配置，全站同步 ===== -->
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
+
+  <main>
+    <section class="article wrap">
+      <div class="article-head">
+        <div class="crumbs"><a href="index.html">HOME</a> / TAGS // 标签索引</div>
+        <h1>标签索引</h1>
+        <div class="article-meta">
+          <span>点击标签筛选文章 · 数据自动读取首页文章列表</span>
+        </div>
+      </div>
+
+      <div class="tag-cloud" id="tagCloud"></div>
+      <p class="tg-count" id="tagCount">正在接收标签数据…</p>
+      <div class="arch-list" id="tagList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 信号站 SIGNAL.BASE</span>
+      <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var cloud = document.getElementById("tagCloud");
+    var list = document.getElementById("tagList");
+    var countEl = document.getElementById("tagCount");
+    var items = [];
+    var active = "全部";
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) { n.className = cls; }
+      if (text != null) { n.textContent = text; }
+      return n;
+    }
+
+    function renderCloud() {
+      var map = {};
+      items.forEach(function (it) {
+        it.tags.forEach(function (t) { map[t] = (map[t] || 0) + 1; });
+      });
+      var tags = Object.keys(map).sort(function (a, b) { return map[b] - map[a] || a.localeCompare(b, "zh"); });
+      cloud.innerHTML = "";
+
+      var all = el("button", "tg-btn" + (active === "全部" ? " on" : ""));
+      all.type = "button";
+      all.appendChild(document.createTextNode("全部"));
+      all.appendChild(el("b", null, String(items.length)));
+      all.addEventListener("click", function () { active = "全部"; renderCloud(); renderList(); });
+      cloud.appendChild(all);
+
+      tags.forEach(function (t) {
+        var b = el("button", "tg-btn" + (active === t ? " on" : ""));
+        b.type = "button";
+        b.appendChild(document.createTextNode(t));
+        b.appendChild(el("b", null, String(map[t])));
+        b.addEventListener("click", function () { active = t; renderCloud(); renderList(); });
+        cloud.appendChild(b);
+      });
+    }
+
+    function renderList() {
+      var shown = items.filter(function (it) {
+        return active === "全部" || it.tags.indexOf(active) > -1;
+      });
+      list.innerHTML = "";
+      countEl.textContent = active === "全部"
+        ? "> 共 " + items.length + " 篇信号，覆盖 " + (cloud.children.length - 1) + " 个标签"
+        : "> 标签「" + active + "」下共 " + shown.length + " 篇信号";
+
+      if (!shown.length) {
+        list.appendChild(el("div", "sc-empty", "> 这个标签下还没有信号_"));
+        return;
+      }
+      shown.forEach(function (it) {
+        var a = el("a", "arch-item");
+        a.href = it.href;
+        a.appendChild(el("span", "arch-date", it.date));
+        a.appendChild(el("h3", null, it.title));
+        var wrap = el("span", "arch-tags-in");
+        it.tags.forEach(function (t) { wrap.appendChild(el("span", "tag", t)); });
+        a.appendChild(wrap);
+        list.appendChild(a);
+      });
+    }
+
+    fetch("index.html", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) { throw new Error("http " + r.status); } return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        Array.prototype.forEach.call(doc.querySelectorAll(".post-card:not(.placeholder)"), function (card) {
+          var href = card.getAttribute("href");
+          var h = card.querySelector("h3");
+          if (!href || !h) { return; }
+          var tags = [];
+          Array.prototype.forEach.call(card.querySelectorAll(".tag"), function (t) { tags.push(t.textContent.trim()); });
+          items.push({
+            href: href,
+            title: h.textContent.trim(),
+            date: (card.querySelector(".date") || {}).textContent || "",
+            tags: tags
+          });
+        });
+        items.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+        renderCloud();
+        renderList();
+      })
+      .catch(function () {
+        countEl.textContent = "> 标签索引读取失败：请通过本地服务器或线上地址访问，不要直接双击打开本页_";
+      });
+  })();
+  </script>
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/site-nav.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bg-pokemon.js"></script>
+</body>
+</html>

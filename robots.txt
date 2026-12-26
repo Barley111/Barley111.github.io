@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /assets/js/admin.js
+Disallow: /assets/js/admin-auth.js
+Disallow: /assets/js/admin-config.js
+
+Sitemap: https://barley111.github.io/sitemap.xml

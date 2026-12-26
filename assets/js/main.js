@@ -43,6 +43,24 @@
     el.textContent = String(count).padStart(2, "0");
   });
 
+  /* ---------- HUD：随机抽一篇（文章多于 1 篇才出现） ---------- */
+  var hud = document.querySelector(".hud");
+  var postCards = document.querySelectorAll(".post-card:not(.placeholder)");
+  if (hud && postCards.length > 1 && !hud.querySelector(".hud-random")) {
+    var dice = document.createElement("a");
+    dice.className = "hud-chip hud-random";
+    dice.href = "#";
+    dice.title = "随便点开一篇旧信号";
+    dice.innerHTML = "<span>RANDOM</span><b>随机一篇</b>";
+    dice.addEventListener("click", function (e) {
+      e.preventDefault();
+      var pick = postCards[Math.floor(Math.random() * postCards.length)];
+      var href = pick.getAttribute("href");
+      if (href) { location.href = href; }
+    });
+    hud.appendChild(dice);
+  }
+
   /* ---------- 滚动显现 ---------- */
   if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 站点地图：新增页面后在这里补一条 <url> 即可（提交给搜索引擎用） -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://barley111.github.io/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://barley111.github.io/archive.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://barley111.github.io/tags.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://barley111.github.io/life.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://barley111.github.io/games.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://barley111.github.io/schedule.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://barley111.github.io/about.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://barley111.github.io/feedback.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://barley111.github.io/links.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://barley111.github.io/countdown/</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
+  <url><loc>https://barley111.github.io/posts/cthulhu-signal.html</loc><lastmod>2026-11-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://barley111.github.io/posts/build-log.html</loc><lastmod>2026-11-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://barley111.github.io/posts/hello-world.html</loc><lastmod>2026-11-11</lastmod><priority>0.6</priority></url>
+</urlset>
