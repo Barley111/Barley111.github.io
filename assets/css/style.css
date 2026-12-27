@@ -2243,3 +2243,19 @@ a.sr-chip { text-decoration: none; }
 .his-sort { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); display: inline-flex; align-items: center; gap: 6px; }
 [data-theme="moe"] .his-chip.on { color: #fff; border-color: #ff6fa5; background: #ff6fa5; }
 @media print { .his-filter { display: none; } }
+
+/* ===== 游戏档案页内跳转（v1.8.6） ===== */
+.gm-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; }
+.gm-jump a {
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color .18s, border-color .18s, background .18s;
+}
+.gm-jump a:hover { color: var(--teal); border-color: var(--teal); background: rgba(57, 197, 187, .08); }
+[data-theme="moe"] .gm-jump a:hover { color: #e0518c; border-color: #ff6fa5; background: #fff2f8; }
+@media print { .gm-jump { display: none; } }
