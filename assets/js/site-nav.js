@@ -556,18 +556,55 @@
       railFoot.appendChild(el("span", "rail-ver", "VER " + (CFG.version || "1.0.0")));
     }
 
-    /* 页脚：站名与版本统一由配置生成 */
+    /* 页脚：站名、站内地图、订阅入口，全部由配置生成 */
     var fi = document.querySelector(".footer-inner");
     if (fi && !fi.dataset.rendered) {
       var year = new Date().getFullYear();
       fi.innerHTML = "";
-      fi.appendChild(el("span", null, "© " + year + " " + (CFG.name || "") + " " + (CFG.en || "")));
-      fi.appendChild(el("span", null, CFG.footer || ""));
-      /* 订阅入口：RSS 阅读器直接吃 feed.xml，人点开也能看懂 */
-      var rss = el("a", "footer-rss", "◎ RSS 订阅");
+
+      var top = el("div", "f-top");
+
+      var brand = el("div", "f-brand");
+      var bn = el("div", "fb-name");
+      bn.appendChild(el("b", null, CFG.name || ""));
+      bn.appendChild(el("span", null, CFG.en || ""));
+      brand.appendChild(bn);
+      brand.appendChild(el("p", "fb-tag", CFG.tagline || ""));
+
+      var col1 = el("div", "f-col");
+      col1.appendChild(el("h4", null, "站内 / SITEMAP"));
+      [["全部文章", "index.html#posts"], ["站内归档", "archive.html"], ["标签索引", "tags.html"],
+       ["数据看板", "stats.html"], ["关于本站", "about.html"]].forEach(function (p) {
+        var a = el("a", null, p[0]);
+        a.href = BASE + p[1];
+        col1.appendChild(a);
+      });
+
+      var col2 = el("div", "f-col");
+      col2.appendChild(el("h4", null, "订阅 / FOLLOW"));
+      var rss = el("a", "f-rss", "◎ RSS 订阅");
       rss.href = BASE + "feed.xml";
       rss.title = "复制网址到任意 RSS 阅读器即可订阅本站";
-      fi.appendChild(rss);
+      col2.appendChild(rss);
+      var gh = el("a", null, "⌥ GitHub 仓库");
+      gh.href = CFG.github || "#";
+      gh.target = "_blank";
+      gh.rel = "noopener";
+      col2.appendChild(gh);
+      var mail = el("a", null, "✉ 留言板");
+      mail.href = BASE + "feedback.html";
+      col2.appendChild(mail);
+
+      top.appendChild(brand);
+      top.appendChild(col1);
+      top.appendChild(col2);
+      fi.appendChild(top);
+
+      var bottom = el("div", "f-bottom");
+      bottom.appendChild(el("span", null, "© " + year + " " + (CFG.name || "") + " " + (CFG.en || "")));
+      bottom.appendChild(el("span", null, CFG.footer || ""));
+      bottom.appendChild(el("span", "f-ver", "VER " + (CFG.version || "1.0.0")));
+      fi.appendChild(bottom);
       fi.dataset.rendered = "1";
     }
 

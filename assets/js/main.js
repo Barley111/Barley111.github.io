@@ -111,6 +111,21 @@
     hud.appendChild(dice);
   }
 
+  /* ---------- 卡片角标：这篇上次读到百分之几（本机记录，没有就不显示） ---------- */
+  Array.prototype.forEach.call(postCards, function (card) {
+    var href = card.getAttribute("href");
+    if (!href || card.querySelector(".pc-read")) { return; }
+    var path;
+    try { path = new URL(href, location.href).pathname; } catch (e) { return; }
+    var pct = 0;
+    try { pct = parseInt(localStorage.getItem("signal-read:" + path) || "0", 10) || 0; } catch (e) { }
+    if (pct < 8) { return; }
+    var tag = document.createElement("span");
+    tag.className = "pc-read" + (pct > 93 ? " done" : "");
+    tag.textContent = pct > 93 ? "已读完" : "读到 " + pct + "%";
+    card.appendChild(tag);
+  });
+
   /* ---------- 滚动显现 ---------- */
   if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {

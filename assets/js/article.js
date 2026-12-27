@@ -446,6 +446,46 @@
     });
   }
 
+  /* ---------- 9. 读到哪儿了：滚动位置存本机，下次打开问一句「继续读」 ---------- */
+  function readMemory() {
+    var key = "signal-read:" + location.pathname;
+    var docH = function () {
+      return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
+    var pctNow = function () { return Math.min(100, Math.round((window.scrollY / docH()) * 100)); };
+    var lastSave = 0;
+    window.addEventListener("scroll", function () {
+      var t = Date.now();
+      if (t - lastSave < 700) { return; }
+      lastSave = t;
+      try { localStorage.setItem(key, String(pctNow())); } catch (e) { }
+    }, { passive: true });
+
+    var saved = 0;
+    try { saved = parseInt(localStorage.getItem(key) || "0", 10) || 0; } catch (e) { }
+    if (saved < 8 || saved > 93) { return; }
+
+    var tip = el("div", "resume-tip");
+    tip.innerHTML = '<span class="rt-t">上次读到 <b>' + saved + '%</b></span>';
+    var go = el("button", "rt-go", "继续读");
+    go.type = "button";
+    go.addEventListener("click", function () {
+      window.scrollTo({ top: Math.round(docH() * (saved / 100)), behavior: "smooth" });
+      tip.remove();
+    });
+    var x = el("button", "rt-x", "✕");
+    x.type = "button";
+    x.title = "关掉（也会清掉这条记录）";
+    x.addEventListener("click", function () {
+      try { localStorage.removeItem(key); } catch (e) { }
+      tip.remove();
+    });
+    tip.appendChild(go);
+    tip.appendChild(x);
+    document.body.appendChild(tip);
+    setTimeout(function () { tip.classList.add("show"); }, 400);
+  }
+
   buildPostNav();
   enhanceCode();
   enhanceImages();
@@ -454,5 +494,6 @@
   maybeMath();
   linkTags();
   comments();
+  readMemory();
   window.addEventListener("load", anchors);
 })();
