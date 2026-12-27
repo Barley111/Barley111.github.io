@@ -439,4 +439,58 @@
       }
     });
   });
+
+  /* ---------- 项目区：按状态筛卡片（数量从卡片自己数，不写死，v1.7.9） ---------- */
+  (function () {
+    var sec = document.getElementById("projects");
+    if (!sec) { return; }
+    var grid = sec.querySelector(".proj-grid");
+    var cards = Array.prototype.slice.call(sec.querySelectorAll(".proj-card"));
+    if (!grid || cards.length < 3) { return; }
+
+    var defs = [], map = {};
+    cards.forEach(function (c) {
+      var st = c.querySelector(".proj-status");
+      var key = st ? (st.getAttribute("data-s") || "other") : "other";
+      var label = st ? st.textContent.trim() : "其他";
+      if (!map[key]) { map[key] = { key: key, label: label, n: 0 }; defs.push(map[key]); }
+      map[key].n++;
+    });
+    if (defs.length < 2) { return; }
+
+    var bar = document.createElement("div");
+    bar.className = "proj-filter";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "按状态筛选项目");
+
+    var cur = "all";
+    var chips = [];
+    function chip(key, label, n) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pf-chip" + (key === cur ? " on" : "");
+      b.textContent = label + " " + n;
+      b.setAttribute("data-key", key);
+      b.addEventListener("click", function () {
+        cur = key;
+        chips.forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-key") === key); });
+        cards.forEach(function (c) {
+          var st = c.querySelector(".proj-status");
+          var k = st ? (st.getAttribute("data-s") || "other") : "other";
+          c.classList.toggle("pf-off", key !== "all" && k !== key);
+        });
+        if (window.SIGNAL_TOAST && key !== "all") {
+          var d = map[key];
+          window.SIGNAL_TOAST("只看" + (d ? d.label : "") + " · " + (d ? d.n : 0) + " 个");
+        }
+      });
+      chips.push(b);
+      bar.appendChild(b);
+    }
+    chip("all", "全部", cards.length);
+    defs.forEach(function (d) { chip(d.key, d.label, d.n); });
+
+    grid.parentNode.insertBefore(bar, grid);
+    document.documentElement.classList.add("has-pf");
+  })();
 })();

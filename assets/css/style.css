@@ -2170,3 +2170,23 @@ a.sr-chip { text-decoration: none; }
 /* ===== 锚点统一避让吸顶导航（v1.7.8） ===== */
 :target, [id]:not(html):not(body) { scroll-margin-top: 86px; }
 @media print { :target { scroll-margin-top: 0; } }
+
+/* ===== 项目区状态筛选（v1.7.9） ===== */
+.proj-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.pf-chip {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: color .18s, border-color .18s, background .18s;
+}
+.pf-chip:hover { color: var(--text); border-color: var(--line-bright); }
+.pf-chip.on { color: #0a0e13; border-color: var(--teal); background: var(--teal); }
+[data-theme="moe"] .pf-chip.on { color: #fff; border-color: #ff6fa5; background: #ff6fa5; }
+.proj-card.pf-off { display: none; }
+@media print { .proj-filter { display: none; } .proj-card.pf-off { display: block; } }
