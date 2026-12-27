@@ -65,7 +65,7 @@ window.SITE = {
     categoryId: ""
   },
   notice: {
-    text: "v1.6.10 已上线：稍后读书架 / 更新日志 / 离线兜底页 / 下拉菜单键盘操作",
+    text: "站内更新：稍后读书架 / 更新日志 / 全文搜索 / 正文提示框组件",
     link: "changelog.html",
     linkText: "看更新 ▸"
   },
