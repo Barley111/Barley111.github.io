@@ -533,6 +533,22 @@
     });
     box.appendChild(list);
 
+    /* 滚动到哪一节，目录里就点亮哪一条 */
+    if ("IntersectionObserver" in window) {
+      var map = {};
+      Array.prototype.forEach.call(list.querySelectorAll("a"), function (a) {
+        map[a.getAttribute("href").slice(1)] = a;
+      });
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting || !map[en.target.id]) { return; }
+          Array.prototype.forEach.call(list.querySelectorAll("a"), function (a) { a.classList.remove("cur"); });
+          map[en.target.id].classList.add("cur");
+        });
+      }, { rootMargin: "-15% 0px -70% 0px", threshold: 0 });
+      Array.prototype.forEach.call(hs, function (h) { if (h.id) { spy.observe(h); } });
+    }
+
     body.insertBefore(box, body.firstElementChild || null);
   }
 

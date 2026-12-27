@@ -11,7 +11,7 @@ window.SITE = {
   en: "SIGNAL.BASE",
   mark: "▲",
   tagline: "一个接收并转播「热爱」的中继站",
-  version: "1.6.10",
+  version: "1.7.0",
   github: "https://github.com/Barley111",
   footer: "POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES",
 
@@ -64,11 +64,11 @@ window.SITE = {
     category: "Announcements",
     categoryId: ""
   },
-  // notice: {
-  //   text: "v1.5 已上线：归档分页 / 图片灯箱 / 公式 / 离线可读",
-  //   link: "posts/build-log.html",
-  //   linkText: "看更新 ▸"
-  // },
+  notice: {
+    text: "v1.6.10 已上线：稍后读书架 / 更新日志 / 离线兜底页 / 下拉菜单键盘操作",
+    link: "changelog.html",
+    linkText: "看更新 ▸"
+  },
 
   /* ---------- 左侧导览栏底部的快捷入口 ---------- */
   railFoot: [

@@ -313,6 +313,21 @@
     });
     card.appendChild(btn);
     sync();
+
+    /* 新信号角标：14 天内发的标 NEW，过期的自然消失，不用手动删 */
+    if (dateEl) {
+      var dm = /(\d{4})-(\d{2})-(\d{2})/.exec(dateEl.textContent || "");
+      if (dm) {
+        var pub = new Date(+dm[1], +dm[2] - 1, +dm[3]);
+        var days = Math.floor((Date.now() - pub.getTime()) / 86400000);
+        if (days >= 0 && days <= 14) {
+          var nb = document.createElement("span");
+          nb.className = "pc-new";
+          nb.textContent = days === 0 ? "NEW · 今天" : "NEW · " + days + " 天前";
+          card.appendChild(nb);
+        }
+      }
+    }
   });
 
   /* 首页 HUD 里补一格「书架」：有存货才显示数量，点了就去 shelf.html */

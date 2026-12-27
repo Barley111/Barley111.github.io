@@ -1980,3 +1980,11 @@ html[data-theme="moe"] .nav { border-bottom-color: #ffd3e4; }
 .tag-cloud .tg-btn.tg-lv2 { font-size: 14px; padding: 7px 13px; }
 .tag-cloud .tg-btn.tg-lv3 { font-size: 15.5px; padding: 8px 16px; border-color: var(--teal-soft); color: var(--text-bright); }
 .tag-cloud .tg-btn.tg-lv3 b { color: var(--teal); }
+
+
+/* ---------- 卡片 NEW 角标 ---------- */
+.post-card .pc-new { position: absolute; right: 14px; bottom: 14px; font: 9.5px/1 var(--mono); letter-spacing: 0.14em; color: #0a0e13; background: var(--teal); padding: 4px 7px; }
+[data-theme="moe"] .post-card .pc-new { border-radius: 999px; background: #ff9cc4; color: #fff; }
+@media (max-width: 640px) { .post-card .pc-new { bottom: 10px; right: 10px; font-size: 9px; } }
+.art-toc .toc-list a.cur { color: var(--teal); font-weight: 600; }
+.art-toc .toc-list a.cur::before { content: "▸ "; }
