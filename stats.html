@@ -146,6 +146,26 @@
         grid.appendChild(card("平均篇距", items.length > 1 ? daysPerPost.toFixed(1) + " 天" : "—", "一篇 / N 天"));
         grid.appendChild(card("最新更新", items.length ? items[0].date : "—", items.length ? items[0].title.slice(0, 10) : ""));
 
+        /* 本机阅读数据：读过几篇、平均进度，点整块去阅读足迹（v1.8.2） */
+        var readN = 0, readSum = 0;
+        try {
+          for (var ri = 0; ri < localStorage.length; ri++) {
+            var rk = localStorage.key(ri);
+            if (!rk || rk.indexOf("signal-read:") !== 0) { continue; }
+            var rp = parseInt(localStorage.getItem(rk) || "0", 10) || 0;
+            if (rp <= 0) { continue; }
+            readN++;
+            readSum += Math.min(100, rp);
+          }
+        } catch (e) { readN = 0; }
+        if (readN) {
+          var readCard = card("我读过的", readN + " 篇", "平均 " + Math.round(readSum / readN) + "% · 看阅读足迹");
+          readCard.style.cursor = "pointer";
+          readCard.title = "打开阅读足迹";
+          readCard.addEventListener("click", function () { location.href = "history.html"; });
+          grid.appendChild(readCard);
+        }
+
         /* 年度柱状 */
         yearBars.innerHTML = "";
         var ys = Object.keys(years).sort();
