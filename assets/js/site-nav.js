@@ -482,6 +482,9 @@
     if (!searchLayer) { return; }
     searchLayer.hidden = true;
     document.body.classList.remove("searching");
+    /* 焦点还给触发按钮，键盘用户不会掉到页面顶部（v1.8.4） */
+    var op = document.querySelector("[data-open-search]");
+    if (op && op.focus) { try { op.focus({ preventScroll: true }); } catch (e) { } }
   }
 
   /* 最近搜过的词（只存在本机，最多 4 条） */
@@ -839,7 +842,8 @@
     p: GO_PREFIX + "index.html#projects",
     b: GO_PREFIX + "shelf.html",
     c: GO_PREFIX + "changelog.html",
-    d: GO_PREFIX + "schedule.html"
+    d: GO_PREFIX + "schedule.html",
+    y: GO_PREFIX + "history.html"
   };
 
   function build() {
@@ -855,7 +859,7 @@
       '<ul class="keys-list">' +
       '<li><kbd>/</kbd><kbd>Ctrl</kbd>+<kbd>K</kbd><span>打开站内搜索</span></li>' +
       '<li><kbd>T</kbd><span>主题循环：终端 → 萌二 → 跟随系统</span></li>' +
-      '<li><kbd>G</kbd><kbd>H</kbd><span>两键跳转：G 后接 H 首页 / A 归档 / S 统计 / T 标签 / L 生活 / N 友链 / M 留言 / G 游戏 / B 书架 / C 日志 / D 日程</span></li>' +
+      '<li><kbd>G</kbd><kbd>H</kbd><span>两键跳转：G 后接 H 首页 / A 归档 / S 统计 / T 标签 / L 生活 / N 友链 / M 留言 / G 游戏 / B 书架 / C 日志 / D 日程 / Y 阅读足迹</span></li>' +
       '<li><kbd>?</kbd><span>打开这份说明</span></li>' +
       '<li><kbd>Esc</kbd><span>关掉搜索 / 灯箱 / 本面板</span></li>' +
       '<li><kbd>←</kbd><kbd>→</kbd><span>文章页：上一篇 / 下一篇；图片灯箱里：翻图</span></li>' +
