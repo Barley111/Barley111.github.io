@@ -1767,3 +1767,13 @@ html[data-theme="moe"] .nav { border-bottom-color: #ffd3e4; }
   .hud { margin-bottom: 28px; }
   .hud-chip { font-size: 11px; padding: 8px 12px; }
 }
+
+/* ---------- 页脚 RSS 入口（v1.40） ---------- */
+.footer-rss {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em;
+  color: var(--teal); text-decoration: none; border: 1px solid var(--teal-soft);
+  padding: 3px 9px; margin-left: auto;
+}
+.footer-rss:hover { background: rgba(57, 197, 187, .1); }
+[data-theme="moe"] .footer-rss { color: #d9648c; border-color: #ffd3e4; }
+[data-theme="moe"] .footer-rss:hover { background: #fff0f6; }

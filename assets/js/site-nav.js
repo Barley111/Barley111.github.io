@@ -533,6 +533,11 @@
       fi.innerHTML = "";
       fi.appendChild(el("span", null, "© " + year + " " + (CFG.name || "") + " " + (CFG.en || "")));
       fi.appendChild(el("span", null, CFG.footer || ""));
+      /* 订阅入口：RSS 阅读器直接吃 feed.xml，人点开也能看懂 */
+      var rss = el("a", "footer-rss", "◎ RSS 订阅");
+      rss.href = BASE + "feed.xml";
+      rss.title = "复制网址到任意 RSS 阅读器即可订阅本站";
+      fi.appendChild(rss);
       fi.dataset.rendered = "1";
     }
 
