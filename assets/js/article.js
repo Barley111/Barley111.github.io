@@ -482,7 +482,10 @@
       var t = Date.now();
       if (t - lastSave < 700) { return; }
       lastSave = t;
-      try { localStorage.setItem(key, String(pctNow())); } catch (e) { }
+      try {
+        localStorage.setItem(key, String(pctNow()));
+        localStorage.setItem("signal-read-at:" + location.pathname, String(Date.now()));
+      } catch (e) { }
     }, { passive: true });
 
     var saved = 0;

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="阅读足迹 —— 这台浏览器里读过哪些信号、各读到百分之几，只在本地，随时清空。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="信号站 SIGNAL.BASE">
+  <meta property="og:title" content="阅读足迹 // HISTORY · 信号站 SIGNAL.BASE">
+  <meta property="og:description" content="阅读足迹 —— 读过哪些信号、各读到百分之几。">
+  <meta property="og:url" content="https://barley111.github.io/history.html">
+  <link rel="canonical" href="https://barley111.github.io/history.html">
+  <meta property="og:image" content="https://barley111.github.io/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0e13">
+  <title>阅读足迹 // HISTORY · 信号站 SIGNAL.BASE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/theme.js"></script>
+  <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
+
+  <main id="main">
+    <section class="article narrow">
+      <div class="article-head">
+        <div class="crumbs"><a href="index.html">HOME</a> / HISTORY // 阅读足迹</div>
+        <h1>阅读足迹</h1>
+        <div class="article-meta">
+          <span>HISTORY.LOCAL</span>
+          <span class="date">读到哪儿了 · 只在本机</span>
+        </div>
+      </div>
+
+      <p class="fb-note reveal">每篇文章往下滚，进度就记在这台浏览器里（localStorage）。这里把它们按最近读过排开，进度条没满的点一下就能接着读。和书架一样：不上传、不同步，清缓存就清空。</p>
+
+      <div class="arch-stats reveal" id="hisStats"></div>
+
+      <section class="comments-block reveal" style="margin-top: 26px;">
+        <div class="sec-head">
+          <h2>读过的信号</h2>
+          <span class="mono-tag">HISTORY.LIST</span>
+          <span class="rule"></span>
+          <button class="shelf-clear" id="hisClear" type="button">清空足迹</button>
+        </div>
+        <div class="arch-list" id="hisList">
+          <div class="sc-empty">&gt; 正在读取本机阅读记录……</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 信号站 SIGNAL.BASE</span>
+      <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/site-nav.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bg-pokemon.js"></script>
+  <script src="assets/js/seo.js" defer></script>
+  <script>
+  (function () {
+    "use strict";
+    var P_PCT = "signal-read:";
+    var P_AT = "signal-read-at:";
+    var listBox = document.getElementById("hisList");
+    var statsBox = document.getElementById("hisStats");
+    var clearBtn = document.getElementById("hisClear");
+
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) { e.className = cls; }
+      if (text != null) { e.textContent = text; }
+      return e;
+    }
+    function ago(ts) {
+      if (!ts) { return "时间未知"; }
+      var d = Math.floor((Date.now() - ts) / 1000);
+      if (d < 60) { return "刚刚"; }
+      if (d < 3600) { return Math.floor(d / 60) + " 分钟前"; }
+      if (d < 86400) { return Math.floor(d / 3600) + " 小时前"; }
+      if (d < 86400 * 30) { return Math.floor(d / 86400) + " 天前"; }
+      var dt = new Date(ts);
+      return dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2);
+    }
+    function collect() {
+      var out = [];
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (!k || k.indexOf(P_PCT) !== 0) { continue; }
+          var path = k.slice(P_PCT.length);
+          var pct = parseInt(localStorage.getItem(k) || "0", 10) || 0;
+          var at = parseInt(localStorage.getItem(P_AT + path) || "0", 10) || 0;
+          if (!path || pct <= 0) { continue; }
+          out.push({ path: path, pct: Math.min(100, pct), at: at });
+        }
+      } catch (e) { }
+      return out;
+    }
+    function drawStats(rows) {
+      if (!statsBox) { return; }
+      statsBox.textContent = "";
+      var sum = 0, done = 0, latest = 0;
+      rows.forEach(function (r) {
+        sum += r.pct;
+        if (r.pct >= 93) { done++; }
+        if (r.at > latest) { latest = r.at; }
+      });
+      var cells = [
+        ["READ", rows.length + " 篇", "这台浏览器里打开过的文章"],
+        ["AVG", rows.length ? Math.round(sum / rows.length) + "%" : "—", "平均阅读进度"],
+        ["FINISH", done + " 篇", "读到 93% 以上算读完"],
+        ["LATEST", rows.length ? ago(latest) : "—", "最近一次阅读"]
+      ];
+      cells.forEach(function (c) {
+        var cell = el("div", "arch-stat");
+        cell.appendChild(el("span", "as-k", c[0]));
+        cell.appendChild(el("b", "as-v", c[1]));
+        cell.appendChild(el("em", "as-d", c[2]));
+        statsBox.appendChild(cell);
+      });
+      if (clearBtn) { clearBtn.disabled = !rows.length; }
+    }
+    function render() {
+      var rows = collect().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+      drawStats(rows);
+      listBox.textContent = "";
+      if (!rows.length) {
+        var empty = el("div", "sc-empty");
+        empty.appendChild(document.createTextNode("> 还没有阅读记录。去 "));
+        var a = el("a", null, "首页");
+        a.href = "index.html";
+        empty.appendChild(a);
+        empty.appendChild(document.createTextNode(" 随便点开一篇，往下滚一屏就有了_"));
+        listBox.appendChild(empty);
+        return;
+      }
+      /* 用首页卡片补齐标题与标签：title / tags 都在 .post-card 里 */
+      fetch("index.html", { cache: "no-store" })
+        .then(function (r) { return r.text(); })
+        .then(function (html) {
+          var hub = {};
+          try {
+            var doc = new DOMParser().parseFromString(html, "text/html");
+            Array.prototype.forEach.call(doc.querySelectorAll(".post-card:not(.placeholder)"), function (card) {
+              /* 首页每张卡片本身就是一条 a.post-card，href 直接挂在卡片上 */
+              var href = card.getAttribute("href");
+              if (!href) {
+                var lk = card.querySelector("a[href]");
+                href = lk ? lk.getAttribute("href") : "";
+              }
+              if (!href) { return; }
+              var t = card.querySelector(".pc-title, h2, h3");
+              hub[href.replace(/^.*\//, "")] = {
+                title: t ? t.textContent.trim() : href,
+                tags: Array.prototype.map.call(card.querySelectorAll(".tag"), function (x) { return x.textContent.trim(); })
+              };
+            });
+          } catch (e) { }
+          rows.forEach(function (r) { r.href = r.path.replace(/^.*\//, ""); r.meta = hub[r.href] || null; });
+          paint(rows);
+        })
+        .catch(function () {
+          rows.forEach(function (r) { r.href = r.path.replace(/^.*\//, ""); });
+          paint(rows);
+        });
+    }
+    function paint(rows) {
+      rows.forEach(function (r) {
+        var row = el("div", "arch-item his-row");
+        var a = el("a", "his-link");
+        a.href = r.href;
+        var top = el("div", "his-top");
+        top.appendChild(el("h3", null, r.meta ? r.meta.title : r.href));
+        top.appendChild(el("span", "his-pct", r.pct + "%"));
+        a.appendChild(top);
+
+        var bar = el("div", "his-bar");
+        var fill = el("i", "his-fill");
+        fill.style.width = r.pct + "%";
+        if (r.pct >= 93) { fill.classList.add("done"); }
+        bar.appendChild(fill);
+        a.appendChild(bar);
+
+        var meta = el("div", "his-meta");
+        meta.appendChild(el("span", null, ago(r.at) + " · 读到 " + r.pct + "%" + (r.pct >= 93 ? "（已读完）" : "")));
+        var wrap = el("span", "arch-tags-in");
+        ((r.meta && r.meta.tags) || []).forEach(function (t) { wrap.appendChild(el("span", "tag", t)); });
+        meta.appendChild(wrap);
+        a.appendChild(meta);
+        row.appendChild(a);
+
+        var del = el("button", "shelf-del", "✕");
+        del.type = "button";
+        del.title = "从足迹里删掉这条";
+        del.addEventListener("click", function () {
+          try {
+            localStorage.removeItem(P_PCT + r.path);
+            localStorage.removeItem(P_AT + r.path);
+          } catch (e) { }
+          render();
+          if (window.SIGNAL_TOAST) { window.SIGNAL_TOAST("已删掉这条足迹"); }
+        });
+        row.appendChild(del);
+        listBox.appendChild(row);
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        var rows = collect();
+        if (!rows.length) { return; }
+        rows.forEach(function (r) {
+          try {
+            localStorage.removeItem(P_PCT + r.path);
+            localStorage.removeItem(P_AT + r.path);
+          } catch (e) { }
+        });
+        render();
+        if (window.SIGNAL_TOAST) { window.SIGNAL_TOAST("足迹已清空"); }
+      });
+    }
+
+    render();
+  })();
+  </script>
+</body>
+</html>

@@ -2095,3 +2095,15 @@ a.sr-chip { text-decoration: none; }
 .nav.nav-up { transform: translateY(-102%); }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 @media print { .nav.nav-up { transform: none; } }
+
+/* ===== 阅读足迹页（v1.7.6） ===== */
+.his-row { display: flex; align-items: flex-start; gap: 10px; }
+.his-link { flex: 1; min-width: 0; text-decoration: none; color: inherit; display: block; }
+.his-top { display: flex; align-items: baseline; gap: 10px; }
+.his-top h3 { margin: 0; font-size: 16px; line-height: 1.4; }
+.his-pct { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--accent); white-space: nowrap; }
+.his-bar { position: relative; height: 4px; margin: 8px 0 6px; border-radius: 4px; background: color-mix(in srgb, var(--line) 70%, transparent); overflow: hidden; }
+.his-fill { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #7dd3fc)); }
+.his-fill.done { background: linear-gradient(90deg, #34d399, #a7f3d0); }
+.his-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
+.his-meta .arch-tags-in { margin: 0; }

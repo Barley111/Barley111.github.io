@@ -10,6 +10,7 @@ var CORE = [
   "tags.html",
   "stats.html",
   "shelf.html",
+  "history.html",
   "changelog.html",
   "links.html",
   "about.html",

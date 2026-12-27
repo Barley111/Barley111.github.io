@@ -26,6 +26,7 @@ window.SITE = {
         { label: "标签索引", en: "TAGS", href: "tags.html", desc: "点标签看同一主题的文章" },
         { label: "数据看板", en: "STATS", href: "stats.html", desc: "篇数、字数、年度节奏一次看" },
         { label: "稍后读", en: "SHELF", href: "shelf.html", desc: "存起来晚点看的信号（本机）" },
+        { label: "阅读足迹", en: "HISTORY", href: "history.html", desc: "读过哪些、各读到百分之几" },
         { label: "更新日志", en: "CHANGELOG", href: "changelog.html", desc: "站点每次改了什么" },
         { label: "项目展示", en: "PROJECTS", href: "index.html#projects", desc: "正在折腾的东西" },
         { label: "信号歌单", en: "PLAYLIST", href: "index.html#music", desc: "近期循环的曲子" }
@@ -77,6 +78,7 @@ window.SITE = {
     { label: "归档 ARCHIVE", href: "archive.html" },
     { label: "统计 STATS", href: "stats.html" },
     { label: "稍后读 SHELF", href: "shelf.html" },
+    { label: "阅读足迹 HISTORY", href: "history.html" },
     { label: "更新日志 LOG", href: "changelog.html" },
     { label: "日程 SCHEDULE", href: "schedule.html" },
     { label: "倒计时 COUNTDOWN", href: "countdown/index.html" },
