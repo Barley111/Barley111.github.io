@@ -1974,3 +1974,9 @@ html[data-theme="moe"] .nav { border-bottom-color: #ffd3e4; }
 [data-theme="moe"] .log-ver { color: #e0568b; }
 [data-theme="moe"] .log-item h2 { color: #463742; }
 @media (max-width: 640px) { .log-item { padding: 14px 16px; } .log-item h2 { font-size: 16px; } .log-tag { margin-left: 0; } }
+
+
+/* ---------- 标签云分级（按文章数） ---------- */
+.tag-cloud .tg-btn.tg-lv2 { font-size: 14px; padding: 7px 13px; }
+.tag-cloud .tg-btn.tg-lv3 { font-size: 15.5px; padding: 8px 16px; border-color: var(--teal-soft); color: var(--text-bright); }
+.tag-cloud .tg-btn.tg-lv3 b { color: var(--teal); }

@@ -91,8 +91,10 @@
       all.addEventListener("click", function () { pick("全部"); });
       cloud.appendChild(all);
 
-      tags.forEach(function (t) {
-        var b = el("button", "tg-btn" + (active === t ? " on" : ""));
+      /* 标签按文章数从多到少排，数量越多字越大（1 篇常规 / 2 篇放大 / 3 篇以上最显眼） */
+      tags.slice().sort(function (a, b) { return (map[b] - map[a]) || a.localeCompare(b); }).forEach(function (t) {
+        var lvl = map[t] >= 3 ? 3 : (map[t] === 2 ? 2 : 1);
+        var b = el("button", "tg-btn tg-lv" + lvl + (active === t ? " on" : ""));
         b.type = "button";
         b.appendChild(document.createTextNode(t));
         b.appendChild(el("b", null, String(map[t])));
