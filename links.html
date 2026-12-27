@@ -15,16 +15,19 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
   <script src="assets/js/theme.js"></script>
   <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
-  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">  <link rel="manifest" href="site.webmanifest">
+
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+
+  <a class="skip-link" href="#main">跳到正文</a>
 
   <!-- ===== 顶部导航 ===== -->
     <!-- ===== 顶部导航：菜单项在 assets/js/site-config.js 里配置，全站同步 ===== -->
   <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
 
-  <main>
+  <main id="main">
     <section class="article narrow">
       <div class="article-head">
         <div class="crumbs"><a href="index.html">HOME</a> / LINKS // 友情链接</div>
@@ -39,7 +42,7 @@
 
       <!-- ═══ 友链填卡教程 ═══
            想加一个友链？把下面任意一张「虚位以待」卡片改成：
-      <a class="link-card reveal" href="对方网址" target="_blank" rel="noopener">
+      <a class="link-card reveal is-todo" href="#" data-todo="对方网址" rel="noopener">
         <div class="link-avatar">字</div>
         <div class="link-info">
           <h3>对方站名</h3>
@@ -48,14 +51,14 @@
       </a>
            link-avatar 里放一个代表字（比如对方站名的一个字）。改完 → 发布博客.bat 上线。 -->
       <div class="link-grid">
-        <a class="link-card dashed reveal" href="#" onclick="return false;">
+        <a class="link-card dashed reveal is-todo" href="#" data-todo="对方站名 + 网址 + 一句话介绍">
           <div class="link-avatar">？</div>
           <div class="link-info">
             <h3>虚位以待 01</h3>
             <p>第一个友链位置还空着——也许就是你的站点？来「留言」页打个招呼。</p>
           </div>
         </a>
-        <a class="link-card dashed reveal" href="#" onclick="return false;">
+        <a class="link-card dashed reveal is-todo" href="#" data-todo="对方站名 + 网址 + 一句话介绍">
           <div class="link-avatar">？</div>
           <div class="link-info">
             <h3>虚位以待 02</h3>
@@ -78,5 +81,6 @@
   <script src="assets/js/site-nav.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/bg-pokemon.js"></script>
+<script src="assets/js/seo.js" defer></script>
 </body>
 </html>

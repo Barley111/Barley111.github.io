@@ -15,16 +15,19 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
   <script src="assets/js/theme.js"></script>
   <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
-  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">  <link rel="manifest" href="site.webmanifest">
+
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+
+  <a class="skip-link" href="#main">跳到正文</a>
 
   <!-- ===== 顶部导航 ===== -->
     <!-- ===== 顶部导航：菜单项在 assets/js/site-config.js 里配置，全站同步 ===== -->
   <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
 
-  <main>
+  <main id="main">
     <section class="article narrow">
       <div class="article-head">
         <div class="crumbs"><a href="index.html">HOME</a> / ARCHIVE // 站内归档</div>
@@ -36,6 +39,8 @@
       </div>
 
       <p class="fb-note reveal">本页自动抓取首页的文章列表实时生成——在管理终端发新文章后，这里会自动出现，无需手动维护。点标签可以筛选。</p>
+
+      <div class="arch-stats reveal" id="archStats"></div>
 
       <section class="comments-block reveal" style="margin-top: 26px;">
         <div class="sec-head">
@@ -73,13 +78,43 @@
     var qBox = document.getElementById("archQuery");
     var items = [];   /* {href, date, title, tags[]} */
     var active = "全部";
-    if (qBox) { qBox.addEventListener("input", function () { render(); }); }
+    var page = 1;   /* 归档分页：当前页码 */
+    if (qBox) { qBox.addEventListener("input", function () { page = 1; render(); }); }
 
     function el(tag, cls, text) {
       var e = document.createElement(tag);
       if (cls) e.className = cls;
       if (text !== undefined && text !== null) e.textContent = text;
       return e;
+    }
+
+    /* 顶部站点统计：总篇数 / 标签数 / 时间跨度 / 最近一篇 */
+    function drawStats() {
+      var box = document.getElementById("archStats");
+      if (!box) { return; }
+      box.textContent = "";
+      var tagSet = {};
+      items.forEach(function (it) { it.tags.forEach(function (t) { tagSet[t] = 1; }); });
+      var dates = items.map(function (it) { return it.date; }).filter(function (d) { return /^\d{4}/.test(d); });
+      var span = "—";
+      if (dates.length) {
+        var old = dates[dates.length - 1].slice(0, 4);
+        var now = dates[0].slice(0, 4);
+        span = old === now ? now : old + "–" + now;
+      }
+      var cells = [
+        ["TOTAL", items.length + " 篇", "已收录的公开信号"],
+        ["TAGS", Object.keys(tagSet).length + " 个", "去重后的分类标签"],
+        ["SPAN", span, "最早到最近一篇的年份跨度"],
+        ["LATEST", dates.length ? dates[0] : "—", "最近一次更新日期"]
+      ];
+      cells.forEach(function (c) {
+        var cell = el("div", "arch-stat");
+        cell.appendChild(el("span", "as-k", c[0]));
+        cell.appendChild(el("b", "as-v", c[1]));
+        cell.appendChild(el("em", "as-d", c[2]));
+        box.appendChild(cell);
+      });
     }
 
     function render() {
@@ -97,7 +132,7 @@
         var n = t === "全部" ? items.length : (counts[t] || 0);
         var chip = el("button", "arch-chip" + (t === active ? " on" : ""), t + " " + n);
         chip.type = "button";
-        chip.addEventListener("click", function () { active = t; render(); });
+        chip.addEventListener("click", function () { active = t; page = 1; render(); });
         tagsBox.appendChild(chip);
       });
       /* 文章列表 */
@@ -116,9 +151,17 @@
           q ? "> 没有匹配「" + qBox.value.trim() + "」的信号_" : (active === "全部" ? "> 暂无信号记录_" : "> 该标签下暂无信号_")));
         return;
       }
+
+      /* 分页：每页 10 篇，翻页不重排整页（纯前端，q/标签变了自动回第 1 页） */
+      var PAGE = 10;
+      var pages = Math.max(1, Math.ceil(shown.length / PAGE));
+      if (page > pages) { page = pages; }
+      var start = (page - 1) * PAGE;
+      var pageItems = shown.slice(start, start + PAGE);
+
       /* 按年份分组，方便翻旧文 */
       var lastYear = "";
-      shown.forEach(function (it) {
+      pageItems.forEach(function (it) {
         var year = (it.date || "").slice(0, 4) || "----";
         if (year !== lastYear) {
           var head = el("div", "arch-year");
@@ -137,6 +180,29 @@
         a.appendChild(wrap);
         listBox.appendChild(a);
       });
+
+      /* 翻页条 */
+      if (pages > 1) {
+        var pager = el("div", "arch-pager");
+        var prev = el("button", "arch-pg" + (page === 1 ? " off" : ""), "◂ 上一页");
+        prev.type = "button";
+        if (page > 1) { prev.addEventListener("click", function () { page--; render(); listBox.scrollIntoView({ behavior: "smooth", block: "start" }); }); }
+        pager.appendChild(prev);
+        for (var p = 1; p <= pages; p++) {
+          (function (p) {
+            var b = el("button", "arch-pg num" + (p === page ? " on" : ""), String(p));
+            b.type = "button";
+            b.addEventListener("click", function () { page = p; render(); listBox.scrollIntoView({ behavior: "smooth", block: "start" }); });
+            pager.appendChild(b);
+          })(p);
+        }
+        var next = el("button", "arch-pg" + (page === pages ? " off" : ""), "下一页 ▸");
+        next.type = "button";
+        if (page < pages) { next.addEventListener("click", function () { page++; render(); listBox.scrollIntoView({ behavior: "smooth", block: "start" }); }); }
+        pager.appendChild(next);
+        pager.appendChild(el("em", "arch-pg-info", start + 1 + "–" + Math.min(start + PAGE, shown.length) + " / " + shown.length));
+        listBox.appendChild(pager);
+      }
     }
 
     fetch("index.html", { credentials: "same-origin" })
@@ -162,6 +228,7 @@
           });
         });
         items.sort(function (a, b) { return b.date.localeCompare(a.date); });
+        drawStats();
         render();
       })
       .catch(function () {
@@ -171,5 +238,6 @@
   })();
   </script>
   <script src="assets/js/bg-pokemon.js"></script>
+<script src="assets/js/seo.js" defer></script>
 </body>
 </html>

@@ -43,6 +43,48 @@
     el.textContent = String(count).padStart(2, "0");
   });
 
+  /* ---------- HUD：标签数 / 最后更新 / 版本号（全部自动统计） ---------- */
+  var postCards = document.querySelectorAll(".post-card:not(.placeholder)");
+  var tagBook = {};
+  var dateList = [];
+  Array.prototype.forEach.call(postCards, function (c) {
+    Array.prototype.forEach.call(c.querySelectorAll(".tag"), function (t) {
+      var k = t.textContent.trim();
+      if (k) { tagBook[k] = 1; }
+    });
+    var dNode = c.querySelector(".date, time");
+    if (dNode) {
+      var m = /(\d{4})[-.\/](\d{2})[-.\/](\d{2})/.exec(dNode.textContent);
+      if (m) { dateList.push(m[1] + "-" + m[2] + "-" + m[3]); }
+    }
+  });
+  dateList.sort();
+  var chipHost = document.querySelector(".hud");
+  function addChip(label, value, title) {
+    if (!chipHost) { return; }
+    var chip = document.createElement("div");
+    chip.className = "hud-chip";
+    if (title) { chip.title = title; }
+    chip.innerHTML = "<span>" + label + "</span><b>" + value + "</b>";
+    chipHost.appendChild(chip);
+    return chip;
+  }
+  if (chipHost && !chipHost.querySelector("[data-tag-count]")) {
+    var tagN = Object.keys(tagBook).length;
+    if (tagN) {
+      var tagChip = addChip("TAGS", String(tagN).padStart(2, "0"), "站内不同标签数量");
+      if (tagChip) { tagChip.setAttribute("data-tag-count", tagN); }
+    }
+    if (dateList.length) {
+      var lastChip = addChip("LAST", dateList[dateList.length - 1].slice(5), "最近一篇文章的发布日期");
+      if (lastChip) { lastChip.setAttribute("data-last-post", dateList[dateList.length - 1]); }
+    }
+  }
+  var ver = (window.SITE && window.SITE.version) || "";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ver]"), function (el) {
+    if (ver) { el.textContent = ver; }
+  });
+
   /* ---------- HUD：随机抽一篇（文章多于 1 篇才出现） ---------- */
   var hud = document.querySelector(".hud");
   var postCards = document.querySelectorAll(".post-card:not(.placeholder)");

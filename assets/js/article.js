@@ -147,6 +147,23 @@
         });
         tools.appendChild(copy);
 
+        /* 分享到微博 / Telegram / X（新窗口打开，不带走当前页） */
+        var shareWrap = el("span", "pt-share");
+        var shareList = [
+          ["微博", "https://service.weibo.com/share/share.php?url={u}&title={t}"],
+          ["TG", "https://t.me/share/url?url={u}&text={t}"],
+          ["X", "https://twitter.com/intent/tweet?url={u}&text={t}"]
+        ];
+        var postTitle = (document.querySelector(".article h1") || {}).textContent || document.title;
+        shareList.forEach(function (s) {
+          var a = el("a", null, s[0]);
+          a.href = s[1].replace("{u}", encodeURIComponent(location.href)).replace("{t}", encodeURIComponent(postTitle.trim()));
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          shareWrap.appendChild(a);
+        });
+        tools.appendChild(shareWrap);
+
         /* 正文字号：A− / A+，选择存在本机，下次打开还是这个大小 */
         var FS_KEY = "signal-read-size";
         var bodyEl = document.querySelector(".article-body");
@@ -198,32 +215,74 @@
       });
       pre.classList.add("has-copy");
       pre.appendChild(btn);
+
+      /* 超长代码块：默认折到 14 行，点一下展开/收起 */
+      var lines = (code.textContent || "").replace(/\n$/, "").split("\n").length;
+      if (lines > 16) {
+        pre.classList.add("is-folded");
+        var fold = el("button", "fold-btn", "展开全部 " + lines + " 行 ▾");
+        fold.type = "button";
+        fold.addEventListener("click", function () {
+          var folded = pre.classList.toggle("is-folded");
+          fold.textContent = folded ? "展开全部 " + lines + " 行 ▾" : "收起 ▴";
+        });
+        pre.appendChild(fold);
+      }
     });
   }
 
-  /* ---------- 3. 图片灯箱 ---------- */
+  /* ---------- 3. 图片灯箱（左右切换 / 点图放大 / 说明文字） ---------- */
   function enhanceImages() {
-    var box = null;
-    function open(src, alt) {
+    var imgs = Array.prototype.slice.call(body.querySelectorAll("img"));
+    if (!imgs.length) { return; }
+    var box = null, big = null, cap = null, cur = 0, zoomed = false;
+
+    function render() {
+      var img = imgs[cur];
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt || "";
+      big.style.transform = "";
+      big.style.transformOrigin = "center center";
+      zoomed = false;
+      cap.textContent = (img.alt || "图片") + "  ·  " + (cur + 1) + " / " + imgs.length;
+    }
+    function close() { if (!box) { return; } box.classList.remove("show"); setTimeout(function () { if (box && !box.classList.contains("show")) { box.hidden = true; } }, 260); }
+    function open(i) {
       if (!box) {
         box = el("div", "lightbox");
-        box.addEventListener("click", close);
+        big = document.createElement("img");
+        big.className = "lb-img";
+        cap = el("span", "lb-cap");
+        box.appendChild(big);
+        box.appendChild(cap);
+        box.appendChild(el("span", "lb-hint", "← → 切换 · 点图放大 · Esc 关闭"));
+        box.addEventListener("click", function (e) { if (e.target === box) { close(); } });
+        big.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var r = big.getBoundingClientRect();
+          var x = ((e.clientX - r.left) / r.width) * 100;
+          var y = ((e.clientY - r.top) / r.height) * 100;
+          zoomed = !zoomed;
+          big.style.transformOrigin = x + "% " + y + "%";
+          big.style.transform = zoomed ? "scale(2)" : "";
+        });
         document.body.appendChild(box);
+        document.addEventListener("keydown", function (e) {
+          if (!box || box.hidden) { return; }
+          if (e.key === "Escape") { close(); }
+          else if (e.key === "ArrowRight") { cur = (cur + 1) % imgs.length; render(); }
+          else if (e.key === "ArrowLeft") { cur = (cur - 1 + imgs.length) % imgs.length; render(); }
+        });
       }
-      box.innerHTML = "";
-      var img = document.createElement("img");
-      img.src = src;
-      img.alt = alt || "";
-      box.appendChild(img);
-      box.appendChild(el("span", "lb-hint", "点击任意处关闭"));
+      cur = i;
+      render();
+      box.hidden = false;
       requestAnimationFrame(function () { box.classList.add("show"); });
     }
-    function close() { if (box) { box.classList.remove("show"); } }
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { close(); } });
 
-    Array.prototype.forEach.call(body.querySelectorAll("img"), function (img) {
+    imgs.forEach(function (img, i) {
       img.classList.add("zoomable");
-      img.addEventListener("click", function () { open(img.currentSrc || img.src, img.alt); });
+      img.addEventListener("click", function () { open(i); });
     });
   }
 
@@ -280,10 +339,49 @@
     });
   }
 
+  /* ---------- 7. 数学公式：正文里出现 $…$ / $$…$$ / \( \) 才去加载 KaTeX ---------- */
+  function maybeMath() {
+    var html = body ? body.innerHTML : "";
+    if (!/(\\\(|\\\[|\$\$|class="[^"]*\bmath\b)/.test(html)) { return; }
+    var CDN = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = CDN + "katex.min.css";
+    css.crossOrigin = "anonymous";
+    document.head.appendChild(css);
+    var core = document.createElement("script");
+    core.src = CDN + "katex.min.js";
+    core.crossOrigin = "anonymous";
+    core.onload = function () {
+      var auto = document.createElement("script");
+      auto.src = CDN + "contrib/auto-render.min.js";
+      auto.crossOrigin = "anonymous";
+      auto.onload = function () {
+        if (!window.renderMathInElement) { return; }
+        try {
+          renderMathInElement(body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "\\[", right: "\\]", display: true },
+              { left: "\\(", right: "\\)", display: false }
+            ],
+            throwOnError: false,
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+          });
+          document.dispatchEvent(new CustomEvent("mathrendered"));
+        } catch (e) { }
+      };
+      document.head.appendChild(auto);
+    };
+    core.onerror = function () { };
+    document.head.appendChild(core);
+  }
+
   buildPostNav();
   enhanceCode();
   enhanceImages();
   readingTime();
   lazyImages();
+  maybeMath();
   window.addEventListener("load", anchors);
 })();

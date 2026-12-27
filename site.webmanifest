@@ -1,0 +1,25 @@
+{
+  "name": "信号站 SIGNAL.BASE",
+  "short_name": "信号站",
+  "description": "ZP 的个人博客：游戏、音乐、故事，以及一切值得折腾的事。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0e13",
+  "theme_color": "#0a0e13",
+  "icons": [
+    {
+      "src": "assets/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "全部文章", "url": "./index.html#posts" },
+    { "name": "归档", "url": "./archive.html" },
+    { "name": "标签", "url": "./tags.html" }
+  ]
+}

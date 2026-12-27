@@ -15,10 +15,13 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
   <script src="assets/js/theme.js"></script>
   <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
-  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">  <link rel="manifest" href="site.webmanifest">
+
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="rail-page">
+
+  <a class="skip-link" href="#main">跳到正文</a>
 
   <!-- ===== 顶部导航 ===== -->
     <!-- ===== 顶部导航：菜单项在 assets/js/site-config.js 里配置，全站同步 ===== -->
@@ -50,7 +53,7 @@
   <div class="scrim" id="scrim"></div>
   <button class="menu-fab" id="menuBtn">▤ 目录</button>
 
-  <main>
+  <main id="main">
     <!-- ===== HERO ===== -->
     <section class="hero wrap" id="top">
       <div class="hero-sys">SYSTEM.BLOG // CONNECTION ESTABLISHED</div>
@@ -64,7 +67,7 @@
         <div class="hud-chip"><span>POSTS</span><b data-post-count>00</b></div>
         <div class="hud-chip"><span>UPTIME</span><b>DAY <span data-days>001</span></b></div>
         <div class="hud-chip"><span>STATUS</span><b>ONLINE</b></div>
-        <div class="hud-chip"><span>VER</span><b>1.4.0</b></div>
+        <div class="hud-chip" title="站点版本，改 site-config.js 即可"><span>VER</span><b data-ver>1.5.0</b></div>
       </div>
     </section>
 
@@ -237,7 +240,7 @@
 
       <!-- ═══ 音乐模块填卡教程 ═══
            想加一首歌？把下面任意一张「待填曲目」卡片改成：
-      <a class="music-card reveal" href="B站视频链接" target="_blank" rel="noopener">
+      <a class="music-card reveal is-todo" href="#" data-todo="B 站视频链接" rel="noopener">
         <div class="music-cover">♪</div>
         <div class="music-info">
           <h3>歌名</h3>
@@ -248,7 +251,7 @@
       </a>
            改完保存 → 双击 发布博客.bat 即可上线。卡片数量随意，加在最上面。 -->
       <div class="music-grid">
-        <a class="music-card dashed reveal" href="#" onclick="return false;">
+        <a class="music-card dashed reveal is-todo" href="#" data-todo="歌曲链接 + 歌名 + 歌手">
           <div class="music-cover">♪</div>
           <div class="music-info">
             <h3>待填曲目 01</h3>
@@ -257,7 +260,7 @@
           </div>
           <span class="go">SOON ▸</span>
         </a>
-        <a class="music-card dashed reveal" href="#" onclick="return false;">
+        <a class="music-card dashed reveal is-todo" href="#" data-todo="歌曲链接 + 歌名 + 歌手">
           <div class="music-cover">♪</div>
           <div class="music-info">
             <h3>待填曲目 02</h3>
@@ -283,5 +286,6 @@
   <script src="assets/js/site-nav.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/bg-pokemon.js"></script>
+<script src="assets/js/seo.js" defer></script>
 </body>
 </html>
