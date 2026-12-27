@@ -731,11 +731,12 @@ html.js .reveal.in { opacity: 1; transform: none; }
 .arch-tags-in { display: flex; gap: 6px; flex-shrink: 0; }
 @media (max-width: 640px) { .arch-item { flex-wrap: wrap; } .arch-tags-in { width: 100%; } }
 
-.link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 26px; }
+.link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 26px; }
 .link-card { display: flex; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); padding: 16px 18px; clip-path: var(--clip-corner-sm); transition: border-color 0.2s, transform 0.2s; }
 .link-card:hover { border-color: var(--teal-soft); transform: translateY(-2px); }
 .link-card.dashed { border-style: dashed; opacity: 0.78; }
 .link-avatar { width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--teal-faint); border: 1px solid var(--teal-soft); color: var(--teal); font-family: var(--mono); font-size: 17px; clip-path: var(--clip-corner-sm); }
+.link-info { min-width: 0; }
 .link-info h3 { font-size: 15px; color: var(--text-bright); }
 .link-info p { font-size: 12.5px; color: var(--text-dim); line-height: 1.6; }
 
@@ -1698,6 +1699,7 @@ html[data-theme="moe"] .nav { border-bottom-color: #ffd3e4; }
   padding: 2px 6px; background: rgba(240, 199, 94, .08);
 }
 .is-todo:hover { opacity: 1; }
+.link-card.is-todo { padding-right: 74px; }
 
 /* ---------- 轻提示（v1.33） ---------- */
 .site-toast {
@@ -1893,3 +1895,7 @@ html[data-theme="moe"] .nav { border-bottom-color: #ffd3e4; }
 [data-theme="moe"] .article-body details { border-radius: 12px; border-color: #ffd9e8; }
 [data-theme="moe"] .article-body mark { background: rgba(255, 201, 77, 0.35); color: #463742; }
 @media print { .article-body table { display: table; } .article-body th, .article-body td { white-space: normal; } }
+/* ---------- 评论加载失败时的重试按钮（v1.6.2） ---------- */
+.sc-again { display: inline-block; margin: 4px 0 10px; padding: 6px 12px; font: 11.5px/1 var(--mono); letter-spacing: 0.08em; color: var(--teal); border: 1px solid var(--line); background: transparent; cursor: pointer; transition: all .16s; }
+.sc-again:hover { border-color: var(--teal); background: rgba(57, 197, 187, .1); }
+[data-theme="moe"] .sc-again { border-radius: 10px; color: #e0568b; border-color: #ffd3e4; }

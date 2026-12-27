@@ -121,9 +121,14 @@
           item.appendChild(content);
           list.appendChild(item);
         });
-      }).catch(function () {
+      }).catch(function (err) {
         list.textContent = "";
-        list.appendChild(el("div", "sc-empty", "> 信号连接失败，稍后刷新再试_"));
+        list.appendChild(el("div", "sc-empty", "> 评论暂时连不上（" + ((err && err.message) || "网络异常") + "）"));
+        var again = el("button", "sc-again", "↻ 重试");
+        again.type = "button";
+        again.addEventListener("click", load);
+        list.appendChild(again);
+        list.appendChild(el("div", "sc-empty", "> 本页其他内容照常可看；急着说话可以先去「关于」页找站长的联系方式_"));
       });
     }
 

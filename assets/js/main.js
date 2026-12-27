@@ -126,6 +126,46 @@
     card.appendChild(tag);
   });
 
+  /* ---------- 最新一条信号：直接读页面里的第一张文章卡 ---------- */
+  var boxLatest = document.getElementById("latestSignal");
+  if (boxLatest && postCards.length) {
+    var first = postCards[0];
+    var fh = first.querySelector("h3");
+    if (fh) {
+      var fd = (first.querySelector(".date") || {}).textContent || "";
+      var tagNames = Array.prototype.map.call(first.querySelectorAll(".tag"), function (t) {
+        return t.textContent.trim();
+      }).filter(Boolean);
+
+      var lab = document.createElement("span");
+      lab.className = "ls-lab";
+      lab.textContent = "最新信号 LATEST";
+
+      var link = document.createElement("a");
+      link.className = "ls-link";
+      link.href = first.getAttribute("href") || "#posts";
+
+      var meta = document.createElement("span");
+      meta.className = "ls-meta";
+      meta.textContent = fd + (tagNames.length ? " · " + tagNames.join(" / ") : "");
+
+      var title = document.createElement("b");
+      title.className = "ls-title";
+      title.textContent = fh.textContent.trim();
+
+      var go = document.createElement("i");
+      go.className = "ls-go";
+      go.textContent = "读这一篇 ▸";
+
+      link.appendChild(meta);
+      link.appendChild(title);
+      link.appendChild(go);
+      boxLatest.appendChild(lab);
+      boxLatest.appendChild(link);
+      boxLatest.hidden = false;
+    }
+  }
+
   /* ---------- 滚动显现 ---------- */
   if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
