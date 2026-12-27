@@ -11,7 +11,7 @@ window.SITE = {
   en: "SIGNAL.BASE",
   mark: "▲",
   tagline: "一个接收并转播「热爱」的中继站",
-  version: "1.8.9",
+  version: "1.9.0",
   github: "https://github.com/Barley111",
   footer: "POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES",
 

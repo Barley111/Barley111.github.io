@@ -6,8 +6,17 @@
     <link>https://barley111.github.io/</link>
     <description>ZP 的个人博客：游戏、音乐、故事，以及一切值得折腾的事。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 27 Dec 2026 16:13:21 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 16:25:53 +0800</lastBuildDate>
     <atom:link href="https://barley111.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>信号站 1.8：把能想到的边角都补上</title>
+      <link>https://barley111.github.io/posts/site-1-8.html</link>
+      <guid isPermaLink="true">https://barley111.github.io/posts/site-1-8.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0800</pubDate>
+      <description>1.7 那篇写的是「把手感磨了一遍」，磨完手感之后，剩下的事其实是繁琐的：把散落在各处的状态串起来，把每次都要手点三遍的检查合成一次。这一轮从 1.8.0 走到 1.8.9，九个版本，没引一个新库，全部手写。</description>
+      <category>技术</category>
+      <category>搭建记录</category>
+    </item>
     <item>
       <title>信号站 1.7：把手感磨了一遍</title>
       <link>https://barley111.github.io/posts/site-1-7.html</link>

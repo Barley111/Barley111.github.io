@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="信号站 1.8 的九个小版本：阅读足迹可筛选、首页续读条、书架本机数据导出、标签关键词过滤、游戏档案页内跳转，以及一套不靠记忆的维护流程。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="信号站 SIGNAL.BASE">
+  <meta property="og:title" content="信号站 1.8：把能想到的边角都补上 · 信号站 SIGNAL.BASE">
+  <meta property="og:description" content="九个小版本，全是不引库的手写改动：足迹筛选、续读条、本机数据导出、标签过滤、一键体检。">
+  <meta property="og:url" content="https://barley111.github.io/posts/site-1-8.html">
+  <link rel="canonical" href="https://barley111.github.io/posts/site-1-8.html">
+  <meta property="og:image" content="https://barley111.github.io/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0e13">
+  <title>信号站 1.8：把能想到的边角都补上 · 信号站 SIGNAL.BASE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="../assets/js/theme.js"></script>
+  <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="../feed.xml">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="rail-page">
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
+
+  <aside class="rail" id="rail">
+    <div class="rail-head">TOC.SYSTEM</div>
+    <nav class="rail-nav" id="rail-nav"></nav>
+    <div class="rail-foot">
+      <a href="../index.html">◂ 返回首页</a>
+      <span class="rail-ver">VER 1.8.9</span>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="menu-fab" id="menuBtn">▤ 目录</button>
+
+  <main id="main">
+    <article class="article narrow">
+      <div class="article-head">
+        <div class="crumbs"><a href="../index.html">HOME</a> / POSTS // 006</div>
+        <h1>信号站 1.8：把能想到的边角都补上</h1>
+        <div class="article-meta">
+          <span class="date">2026-12-27</span>
+          <span class="tag">技术</span>
+          <span class="tag">搭建记录</span>
+          <span>阅读约 4 分钟</span>
+        </div>
+      </div>
+
+      <div class="article-body">
+        <p>1.7 那篇写的是「把手感磨了一遍」，磨完手感之后，剩下的事其实是繁琐的：把散落在各处的状态串起来，把每次都要手点三遍的检查合成一次。这一轮从 <code>1.8.0</code> 走到 <code>1.8.9</code>，九个版本，没引一个新库，全部手写。</p>
+
+        <h2>九个版本，各管一件事</h2>
+        <table>
+          <thead>
+            <tr><th>版本</th><th>改了什么</th><th>为什么值得留</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1.8.0</td><td>书架页加「本机数据」导出 / 导入</td><td>localStorage 说清就清，先给了个搬运口</td></tr>
+            <tr><td>1.8.1</td><td>一篇讲全文搜索怎么写的文章</td><td>把当时的取舍写下来，下次不用重想</td></tr>
+            <tr><td>1.8.2</td><td>统计页显示「我读过的 N 篇 / 平均 X%」</td><td>进度数据终于有了一个看的地方</td></tr>
+            <tr><td>1.8.3</td><td>移动端工具条不再压页脚，萌二主题改浅粉底</td><td>手机上的观感是第一眼的事</td></tr>
+            <tr><td>1.8.4</td><td>关于页补技术说明；G 键加 <kbd>Y</kbd> 到足迹</td><td>键盘流不用再去点菜单</td></tr>
+            <tr><td>1.8.5</td><td>足迹页可按「未读完 / 已读完」筛、可换排序</td><td>三篇以上就值得筛了</td></tr>
+            <tr><td>1.8.6</td><td>游戏档案加页内跳转胶囊</td><td>页面一长，锚点比滚动靠得住</td></tr>
+            <tr><td>1.8.7</td><td>标签页能按关键词过滤</td><td>标签从 6 个涨到 20 个之前先修好</td></tr>
+            <tr><td>1.8.8 / 1.8.9</td><td>README 改动速查表 + 一键体检</td><td>维护成本砍在自己身上</td></tr>
+          </tbody>
+        </table>
+
+        <h2>几条自己定的规矩</h2>
+        <p>改到现在，值得写下来的不是某个功能，而是几条一直没破的规矩。</p>
+        <ol>
+          <li><b>一个版本只动一件事。</b>版本号小碎步走，出问题一眼知道该回退哪一步。</li>
+          <li><b>能用 <code>localStorage</code> 就不上后端。</b>阅读进度、书架、搜索历史全在本地，没有账号、没有请求、也没有「服务挂了」。</li>
+          <li><b>能让脚本查的，不靠记性。</b>断链、外壳、冒烟三套检查，再加一次汇总的体检。</li>
+          <li><b>改了就要看得见。</b>每次改完截一张图，视觉上的前后对比骗不了人。</li>
+        </ol>
+
+        <div class="callout tip">
+          <b>关于「不引库」</b>：不引库不是为了炫技，是为了三年后打开这个文件夹还能看懂。代价是轮子得自己造，搜索、灯箱、TOC 都是手写的。
+        </div>
+
+        <h2>维护这件事，终于不用靠记性</h2>
+        <p>以前改个站点名，要翻三个文件；加一篇文章，要在两个地方各贴一遍。现在配置只有一个源头，剩下的是两条双击：</p>
+        <ul>
+          <li>改内容 → 双击 <b>改站点配置.bat</b>，记事本直接打开 <code>site-config.js</code>；</li>
+          <li>确认没改坏 → 双击 <b>一键体检.bat</b>，三项检查跑完，结论写进 <code>体检报告.md</code>；</li>
+          <li>上线 → 双击 <b>发布博客.bat</b>，同步卡片、生成 feed、提交、推送一路走完。</li>
+        </ul>
+
+        <details>
+          <summary>体检那三个脚本分别在查什么</summary>
+          <p><code>check_site.py</code> 查断链、卡片结构和没删的 TODO；<code>audit_pages.py</code> 查每个页面的外壳十三件套（viewport、description、og:image、canonical、脚本引入、跳过链接等）；<code>smoke_test.py</code> 起一个无头浏览器，确认导航、页脚、HUD 计数真的渲染出来了。</p>
+        </details>
+
+        <h2>还没做的</h2>
+        <p>评论区的 giscus 参数还空着，等哪天愿意去 giscus.app 拿四个 id；留言板的后端只在本地试过，线上没核。这两件都不是代码能自己解决的，先挂在这儿。</p>
+
+        <p style="font-family: var(--mono); color: var(--teal); font-size: 14px;">&gt; TRANSMISSION END_</p>
+      </div>
+
+      <div class="article-nav">
+        <a href="../index.html">◂ 返回首页</a>
+        <a href="../about.html">关于站长 ▸</a>
+      </div>
+
+      <section class="comments-block">
+        <div class="sec-head">
+          <h2>评论</h2>
+          <span class="mono-tag">COMMENTS</span>
+          <span class="rule"></span>
+        </div>
+        <div data-signal-comments></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 信号站 SIGNAL.BASE</span>
+      <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site-config.js"></script>
+  <script src="../assets/js/site-nav.js"></script>
+  <script src="../assets/js/article.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/comments.js"></script>
+  <script src="../assets/js/bg-pokemon.js"></script>
+</body>
+</html>
