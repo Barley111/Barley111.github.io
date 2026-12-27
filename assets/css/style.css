@@ -1761,3 +1761,9 @@ html[data-theme="moe"] .nav { border-bottom-color: #ffd3e4; }
 }
 .article-body p[id^="fn"] a { color: var(--teal); }
 [data-theme="moe"] .article-body p[id^="fn"] { color: #8d7583; border-left-color: #ffd3e4; }
+
+/* ---------- 窄屏 HUD 与下文留白（v1.39） ---------- */
+@media (max-width: 760px) {
+  .hud { margin-bottom: 28px; }
+  .hud-chip { font-size: 11px; padding: 8px 12px; }
+}
