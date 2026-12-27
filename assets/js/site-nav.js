@@ -512,6 +512,7 @@
      五、阅读进度条 / 回到顶部 / 滚动阴影 / 导览栏页脚
      ============================================================ */
   function buildExtras() {
+    var topBtn = null;
     /* 阅读进度（只有文章页有 .article-body） */
     if (document.querySelector(".article-body")) {
       var bar = el("div", "read-progress");
@@ -521,7 +522,10 @@
       var onScroll = function () {
         var doc = document.documentElement;
         var max = doc.scrollHeight - window.innerHeight;
-        fill.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + "%";
+        var pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+        fill.style.width = pct + "%";
+        /* 回到顶部按钮外圈同步显示阅读百分比 */
+        if (topBtn) { topBtn.style.setProperty("--p", pct.toFixed(1)); }
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
@@ -534,6 +538,7 @@
     top.setAttribute("aria-label", "回到顶部");
     top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
     document.body.appendChild(top);
+    topBtn = top;
 
     var header = document.querySelector("header.nav");
     var tick = function () {

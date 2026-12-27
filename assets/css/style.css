@@ -1899,3 +1899,8 @@ html[data-theme="moe"] .nav { border-bottom-color: #ffd3e4; }
 .sc-again { display: inline-block; margin: 4px 0 10px; padding: 6px 12px; font: 11.5px/1 var(--mono); letter-spacing: 0.08em; color: var(--teal); border: 1px solid var(--line); background: transparent; cursor: pointer; transition: all .16s; }
 .sc-again:hover { border-color: var(--teal); background: rgba(57, 197, 187, .1); }
 [data-theme="moe"] .sc-again { border-radius: 10px; color: #e0568b; border-color: #ffd3e4; }
+/* ---------- 回到顶部按钮外圈：阅读进度环（v1.6.4） ---------- */
+.to-top { --p: 0; overflow: visible; clip-path: none; border-radius: 50%; }
+.to-top::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: conic-gradient(var(--teal) calc(var(--p) * 1%), rgba(255, 255, 255, 0.08) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); opacity: 0.85; pointer-events: none; }
+.to-top:hover::after { opacity: 1; }
+[data-theme="moe"] .to-top::after { background: conic-gradient(#ff7eb0 calc(var(--p) * 1%), rgba(255, 126, 176, 0.14) 0); }
