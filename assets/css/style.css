@@ -2292,3 +2292,10 @@ a.sr-chip { text-decoration: none; }
 
 .tg-search input[type="search"]::-webkit-search-cancel-button,
 .tg-search input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+
+/* ===== 站点总览 map.html（v1.9.1） ===== */
+.map-keys { margin: 12px 0 0; padding-left: 20px; }
+.map-keys li { margin: 7px 0; color: var(--text-dim); font-size: 14.5px; line-height: 1.75; }
+.map-keys li b { color: var(--text); }
+.map-keys kbd { font-size: 12px; }
+#mapNav .hud, #mapPosts { margin-top: 10px; }

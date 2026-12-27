@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="信号站站点总览 —— 所有页面、最近文章、快捷键和维护脚本，一页看完。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="信号站 SIGNAL.BASE">
+  <meta property="og:title" content="站点总览 // SITEMAP · 信号站 SIGNAL.BASE">
+  <meta property="og:description" content="信号站站点总览 —— 所有页面、最近文章、快捷键和维护脚本，一页看完。">
+  <meta property="og:url" content="https://barley111.github.io/map.html">
+  <link rel="canonical" href="https://barley111.github.io/map.html">
+  <meta property="og:image" content="https://barley111.github.io/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0e13">
+  <title>站点总览 // SITEMAP · 信号站 SIGNAL.BASE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/theme.js"></script>
+  <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
+
+  <main id="main">
+    <section class="article narrow">
+      <div class="article-head">
+        <div class="crumbs"><a href="index.html">HOME</a> / SITEMAP // 站点总览</div>
+        <h1>站点总览</h1>
+        <div class="article-meta">
+          <span>SITEMAP.INDEX</span>
+          <span class="date">全部入口 // 一页看完</span>
+        </div>
+      </div>
+
+      <p class="fb-note reveal">这一页不是给搜索引擎看的（那个是 <a href="sitemap.xml">sitemap.xml</a>），是给人看的：菜单藏着的页面、只在 Ctrl/⌘+K 里出现的东西，全列在这儿。</p>
+
+      <div id="mapNav"></div>
+
+      <div class="sec-head" style="margin-top: 34px;">
+        <h2>最近的文章</h2>
+        <span class="mono-tag">POSTS.LATEST</span>
+        <span class="rule"></span>
+      </div>
+      <div class="hud" id="mapPosts"></div>
+
+      <div class="sec-head" style="margin-top: 34px;">
+        <h2>兜底与非常规页</h2>
+        <span class="mono-tag">EDGE.PAGES</span>
+        <span class="rule"></span>
+      </div>
+      <div class="hud">
+        <a class="hud-chip" href="404.html"><span>404</span><b>信号丢失页</b></a>
+        <a class="hud-chip" href="offline.html"><span>OFFLINE</span><b>断网兜底</b></a>
+        <a class="hud-chip" href="feed.xml"><span>RSS</span><b>订阅源</b></a>
+        <a class="hud-chip" href="sitemap.xml"><span>XML</span><b>搜索引擎地图</b></a>
+      </div>
+
+      <div class="sec-head" style="margin-top: 34px;">
+        <h2>键盘怎么走</h2>
+        <span class="mono-tag">KEYMAP</span>
+        <span class="rule"></span>
+      </div>
+      <ul class="map-keys">
+        <li><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> 打开站内搜索</li>
+        <li><kbd>/</kbd> 同上，快速搜索</li>
+        <li><kbd>G</kbd> 松开后按 <kbd>H</kbd> 首页 / <kbd>A</kbd> 归档 / <kbd>S</kbd> 统计 / <kbd>T</kbd> 标签 / <kbd>L</kbd> 生活 / <kbd>N</kbd> 友链 / <kbd>M</kbd> 留言 / <kbd>B</kbd> 书架 / <kbd>C</kbd> 更新日志 / <kbd>D</kbd> 日程 / <kbd>Y</kbd> 阅读足迹</li>
+        <li><kbd>Esc</kbd> 关掉搜索、下拉菜单或灯箱；<kbd>←</kbd> <kbd>→</kbd> 在灯箱里翻图</li>
+      </ul>
+
+      <div class="sec-head" style="margin-top: 34px;">
+        <h2>维护自己看</h2>
+        <span class="mono-tag">MAINTAIN</span>
+        <span class="rule"></span>
+      </div>
+      <ul class="map-keys">
+        <li>改站名 / 菜单 / 公告 → 双击 <b>改站点配置.bat</b>，只动 <code>site-config.js</code></li>
+        <li>写新文章 → 双击 <b>新建文章.bat</b>，复制模板再改标题和正文</li>
+        <li>确认没改坏 → 双击 <b>一键体检.bat</b>，结果写进 <code>体检报告.md</code></li>
+        <li>上线 → 双击 <b>发布博客.bat</b>（同步卡片 → 查断链 → 查外壳 → 提交 → 推送）</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 信号站 SIGNAL.BASE</span>
+      <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/site-nav.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bg-pokemon.js"></script>
+  <script src="assets/js/seo.js" defer></script>
+  <script>
+  /* 页面清单直接读 site-config 的 nav：菜单改一次，这页跟着变，不用手工同步 */
+  (function () {
+    var cfg = window.SITE || {};
+    var nav = cfg.nav || [];
+    var wrap = document.getElementById("mapNav");
+    if (!wrap) { return; }
+
+    function group(title, en, items) {
+      var head = document.createElement("div");
+      head.className = "sec-head";
+      head.style.marginTop = "30px";
+      var h2 = document.createElement("h2");
+      h2.textContent = title;
+      var tag = document.createElement("span");
+      tag.className = "mono-tag";
+      tag.textContent = en;
+      var rule = document.createElement("span");
+      rule.className = "rule";
+      head.appendChild(h2); head.appendChild(tag); head.appendChild(rule);
+      wrap.appendChild(head);
+
+      var hud = document.createElement("div");
+      hud.className = "hud";
+      items.forEach(function (it) {
+        var a = document.createElement("a");
+        a.className = "hud-chip";
+        a.href = it.href;
+        var s = document.createElement("span");
+        s.textContent = it.en || "";
+        var b = document.createElement("b");
+        b.textContent = it.label;
+        a.appendChild(s); a.appendChild(b);
+        if (it.desc) { a.title = it.desc; }
+        hud.appendChild(a);
+      });
+      wrap.appendChild(hud);
+    }
+
+    /* 1) 照菜单原样分组 */
+    var flat = [];
+    nav.forEach(function (n) {
+      if (n.children && n.children.length) { group(n.label, n.en || "", n.children); }
+      else { flat.push(n); }
+    });
+    if (flat.length) { group("单页", "SINGLE", flat); }
+
+    /* 2) 最近文章：读首页卡片，取前 5 条 */
+    var posts = document.getElementById("mapPosts");
+    fetch("index.html", { cache: "no-cache" })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var cards = doc.querySelectorAll(".post-card:not(.placeholder)");
+        var n = 0;
+        Array.prototype.forEach.call(cards, function (card) {
+          if (n >= 5) { return; }
+          var href = card.getAttribute("href");
+          var h = card.querySelector("h3");
+          if (!href || !h) { return; }
+          var date = (card.querySelector(".date") || {}).textContent || "";
+          var a = document.createElement("a");
+          a.className = "hud-chip";
+          a.href = href;
+          var s = document.createElement("span");
+          s.textContent = date.trim();
+          var b = document.createElement("b");
+          b.textContent = h.textContent.trim();
+          a.appendChild(s); a.appendChild(b);
+          posts.appendChild(a);
+          n++;
+        });
+      })
+      .catch(function () {
+        posts.innerHTML = '<span class="tg-none">文章清单读取失败：请用本地服务器或线上地址打开本页。</span>';
+      });
+  })();
+  </script>
+</body>
+</html>
