@@ -6,7 +6,7 @@
     <link>https://barley111.github.io/</link>
     <description>ZP 的个人博客：游戏、音乐、故事，以及一切值得折腾的事。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 27 Dec 2026 16:08:13 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 16:13:21 +0800</lastBuildDate>
     <atom:link href="https://barley111.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>信号站 1.7：把手感磨了一遍</title>
@@ -16,6 +16,15 @@
       <description>这一版没有大改外观，全是手感：搜得到、找得回、手机上点得着、改起来不容易漏。下面按「你能摸到的」和「我改起来省事的」两部分说，全部已经上线，刷新页面就是新的。</description>
       <category>技术</category>
       <category>搭建记录</category>
+    </item>
+    <item>
+      <title>不引库的全文搜索：三十行 JS 的事</title>
+      <link>https://barley111.github.io/posts/search-without-library.html</link>
+      <guid isPermaLink="true">https://barley111.github.io/posts/search-without-library.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0800</pubDate>
+      <description>静态站想加搜索，常见的三个方案：塞一个第三方搜索服务、构建时生成索引文件、或者干脆只搜标题。前两个都行，但要么多一个外部依赖，要么多一道构建步骤——而这个站的设计前提是「改完 HTML 推上去就完事」，一条构建命令都不想</description>
+      <category>技术</category>
+      <category>前端</category>
     </item>
     <item>
       <title>来自深渊的信号 —— 信号站深夜观测记录</title>

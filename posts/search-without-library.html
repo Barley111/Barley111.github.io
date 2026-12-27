@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="不引任何库，用 fetch + DOMParser 在浏览器里做站内全文搜索：索引怎么建、为什么要防串台、命中片段怎么截、无结果时怎么办。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="信号站 SIGNAL.BASE">
+  <meta property="og:title" content="不引库的全文搜索：三十行 JS 的事 · 信号站 SIGNAL.BASE">
+  <meta property="og:description" content="fetch + DOMParser 建索引、批次号防串台、命中片段截取，全是浏览器自带的东西。">
+  <meta property="og:url" content="https://barley111.github.io/posts/search-without-library.html">
+  <link rel="canonical" href="https://barley111.github.io/posts/search-without-library.html">
+  <meta property="og:image" content="https://barley111.github.io/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0e13">
+  <title>不引库的全文搜索：三十行 JS 的事 · 信号站 SIGNAL.BASE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="../assets/js/theme.js"></script>
+  <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="../feed.xml">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="rail-page">
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
+
+  <aside class="rail" id="rail">
+    <div class="rail-head">TOC.SYSTEM</div>
+    <nav class="rail-nav" id="rail-nav"></nav>
+    <div class="rail-foot">
+      <a href="../index.html">◂ 返回首页</a>
+      <span class="rail-ver">VER 1.8.0</span>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="menu-fab" id="menuBtn">▤ 目录</button>
+
+  <main id="main">
+    <article class="article narrow">
+      <div class="article-head">
+        <div class="crumbs"><a href="../index.html">HOME</a> / POSTS // 005</div>
+        <h1>不引库的全文搜索：三十行 JS 的事</h1>
+        <div class="article-meta">
+          <span class="date">2026-12-27</span>
+          <span class="tag">技术</span>
+          <span class="tag">前端</span>
+          <span>阅读约 6 分钟</span>
+        </div>
+      </div>
+
+      <div class="article-body">
+        <p>静态站想加搜索，常见的三个方案：塞一个第三方搜索服务、构建时生成索引文件、或者干脆只搜标题。前两个都行，但要么多一个外部依赖，要么多一道构建步骤——而这个站的设计前提是「改完 HTML 推上去就完事」，一条构建命令都不想加。</p>
+
+        <p>所以走第三条路：<strong>在浏览器里现抓现建索引</strong>。文章一共四篇、几十 KB，抓一遍几百毫秒，比任何索引方案都划算。</p>
+
+        <div class="callout info">
+          这篇只讲现在线上跑的那套怎么做的，代码都在 <code>assets/js/site-nav.js</code> 里，想看原文件可以直接去仓库翻。
+        </div>
+
+        <h2>第一步：拿卡片，顺手记下正文地址</h2>
+        <p>首页的文章卡片本身就是一条条 <code>a.post-card</code>，带有标题、日期、标签和摘要。先把首页抓下来解析，比单独维护一份 JSON 少一个要同步的地方：</p>
+
+        <pre><code>fetch("index.html")
+  .then(function (r) { return r.text(); })
+  .then(function (html) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var cards = doc.querySelectorAll(".post-card:not(.placeholder)");
+    // 每张卡片 → { href, title, date, tags, text }
+  });</code></pre>
+
+        <p>正文不预先抓：四篇文章全抓一遍要多四个请求，而大多数人只搜标题。真正需要全文时再按需抓，抓到就缓存进 <code>postText{}</code>。</p>
+
+        <h2>第二步：为什么要有「批次号」</h2>
+        <p>搜索框是边打边搜的。敲「浏」「浏览」「浏览器」会连着触发三次，如果每次的结果回来都直接往列表里塞，就会出现「先发后到」——你看到的是上一个关键词的结果，还以为是搜错了。</p>
+
+        <p>解法很土但有效：每次渲染先自增一个号，异步回调里比对，号对不上就直接丢掉。</p>
+
+        <pre><code>var renderSeq = 0;
+
+function renderResults(q) {
+  renderSeq += 1;
+  var mySeq = renderSeq;
+  // …异步抓正文…
+  if (mySeq !== renderSeq) { return; } // 已经有更新的一轮了，丢弃
+  paint(hits);
+}</code></pre>
+
+        <h2>第三步：命中片段怎么截</h2>
+        <p>全文命中不能只给标题，得让人看见那句话。做法是把正文压成一行文本，找到关键词位置，左右各取一段，中间用省略号收尾，再把关键词包进 <code>&lt;mark&gt;</code>：</p>
+
+        <pre><code>var at = text.toLowerCase().indexOf(kw);
+var from = Math.max(0, at - 24);
+var snippet = (from &gt; 0 ? "…" : "") +
+  text.slice(from, at + kw.length + 36) + "…";</code></pre>
+
+        <p>关键词高亮用 <code>textContent</code> 分行拼接，而不是直接 <code>innerHTML</code> 拼字符串——正文里出现尖括号时不会把版式搞坏。</p>
+
+        <div class="callout warn">
+          别用 <code>innerHTML</code> 拼用户输入。搜索词是访客自己打的，直接塞进 HTML 就是自找麻烦；要拼也只拼转义过的片段。
+        </div>
+
+        <h2>第四步：搜不到的时候给什么</h2>
+        <p>「没找到」是最差的终点。现在没命中时给一排相关标签，点一下按主题翻——因为访客真正想找的东西，往往就在同一批标签里。</p>
+
+        <ul>
+          <li>标题摘要命中 → 排前面，显示日期与标签。</li>
+          <li>正文命中 → 单独一组「正文里也提到了」，带上下文片段。</li>
+          <li>都没命中 → 标签入口 + 一句人话，而不是冷冰冰的 0 结果。</li>
+        </ul>
+
+        <h2>还能再快吗</h2>
+        <p>能，但现在没必要。真正要提速时按这个顺序来：给抓到的正文加内存缓存（已经有）、把首页解析结果存 <code>sessionStorage</code>、最后才是预生成索引文件。四篇文章的站点，做到第一步就够了。</p>
+
+        <table>
+          <thead><tr><th>方案</th><th>成本</th><th>适合</th></tr></thead>
+          <tbody>
+            <tr><td>只搜标题摘要</td><td>几乎为零</td><td>十篇以内</td></tr>
+            <tr><td>按需抓正文（现在）</td><td>一次请求 + 几十毫秒解析</td><td>几十篇，纯静态</td></tr>
+            <tr><td>预生成索引</td><td>多一道构建</td><td>上百篇，或要分词排序</td></tr>
+          </tbody>
+        </table>
+
+        <p>一句话总结：<strong>先把「够用」做出来，再谈「更快」</strong>。这个站的搜索现在就是三十来行 JS，没引任何库，搜得到就够。</p>
+
+        <p style="font-family: var(--mono); color: var(--teal); font-size: 14px;">&gt; TRANSMISSION END_</p>
+      </div>
+
+      <div class="article-nav">
+        <a href="../index.html">◂ 返回首页</a>
+        <a href="site-1-7.html">上一篇：信号站 1.7 ▸</a>
+      </div>
+
+      <section class="comments-block">
+        <div class="sec-head">
+          <h2>评论</h2>
+          <span class="mono-tag">COMMENTS</span>
+          <span class="rule"></span>
+        </div>
+        <div data-signal-comments></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 信号站 SIGNAL.BASE</span>
+      <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site-config.js"></script>
+  <script src="../assets/js/site-nav.js"></script>
+  <script src="../assets/js/article.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/comments.js"></script>
+  <script src="../assets/js/bg-pokemon.js"></script>
+</body>
+</html>
