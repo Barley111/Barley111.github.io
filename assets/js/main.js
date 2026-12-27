@@ -315,6 +315,25 @@
     sync();
   });
 
+  /* 首页 HUD 里补一格「书架」：有存货才显示数量，点了就去 shelf.html */
+  var hud = document.querySelector(".hud");
+  if (hud && !hud.querySelector('[data-hud="shelf"]')) {
+    var shelfCount = shelfRead().length;
+    if (shelfCount > 0) {
+      var shelfChip = document.createElement("a");
+      shelfChip.className = "hud-chip";
+      shelfChip.href = "shelf.html";
+      shelfChip.setAttribute("data-hud", "shelf");
+      var s1 = document.createElement("span");
+      s1.textContent = "SHELF";
+      var s2 = document.createElement("b");
+      s2.textContent = "书架 " + (shelfCount < 10 ? "0" + shelfCount : shelfCount);
+      shelfChip.appendChild(s1);
+      shelfChip.appendChild(s2);
+      hud.appendChild(shelfChip);
+    }
+  }
+
   /* ---------- 管理入口：仅站长浏览器可见 ---------- */
   /* 登录过管理终端的浏览器会在 7 天内显示入口链接；游客浏览器完全无痕迹 */
   var ADMIN_FLAG = "signal-admin-last-auth";
