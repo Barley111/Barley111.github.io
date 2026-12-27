@@ -2041,3 +2041,57 @@ a.sr-chip { text-decoration: none; }
 [data-theme="moe"] .callout.info { background: #eef7ff; border-left-color: #5aa9e6; }
 
 @media print { .callout { break-inside: avoid; } }
+
+/* ===== 移动端底部工具条（v1.7.5） ===== */
+@media (max-width: 720px) {
+  html.has-dock body { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
+  .m-dock {
+    position: fixed;
+    left: 10px; right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 320;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 6px;
+    border: 1px solid var(--line, rgba(120, 200, 180, .28));
+    border-radius: 14px;
+    background: rgba(8, 12, 16, .86);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
+  }
+  .m-dock-i {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 2px 5px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--muted, #8ba3a0);
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .m-dock-i svg { width: 20px; height: 20px; }
+  .m-dock-t { font-size: 11px; letter-spacing: .04em; }
+  .m-dock-i:active { background: rgba(120, 200, 180, .12); }
+  .m-dock-i.on { color: var(--accent, #6ee7b7); }
+  .m-dock-i.on::after {
+    content: "";
+    width: 14px; height: 2px;
+    margin-top: 1px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  /* 搜索层打开时压住工具条，避免抢焦点 */
+  body.searching .m-dock { display: none; }
+}
+@media print { .m-dock { display: none !important; } }
+
+/* ===== 导航随滚动收起 / 回弹（v1.7.5） ===== */
+.nav { transition: transform .28s cubic-bezier(.4, 0, .2, 1), box-shadow .25s, background .25s; will-change: transform; }
+.nav.nav-up { transform: translateY(-102%); }
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+@media print { .nav.nav-up { transform: none; } }

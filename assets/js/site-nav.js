@@ -476,6 +476,8 @@
     renderResults("");
     setTimeout(function () { searchInput.focus(); }, 20);
   }
+  /* 给移动端底部工具条复用（v1.7.5） */
+  window.SIGNAL_OPEN_SEARCH = openSearch;
   function closeSearch() {
     if (!searchLayer) { return; }
     searchLayer.hidden = true;
@@ -655,9 +657,25 @@
     topBtn = top;
 
     var header = document.querySelector("header.nav");
+    var lastY = window.scrollY;
+    var hideAt = 0;
     var tick = function () {
       var y = window.scrollY;
-      if (header) { header.classList.toggle("scrolled", y > 8); }
+      if (header) {
+        header.classList.toggle("scrolled", y > 8);
+        /* 向下滚时收起导航，往上回滚 40px 或回到顶部时立刻回来（v1.7.5） */
+        var hidden = header.classList.contains("nav-up");
+        if (!hidden && y > 240 && y - lastY > 6) {
+          header.classList.add("nav-up");
+          hideAt = y;
+          Array.prototype.forEach.call(document.querySelectorAll(".nav-drop.open"), function (d) {
+            d.classList.remove("open");
+          });
+        } else if (hidden && (y < hideAt - 40 || y <= 120)) {
+          header.classList.remove("nav-up");
+        }
+      }
+      lastY = y;
       top.classList.toggle("show", y > 520);
     };
     window.addEventListener("scroll", tick, { passive: true });
@@ -936,4 +954,48 @@
     tools.appendChild(btn);
   });
   window.addEventListener("appinstalled", function () { if (btn) { btn.remove(); btn = null; } });
+})();
+
+/* ---------- 移动端底部工具条（v1.7.5） ----------
+   窄屏时导航收进抽屉，常用动作（首页/归档/搜索/书架）放到底部，
+   用大拇指就能到。只在 ≤720px 显示，桌面端完全不插 DOM 之外的东西。 */
+(function () {
+  if (!window.matchMedia("(max-width: 720px)").matches) { return; }
+  var pre = /\/(posts|countdown)\//.test(location.pathname) ? "../" : "";
+  var here = location.pathname.replace(/.*\//, "");
+  var items = [
+    { k: "home", href: pre + "index.html", label: "首页", en: "HOME",
+      svg: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/>' },
+    { k: "archive", href: pre + "archive.html", label: "归档", en: "LIST",
+      svg: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/>' },
+    { k: "search", label: "搜索", en: "FIND",
+      svg: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>' },
+    { k: "shelf", href: pre + "shelf.html", label: "书架", en: "SHELF",
+      svg: '<path d="M6 4h9a3 3 0 0 1 3 3v13H8a2 2 0 0 1-2-2z"/><path d="M6 18h12"/>' }
+  ];
+  var bar = document.createElement("nav");
+  bar.className = "m-dock";
+  bar.setAttribute("aria-label", "快捷入口");
+  items.forEach(function (it) {
+    var a = document.createElement(it.href ? "a" : "button");
+    if (it.href) { a.href = it.href; }
+    else { a.type = "button"; }
+    a.className = "m-dock-i";
+    if (it.href && here === it.href.replace(/^\.\.\//, "").replace(/^\.\//, "")) {
+      a.classList.add("on");
+      a.setAttribute("aria-current", "page");
+    }
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+      'stroke-linecap="round" stroke-linejoin="round">' + it.svg + "</svg>" +
+      '<span class="m-dock-t">' + it.label + "</span>";
+    a.setAttribute("aria-label", it.label);
+    if (it.k === "search") {
+      a.addEventListener("click", function () {
+        if (window.SIGNAL_OPEN_SEARCH) { window.SIGNAL_OPEN_SEARCH(); }
+      });
+    }
+    bar.appendChild(a);
+  });
+  document.body.appendChild(bar);
+  document.documentElement.classList.add("has-dock");
 })();

@@ -44,6 +44,83 @@
       <div class="log-list" id="logList">
 
         <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.7.5</span><span class="log-date">2026-12-27</span><span class="log-tag">导航</span></div>
+          <h2>手机底部工具条 / 导航跟手收起</h2>
+          <ul>
+            <li>≤720px 的手机上，底部多了一条常驻工具条：<b>首页 / 归档 / 搜索 / 书架</b>，单手就能点，当前页会高亮。</li>
+            <li>桌面与平板上的顶部导航改成「向下滚时收起、往上回滚 40px 立刻回来」，读长文时不被挡住；下拉菜单打开时不会被误收。</li>
+            <li>工具条避开 iPhone 底部安全区，打印时自动隐藏。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.7.4</span><span class="log-date">2026-12-27</span><span class="log-tag">维护</span></div>
+          <h2>页面外壳检查 / 公告条可配置</h2>
+          <ul>
+            <li>新增 <code>tools/audit_pages.py</code> 和双击版 <b>检查外壳.bat</b>：逐个核对 16 个页面是否带着 viewport、description、分享卡、canonical、主题/导航脚本、RSS、skip-link。</li>
+            <li>顶部公告条文案改成不绑版本号的写法，以后发版不用再改它；改什么写在 <code>site-config.js</code> 的 <code>notice</code> 里。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.7.2</span><span class="log-date">2026-12-27</span><span class="log-tag">写作</span></div>
+          <h2>正文组件：提示框 / 并排图</h2>
+          <ul>
+            <li>新增 <code>.callout</code> 提示框（NOTE / TIP / WARN / QUOTE 四种色条），写文章时包一层 div 就能用。</li>
+            <li>新增 <code>.figrow</code> 两张图并排，窄屏自动上下叠。</li>
+            <li><code>posts/TEMPLATE.html</code> 速查里补了这两段的复制模板。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.7.1</span><span class="log-date">2026-12-27</span><span class="log-tag">搜索</span></div>
+          <h2>搜索升级成全文</h2>
+          <ul>
+            <li>以前只搜标题、摘要、标签；现在点「正文也提到了」会把正文里命中的句子带上下文列出来，关键词高亮。</li>
+            <li>支持 <code>index.html?s=关键词</code> 直接带词进搜索，链接可以分享。</li>
+            <li>标题摘要都没命中时，给一排相关标签直接跳标签索引。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.7.0</span><span class="log-date">2026-12-27</span><span class="log-tag">体验</span></div>
+          <h2>NEW 角标 / 站内公告 / 目录高亮</h2>
+          <ul>
+            <li>14 天内的新文章卡片会自动带 <b>NEW · N 天前</b>，过期自动消失，不用手动改。</li>
+            <li>顶部多了一条站内公告，访客点 ✕ 后本机不再显示（文案在 <code>site-config.js</code>）。</li>
+            <li>窄屏内联目录会跟着滚动高亮当前小节。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.6.10</span><span class="log-date">2026-12-27</span><span class="log-tag">维护</span></div>
+          <h2>标签云分级 / 发布前自检</h2>
+          <ul>
+            <li>标签云按文章数量分三档字号，一眼看出哪些是主标签。</li>
+            <li><code>发布博客.bat</code> 加了自检闸门：检查不过就不打包发布。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.6.9</span><span class="log-date">2026-12-27</span><span class="log-tag">维护</span></div>
+          <h2>HUD 书架计数 / 文档补齐</h2>
+          <ul>
+            <li>书架里有存货时，首页 HUD 多一格 <b>SHELF</b> 显示数量。</li>
+            <li>README 与优化路线图补齐这一轮改了什么，新增页面进目录树。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.6.8</span><span class="log-date">2026-12-27</span><span class="log-tag">功能</span></div>
+          <h2>更新日志页 / 下拉菜单键盘可用</h2>
+          <ul>
+            <li>新页面 <a href="changelog.html">changelog.html</a>：就是你现在看的这页。</li>
+            <li>下拉菜单支持键盘：<kbd>↓</kbd> 展开、<kbd>↑↓</kbd> 移动、<kbd>Esc</kbd> 收回、点到别处自动关。</li>
+            <li>RSS 与 sitemap 收录新页面。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
           <div class="log-head"><span class="log-ver">v1.6.7</span><span class="log-date">2026-12-27</span><span class="log-tag">功能</span></div>
           <h2>稍后读（书架）</h2>
           <ul>
