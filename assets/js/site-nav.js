@@ -108,6 +108,42 @@
           btn.setAttribute("aria-expanded", open ? "true" : "false");
         });
         menu.addEventListener("click", function () { closeMenus(); });
+
+        /* 键盘操作：↓ 展开并进第一项，↑↓/Home/End 在菜单里走，Esc 收起来 */
+        var menuItems = Array.prototype.slice.call(menu.querySelectorAll(".nav-menu-item"));
+        function focusItem(idx) {
+          if (!menuItems.length) { return; }
+          var n = (idx + menuItems.length) % menuItems.length;
+          menuItems[n].focus();
+        }
+        btn.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            closeMenus(wrap);
+            wrap.classList.add("open");
+            btn.setAttribute("aria-expanded", "true");
+            focusItem(0);
+          }
+        });
+        menu.addEventListener("keydown", function (e) {
+          var cur = menuItems.indexOf(document.activeElement);
+          if (e.key === "ArrowDown") { e.preventDefault(); focusItem(cur + 1); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); focusItem(cur - 1); }
+          else if (e.key === "Home") { e.preventDefault(); focusItem(0); }
+          else if (e.key === "End") { e.preventDefault(); focusItem(menuItems.length - 1); }
+          else if (e.key === "Escape") {
+            e.preventDefault();
+            closeMenus();
+            btn.focus();
+          }
+        });
+        /* Tab 离开整个分组时顺手收起，别留一块悬空面板 */
+        wrap.addEventListener("focusout", function (e) {
+          if (e.relatedTarget && !wrap.contains(e.relatedTarget)) {
+            wrap.classList.remove("open");
+            btn.setAttribute("aria-expanded", "false");
+          }
+        });
         nav.appendChild(wrap);
       } else {
         var a2 = el("a", isCurrent(item.href) ? "active" : "");

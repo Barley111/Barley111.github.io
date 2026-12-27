@@ -6,7 +6,7 @@
     <link>https://barley111.github.io/</link>
     <description>ZP 的个人博客：游戏、音乐、故事，以及一切值得折腾的事。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 27 Dec 2026 15:07:55 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 15:34:23 +0800</lastBuildDate>
     <atom:link href="https://barley111.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>来自深渊的信号 —— 信号站深夜观测记录</title>
@@ -18,20 +18,20 @@
       <category>克苏鲁</category>
     </item>
     <item>
-      <title>信号站搭建记录 —— 一个人也能点亮一座基站</title>
-      <link>https://barley111.github.io/posts/build-log.html</link>
-      <guid isPermaLink="true">https://barley111.github.io/posts/build-log.html</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 +0800</pubDate>
-      <description>零依赖、离线可写、随时可以搬上 GitHub Pages：这个博客是怎么从零搭起来的，为什么选择纯手写静态页面，以及接下来还打算折腾什么。</description>
-      <category>技术</category>
-    </item>
-    <item>
       <title>初次连接 // HELLO WORLD</title>
       <link>https://barley111.github.io/posts/hello-world.html</link>
       <guid isPermaLink="true">https://barley111.github.io/posts/hello-world.html</guid>
       <pubDate>Wed, 11 Nov 2026 00:00:00 +0800</pubDate>
       <description>开博第一篇：这座信号站是用来做什么的，以后会发送哪些信号，以及为什么在算法时代还要拥有一个「自己的地方」。</description>
       <category>随笔</category>
+    </item>
+    <item>
+      <title>信号站搭建记录 —— 一个人也能点亮一座基站</title>
+      <link>https://barley111.github.io/posts/build-log.html</link>
+      <guid isPermaLink="true">https://barley111.github.io/posts/build-log.html</guid>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0800</pubDate>
+      <description>零依赖、离线可写、随时可以搬上 GitHub Pages：这个博客是怎么从零搭起来的，为什么选择纯手写静态页面，以及接下来还打算折腾什么。</description>
+      <category>技术</category>
     </item>
   </channel>
 </rss>

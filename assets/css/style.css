@@ -1955,3 +1955,22 @@ html[data-theme="moe"] .nav { border-bottom-color: #ffd3e4; }
 .shelf-clear:hover:not(:disabled) { color: #ff6b81; border-color: rgba(255, 107, 129, 0.5); }
 .shelf-clear:disabled { opacity: 0.4; cursor: default; }
 @media (max-width: 640px) { .post-card .pc-save { width: 24px; height: 24px; font-size: 14px; } }
+
+
+/* ---------- 更新日志页 ---------- */
+.log-list { display: flex; flex-direction: column; gap: 18px; margin-top: 8px; }
+.log-item { padding: 16px 20px; border: 1px solid var(--line); border-left: 3px solid var(--teal-soft); background: rgba(255, 255, 255, 0.014); }
+.log-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.log-ver { font: 12px/1 var(--mono); letter-spacing: 0.12em; color: var(--teal); }
+.log-date { font: 10.5px/1 var(--mono); letter-spacing: 0.1em; color: var(--text-dim); }
+.log-tag { margin-left: auto; font: 10px/1 var(--mono); letter-spacing: 0.14em; color: var(--text-dim); border: 1px solid var(--line); padding: 4px 8px; }
+.log-item h2 { font-size: 18px; color: var(--text-bright); margin-bottom: 10px; letter-spacing: 0.02em; }
+.log-item ul { margin: 0; padding-left: 20px; }
+.log-item li { color: var(--text-dim); font-size: 14.5px; line-height: 1.85; }
+.log-item li b { color: var(--text-bright); font-weight: 600; }
+.log-item li a { color: var(--teal); text-decoration: none; border-bottom: 1px dotted var(--teal-soft); }
+.log-item li a:hover { color: var(--text-bright); }
+[data-theme="moe"] .log-item { border-radius: 14px; background: rgba(255, 255, 255, 0.72); border-color: #ffd3e4; border-left-color: #ff9cc4; }
+[data-theme="moe"] .log-ver { color: #e0568b; }
+[data-theme="moe"] .log-item h2 { color: #463742; }
+@media (max-width: 640px) { .log-item { padding: 14px 16px; } .log-item h2 { font-size: 16px; } .log-tag { margin-left: 0; } }

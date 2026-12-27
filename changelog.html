@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="更新日志 —— 信号站每次改了什么，按版本记在这里。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="信号站 SIGNAL.BASE">
+  <meta property="og:title" content="更新日志 // CHANGELOG · 信号站 SIGNAL.BASE">
+  <meta property="og:description" content="信号站每次改了什么，按版本记在这里。">
+  <meta property="og:url" content="https://barley111.github.io/changelog.html">
+  <link rel="canonical" href="https://barley111.github.io/changelog.html">
+  <meta property="og:image" content="https://barley111.github.io/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0e13">
+  <title>更新日志 // CHANGELOG · 信号站 SIGNAL.BASE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/theme.js"></script>
+  <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
+
+  <main id="main">
+    <section class="article narrow">
+      <div class="article-head">
+        <div class="crumbs"><a href="index.html">HOME</a> / CHANGELOG // 更新日志</div>
+        <h1>更新日志</h1>
+        <div class="article-meta">
+          <span>CHANGELOG.LOG</span>
+          <span class="date">按版本倒序 · 最新在最上面</span>
+        </div>
+      </div>
+
+      <p class="fb-note reveal">这里记站点本身改了什么（不是文章）。想看更细的技术笔记，去 <a href="posts/build-log.html">《信号站搭建记录》</a>；想自己改，看 <a href="https://github.com/Barley111/Barley111.github.io" target="_blank" rel="noopener">GitHub 仓库</a> 的提交记录也行。</p>
+
+      <div class="log-list" id="logList">
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.6.7</span><span class="log-date">2026-12-27</span><span class="log-tag">功能</span></div>
+          <h2>稍后读（书架）</h2>
+          <ul>
+            <li>首页每张文章卡片右上角多了 <b>☆</b>，点一下就存进本机书架，再点变 <b>★</b> 移出。</li>
+            <li>文章页工具条也加了「☆ 稍后读」，看一半先存着下次再来。</li>
+            <li>新页面 <a href="shelf.html">shelf.html</a>：书架清单、统计、单条删除、一键清空。</li>
+            <li>数据只存在浏览器 localStorage（<code>signal-shelf</code>），不上传、不同步。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.6.6</span><span class="log-date">2026-12-27</span><span class="log-tag">体验</span></div>
+          <h2>内联目录 / 归档深链 / 离线页</h2>
+          <ul>
+            <li>窄屏没有左侧导览栏时，正文顶部出现可折叠「本页目录」，点标题直接跳。</li>
+            <li>归档页支持 <code>?tag=技术&amp;q=关键词&amp;page=2</code> 深链，筛选状态会写回地址栏，能直接分享。</li>
+            <li>新增 <a href="offline.html">offline.html</a>：断网且没有缓存时给一条路，列出本机缓存里还能打开的页面。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.6.5</span><span class="log-date">2026-12-27</span><span class="log-tag">视觉</span></div>
+          <h2>首页「最新信号」重排</h2>
+          <ul>
+            <li>改成两条式：上面一行标签 + 日期分类，下面一行标题 + 「读这一篇 ▸」，窄屏不再挤成一团。</li>
+            <li>萌二主题下同步换成浅粉卡片，离线预缓存补上统计 / 友链 / 关于三页。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.6.4</span><span class="log-date">2026-12-27</span><span class="log-tag">细节</span></div>
+          <h2>回到顶部进度环 + 备份脚本</h2>
+          <ul>
+            <li>浮动的返回顶部按钮变圆形，外圈是一圈跟着阅读进度走的环。</li>
+            <li>双击 <code>备份博客.bat</code> 就能把整站压成 zip 存进 <code>backups/</code>，发布时会自动跳过压缩包。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.6.3</span><span class="log-date">2026-12-27</span><span class="log-tag">维护</span></div>
+          <h2>首页文章卡片自动同步</h2>
+          <ul>
+            <li>新脚本 <code>tools/sync_posts.py</code>：扫 <code>posts/</code> 生成首页卡片，已有的标题和英文代号不会被覆盖。</li>
+            <li>发布脚本第一步就自动跑一次，写完文章不用再手改首页；<code>新建文章.bat</code> 也会顺带同步。</li>
+            <li>另加 <code>同步首页.bat</code>、<code>检查站点.bat</code>、<code>冒烟测试.bat</code>，都是双击即用。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.6.2</span><span class="log-date">2026-12-27</span><span class="log-tag">体验</span></div>
+          <h2>最新信号条 / 友链排版 / 评论重试</h2>
+          <ul>
+            <li>首页顶部多了一条「最新信号」，自动取最新一篇。</li>
+            <li>修好友链卡片被「待填」角标压住、窄列文字挤在一起的问题。</li>
+            <li>评论加载失败时给出原因 + 「↻ 重试」按钮，不再是干瞪眼。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.6.1</span><span class="log-date">2026-12-27</span><span class="log-tag">结构</span></div>
+          <h2>三栏页脚 / 续读记忆 / 正文元素补齐</h2>
+          <ul>
+            <li>页脚改成三栏：站名 + 站内地图 + 订阅关注，信息不再一行挤。</li>
+            <li>读到一半关掉页面，下次进来会问「上次读到 55% · 继续读」，卡片上也标「读到 N%」。</li>
+            <li>正文补上表格、图注、折叠块、键位、高亮的样式，窄屏表格可横向滑。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.6.0</span><span class="log-date">2026-12-27</span><span class="log-tag">功能</span></div>
+          <h2>数据看板 / 主题三态 / 标签深链</h2>
+          <ul>
+            <li>新页面 <a href="stats.html">stats.html</a>：篇数、累计字数、建站天数、年度节奏、标签分布一次看完。</li>
+            <li>主题从两档变三档：终端 → 萌二 → 跟随系统（按钮右下角有 A 角标）。</li>
+            <li>标签页支持 <code>tags.html#技术</code> 深链，文章头的标签变成可点链接。</li>
+            <li>快捷键 G 组合（G 后接 H/A/S/T/L…）直达各页；能装成 PWA 的浏览器会出现安装按钮。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.5.x</span><span class="log-date">2026-12-26 及以前</span><span class="log-tag">地基</span></div>
+          <h2>搜索 / 归档分页 / 灯箱 / 离线可读</h2>
+          <ul>
+            <li>全站搜索（Ctrl+K）、暗色主题切换、阅读进度条、返回顶部。</li>
+            <li>归档分页与标签筛选、文章图片灯箱、代码块一键复制、公式按需加载。</li>
+            <li>Service Worker 离线缓存、RSS 订阅、sitemap、OG 分享封面。</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 信号站 SIGNAL.BASE</span>
+      <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/site-nav.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bg-pokemon.js"></script>
+  <script src="assets/js/seo.js" defer></script>
+</body>
+</html>
