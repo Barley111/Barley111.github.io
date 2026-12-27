@@ -2210,3 +2210,18 @@ a.sr-chip { text-decoration: none; }
 [data-theme="moe"] .ld-btn { border-color: #ffd3e4; background: #fff6fa; }
 [data-theme="moe"] .ld-btn:hover { border-color: #ff6fa5; color: #e0518c; }
 @media print { .ld-row { display: none; } }
+/* ===== 移动端底部工具条：避让页脚与回到顶部（v1.8.3） ===== */
+@media (max-width: 720px) {
+  html.has-dock body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  html.has-dock .to-top { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); right: 16px; }
+  html.has-dock .footer { margin-bottom: 0; }
+}
+/* ===== 萌二主题下的底部工具条（v1.8.3） ===== */
+[data-theme="moe"] .m-dock {
+  background: rgba(255, 255, 255, .92);
+  border-color: #ffd3e4;
+  box-shadow: 0 8px 24px rgba(255, 111, 165, .22);
+}
+[data-theme="moe"] .m-dock-i { color: #b9738f; }
+[data-theme="moe"] .m-dock-i.on { color: #e0518c; }
+[data-theme="moe"] .m-dock-i:active { background: #ffeaf3; }
