@@ -1999,3 +1999,45 @@ a.sr-chip { text-decoration: none; }
 /* full-text search group */
 .sr-hint.sr-group { margin-top: 4px; border-top: 1px dashed var(--line); padding-top: 10px; }
 .sr-item.sr-body-hit { border-left-color: var(--teal-soft); }
+
+/* 正文提示框：写文章时用 <div class="callout tip">…</div>，变体 info / tip / warn / quote */
+.callout {
+  position: relative;
+  margin: 22px 0;
+  padding: 14px 18px 14px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal-soft);
+  background: rgba(57, 197, 187, 0.05);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.85;
+}
+.callout::before {
+  content: "NOTE";
+  display: block;
+  margin-bottom: 6px;
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.18em;
+  color: var(--teal);
+}
+.callout > :first-child { margin-top: 0; }
+.callout > :last-child { margin-bottom: 0; }
+.callout.info { border-left-color: #5aa9e6; background: rgba(90, 169, 230, 0.07); }
+.callout.info::before { content: "INFO"; color: #5aa9e6; }
+.callout.tip { border-left-color: var(--teal); background: rgba(57, 197, 187, 0.07); }
+.callout.tip::before { content: "TIP"; color: var(--teal); }
+.callout.warn { border-left-color: #ffb454; background: rgba(255, 180, 84, 0.08); }
+.callout.warn::before { content: "WARN"; color: #ffb454; }
+.callout.quote { border-left-color: var(--text-dim); background: transparent; font-style: italic; color: var(--text-dim); }
+.callout.quote::before { content: "QUOTE"; }
+
+/* 并排图：<div class="figrow"><figure>…</figure><figure>…</figure></div> */
+.figrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 22px 0; }
+.figrow figure { margin: 0; }
+
+[data-theme="moe"] .callout { border-radius: 14px; background: rgba(255, 255, 255, 0.75); border-color: #ffd3e4; border-left-color: #ff9cc4; }
+[data-theme="moe"] .callout::before { color: #e0568b; }
+[data-theme="moe"] .callout.warn { background: #fff6e8; border-left-color: #ffb454; }
+[data-theme="moe"] .callout.info { background: #eef7ff; border-left-color: #5aa9e6; }
+
+@media print { .callout { break-inside: avoid; } }
