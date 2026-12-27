@@ -2225,3 +2225,21 @@ a.sr-chip { text-decoration: none; }
 [data-theme="moe"] .m-dock-i { color: #b9738f; }
 [data-theme="moe"] .m-dock-i.on { color: #e0518c; }
 [data-theme="moe"] .m-dock-i:active { background: #ffeaf3; }
+
+/* ===== 阅读足迹筛选条（v1.8.5） ===== */
+.his-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.his-chip {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.his-chip:hover { color: var(--text); border-color: var(--line-bright); }
+.his-chip.on { color: #0a0e13; border-color: var(--teal); background: var(--teal); }
+.his-sort { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); display: inline-flex; align-items: center; gap: 6px; }
+[data-theme="moe"] .his-chip.on { color: #fff; border-color: #ff6fa5; background: #ff6fa5; }
+@media print { .his-filter { display: none; } }

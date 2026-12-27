@@ -50,6 +50,7 @@
           <span class="rule"></span>
           <button class="shelf-clear" id="hisClear" type="button">清空足迹</button>
         </div>
+        <div class="his-filter" id="hisFilter"></div>
         <div class="arch-list" id="hisList">
           <div class="sc-empty">&gt; 正在读取本机阅读记录……</div>
         </div>
@@ -133,13 +134,44 @@
       });
       if (clearBtn) { clearBtn.disabled = !rows.length; }
     }
+    var view = { filter: "all", sort: "recent" };   /* v1.8.5 */
+    function drawFilter() {
+      var box = document.getElementById("hisFilter");
+      if (!box) { return; }
+      box.textContent = "";
+      [["all", "全部"], ["todo", "未读完"], ["done", "已读完"]].forEach(function (f) {
+        var b = el("button", "his-chip" + (view.filter === f[0] ? " on" : ""), f[1]);
+        b.type = "button";
+        b.addEventListener("click", function () { view.filter = f[0]; render(); });
+        box.appendChild(b);
+      });
+      var sp = el("span", "his-sort");
+      sp.appendChild(document.createTextNode("排序 "));
+      var sb = el("button", "his-chip", view.sort === "recent" ? "最近读过" : "进度最高");
+      sb.type = "button";
+      sb.title = "点一下换一种排序";
+      sb.addEventListener("click", function () {
+        view.sort = view.sort === "recent" ? "progress" : "recent";
+        render();
+      });
+      sp.appendChild(sb);
+      box.appendChild(sp);
+    }
+
     function render() {
-      var rows = collect().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+      drawFilter();
+      var rows = collect();
+      if (view.filter === "todo") { rows = rows.filter(function (r) { return r.pct < 93; }); }
+      if (view.filter === "done") { rows = rows.filter(function (r) { return r.pct >= 93; }); }
+      rows.sort(function (a, b) {
+        if (view.sort === "progress") { return b.pct - a.pct || (b.at || 0) - (a.at || 0); }
+        return (b.at || 0) - (a.at || 0);
+      });
       drawStats(rows);
       listBox.textContent = "";
       if (!rows.length) {
         var empty = el("div", "sc-empty");
-        empty.appendChild(document.createTextNode("> 还没有阅读记录。去 "));
+        empty.appendChild(document.createTextNode(view.filter === "done" ? "> 还没有读完的记录，慢慢来。" : view.filter === "todo" ? "> 没有读到一半的文章，都读完了。" : "> 还没有阅读记录。去 "));
         var a = el("a", null, "首页");
         a.href = "index.html";
         empty.appendChild(a);
