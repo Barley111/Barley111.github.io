@@ -126,6 +126,53 @@
     card.appendChild(tag);
   });
 
+  /* ---------- 继续阅读：上次读到一半的那篇，首页给条捷径（v1.7.7） ---------- */
+  (function () {
+    if (!chipHost) { return; }
+    var best = null;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf("signal-read:") !== 0) { continue; }
+        var path = k.slice("signal-read:".length);
+        var pct = parseInt(localStorage.getItem(k) || "0", 10) || 0;
+        if (pct < 8 || pct > 92) { continue; }
+        var at = parseInt(localStorage.getItem("signal-read-at:" + path) || "0", 10) || 0;
+        if (!best || at > best.at) { best = { path: path, pct: pct, at: at }; }
+      }
+    } catch (e) { return; }
+    if (!best) { return; }
+
+    var hit = null;
+    Array.prototype.forEach.call(postCards, function (card) {
+      if (hit) { return; }
+      var href = card.getAttribute("href");
+      var real = "";
+      try { real = new URL(href, location.href).pathname; } catch (e) { return; }
+      if (real === best.path) { hit = card; }
+    });
+    if (!hit) { return; }
+    var h3 = hit.querySelector("h3");
+    var href = hit.getAttribute("href");
+
+    var bar = document.createElement("div");
+    bar.className = "resume-bar";
+    bar.innerHTML =
+      '<span class="rb-k">上次读到</span>' +
+      '<a class="rb-link"></a>' +
+      '<span class="rb-pct"></span>' +
+      '<span class="rb-go">接着读 ▸</span>' +
+      '<button class="rb-x" type="button" aria-label="收起">✕</button>';
+    var a = bar.querySelector(".rb-link");
+    a.href = href || "#posts";
+    a.textContent = h3 ? h3.textContent.trim() : best.path;
+    bar.querySelector(".rb-pct").textContent = best.pct + "%";
+    bar.querySelector(".rb-x").addEventListener("click", function () { bar.remove(); });
+
+    var hud = chipHost;
+    if (hud.parentNode) { hud.parentNode.insertBefore(bar, hud.nextSibling); }
+  })();
+
   /* ---------- 最新一条信号：直接读页面里的第一张文章卡 ---------- */
   var boxLatest = document.getElementById("latestSignal");
   if (boxLatest && postCards.length) {
