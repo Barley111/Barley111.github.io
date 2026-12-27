@@ -332,6 +332,7 @@
      索引来源：首页 POSTS:AUTO 区块里的文章卡片（无需手动维护）
      ============================================================ */
   var searchLayer = null, searchInput = null, searchList = null, postsCache = null, activeIndex = -1;
+  var postText = {}, renderSeq = 0;   /* 正文全文索引缓存 + 结果批次号 */
 
   function buildSearch() {
     var layer = el("div", "search-layer");
@@ -385,6 +386,18 @@
     searchLayer = layer;
     searchInput = input;
     searchList = list;
+
+    /* ?s=关键词 可直接带着搜索进来（能分享搜索结果） */
+    try {
+      var q0 = new URLSearchParams(location.search).get("s");
+      if (q0) {
+        setTimeout(function () {
+          openSearch();
+          input.value = q0;
+          renderResults(q0);
+        }, 60);
+      }
+    } catch (e) { }
 
     document.addEventListener("keydown", function (e) {
       var t = e.target || {};
@@ -484,6 +497,7 @@
 
   function renderResults(q) {
     q = (q || "").trim().toLowerCase();
+    renderSeq += 1;
     searchList.innerHTML = "";
 
     if (!q) {
@@ -518,9 +532,29 @@
       var hits = posts.filter(function (p) {
         return (p.title + " " + p.desc + " " + p.tags + " " + p.date).toLowerCase().indexOf(q) > -1;
       });
+      var emptyNode = null;
       if (!hits.length) {
-        searchList.appendChild(el("div", "sr-empty", "没有找到含「" + q + "」的信号，换个词试试。"));
-        return;
+        emptyNode = el("div", "sr-empty", "标题和摘要里没有「" + q + "」，下面翻翻正文有没有提到。");
+        searchList.appendChild(emptyNode);
+        /* 没命中就给条路：按标签翻，别让搜索变成死胡同 */
+        var tagSet = [];
+        posts.forEach(function (p) {
+          (p.tags || "").split(/\s*·\s*|\s+/).forEach(function (t) {
+            t = t.trim();
+            if (t && tagSet.indexOf(t) === -1) { tagSet.push(t); }
+          });
+        });
+        if (tagSet.length) {
+          var th = el("div", "sr-hint");
+          th.appendChild(el("span", null, "按标签找："));
+          tagSet.slice(0, 8).forEach(function (t) {
+            var tb = el("a", "sr-chip", t);
+            tb.href = BASE + "tags.html#" + encodeURIComponent(t);
+            th.appendChild(tb);
+          });
+          searchList.appendChild(th);
+        }
+        /* 不 return：下面还要再搜一遍正文，标题没中不代表正文里没提 */
       }
       hits.forEach(function (p) {
         var a = el("a", "sr-item");
@@ -538,6 +572,50 @@
         }
         searchList.appendChild(a);
       });
+
+      /* 正文全文命中：篇数少，顺手把正文也搜一遍，抓过的存进 postText 免得反复下 */
+      if (q.length >= 2) {
+        var mySeq = renderSeq;
+        Promise.all(posts.map(function (p) {
+          if (postText[p.href] != null) { return Promise.resolve(postText[p.href]); }
+          return fetch(BASE + p.href, { cache: "no-cache" })
+            .then(function (r) { return r.ok ? r.text() : ""; })
+            .then(function (t) {
+              var d = new DOMParser().parseFromString(t, "text/html");
+              var b = d.querySelector(".article-body");
+              var txt = b ? b.textContent.replace(/\s+/g, " ").trim() : "";
+              postText[p.href] = txt;
+              return txt;
+            })
+            .catch(function () { postText[p.href] = ""; return ""; });
+        })).then(function (texts) {
+          if (mySeq !== renderSeq) { return; }   /* 用户又敲了字，这批结果作废 */
+          var extra = [];
+          texts.forEach(function (txt, i) {
+            var p = posts[i];
+            if (!txt || hits.indexOf(p) > -1) { return; }
+            var at = txt.toLowerCase().indexOf(q);
+            if (at < 0) { return; }
+            extra.push({ p: p, ctx: txt.slice(Math.max(0, at - 26), at + q.length + 46) });
+          });
+          if (!extra.length) { return; }
+          if (emptyNode && emptyNode.parentNode) { emptyNode.remove(); }
+          var gh = el("div", "sr-hint sr-group");
+          gh.appendChild(el("span", null, "正文里也提到了："));
+          searchList.appendChild(gh);
+          extra.slice(0, 5).forEach(function (x) {
+            var a2 = el("a", "sr-item sr-body-hit");
+            a2.href = BASE + x.p.href;
+            var top2 = el("div", "sr-top");
+            top2.appendChild(el("span", "sr-title", x.p.title));
+            a2.appendChild(top2);
+            var pe = el("p", "sr-desc");
+            pe.appendChild(highlight("…" + x.ctx + "…", q));
+            a2.appendChild(pe);
+            searchList.appendChild(a2);
+          });
+        }).catch(function () { });
+      }
     }).catch(function () {
       searchList.innerHTML = "";
       searchList.appendChild(el("div", "sr-empty", "索引读取失败：用 file:// 直接打开时浏览器会拦截读取，请用「启动博客.bat」启动本地服务器后再搜索。"));
@@ -740,7 +818,10 @@
     n: GO_PREFIX + "links.html",
     m: GO_PREFIX + "feedback.html",
     g: GO_PREFIX + "games.html",
-    p: GO_PREFIX + "index.html#projects"
+    p: GO_PREFIX + "index.html#projects",
+    b: GO_PREFIX + "shelf.html",
+    c: GO_PREFIX + "changelog.html",
+    d: GO_PREFIX + "schedule.html"
   };
 
   function build() {
@@ -756,7 +837,7 @@
       '<ul class="keys-list">' +
       '<li><kbd>/</kbd><kbd>Ctrl</kbd>+<kbd>K</kbd><span>打开站内搜索</span></li>' +
       '<li><kbd>T</kbd><span>主题循环：终端 → 萌二 → 跟随系统</span></li>' +
-      '<li><kbd>G</kbd><kbd>H</kbd><span>两键跳转：G 后接 H 首页 / A 归档 / S 统计 / T 标签 / L 生活 / N 友链 / M 留言 / G 游戏</span></li>' +
+      '<li><kbd>G</kbd><kbd>H</kbd><span>两键跳转：G 后接 H 首页 / A 归档 / S 统计 / T 标签 / L 生活 / N 友链 / M 留言 / G 游戏 / B 书架 / C 日志 / D 日程</span></li>' +
       '<li><kbd>?</kbd><span>打开这份说明</span></li>' +
       '<li><kbd>Esc</kbd><span>关掉搜索 / 灯箱 / 本面板</span></li>' +
       '<li><kbd>←</kbd><kbd>→</kbd><span>文章页：上一篇 / 下一篇；图片灯箱里：翻图</span></li>' +
