@@ -164,6 +164,30 @@
         });
         tools.appendChild(shareWrap);
 
+        /* 稍后读：本机存一份，shelf.html 里统一看 */
+        if (window.SIGNAL_SHELF) {
+          var shItem = {
+            href: "posts/" + here,
+            title: postTitle.trim(),
+            date: ((document.querySelector(".article-meta .date") || {}).textContent || "").trim(),
+            tags: Array.prototype.map.call(document.querySelectorAll(".article-meta .tag"), function (t) { return t.textContent.trim(); })
+          };
+          var sh = el("button", "pt-copy pt-shelf", "");
+          sh.type = "button";
+          function syncShelf() {
+            var on = window.SIGNAL_SHELF.has(shItem.href);
+            sh.textContent = on ? "★ 已在稍后读" : "☆ 稍后读";
+            sh.classList.toggle("on", on);
+          }
+          sh.addEventListener("click", function () {
+            var added = window.SIGNAL_SHELF.toggle(shItem);
+            syncShelf();
+            toast(added ? "已加入稍后读 ★" : "已移出稍后读");
+          });
+          syncShelf();
+          tools.appendChild(sh);
+        }
+
         /* 正文字号：A− / A+，选择存在本机，下次打开还是这个大小 */
         var FS_KEY = "signal-read-size";
         var bodyEl = document.querySelector(".article-body");

@@ -1935,3 +1935,23 @@ html[data-theme="moe"] .nav { border-bottom-color: #ffd3e4; }
   .art-toc .toc-list a { color: var(--text); text-decoration: none; }
   .art-toc .toc-list a:hover { color: var(--teal); }
 }
+
+
+/* ---------- 稍后读（书架） ---------- */
+.post-card .pc-save { position: absolute; top: 10px; right: 12px; z-index: 3; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; color: var(--text-dim); background: rgba(10, 14, 19, 0.72); border: 1px solid var(--line); cursor: pointer; opacity: 0; transition: opacity 0.18s ease, color 0.18s ease, transform 0.18s ease; }
+.post-card:hover .pc-save, .post-card .pc-save.on, .post-card .pc-save:focus-visible { opacity: 1; }
+.post-card .pc-save:hover { color: var(--teal); border-color: var(--teal-soft); }
+.post-card .pc-save.on { color: var(--teal); }
+.post-card .pc-save.pop { transform: scale(1.28); }
+@media (hover: none) { .post-card .pc-save { opacity: 1; } }
+[data-theme="moe"] .post-card .pc-save { border-radius: 50%; background: rgba(255, 255, 255, 0.86); color: #b9859b; border-color: #ffd3e4; }
+[data-theme="moe"] .post-card .pc-save.on { color: #e0568b; }
+.pt-shelf.on { color: var(--teal); border-color: var(--teal-soft); }
+.shelf-row { display: flex; align-items: stretch; gap: 10px; }
+.shelf-row .shelf-link { flex: 1 1 auto; min-width: 0; display: block; text-decoration: none; color: inherit; }
+.shelf-row .shelf-del { flex: 0 0 auto; align-self: center; width: 32px; height: 32px; background: transparent; border: 1px solid var(--line); color: var(--text-dim); cursor: pointer; font-size: 13px; }
+.shelf-row .shelf-del:hover { color: #ff6b81; border-color: rgba(255, 107, 129, 0.5); }
+.shelf-clear { margin-left: auto; font: 10px/1 var(--mono); letter-spacing: 0.12em; padding: 6px 10px; background: transparent; border: 1px solid var(--line); color: var(--text-dim); cursor: pointer; }
+.shelf-clear:hover:not(:disabled) { color: #ff6b81; border-color: rgba(255, 107, 129, 0.5); }
+.shelf-clear:disabled { opacity: 0.4; cursor: default; }
+@media (max-width: 640px) { .post-card .pc-save { width: 24px; height: 24px; font-size: 14px; } }

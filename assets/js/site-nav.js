@@ -669,6 +669,8 @@
     clearTimeout(t._timer);
     t._timer = setTimeout(function () { t.classList.remove("show"); }, 2200);
   }
+  /* 给别的脚本（稍后读、复制等）复用同一个提示条 */
+  window.SIGNAL_TOAST = toast;
   document.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest("[data-todo]") : null;
     if (!el) { return; }

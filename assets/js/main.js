@@ -250,6 +250,71 @@
     });
   }
 
+  /* ---------- 稍后读：卡片右上角 ☆，本机保存，shelf.html 统一看 ---------- */
+  /* 存的东西：{href, title, date, tags[]}；只在本机，不上传 */
+  var SHELF_KEY = "signal-shelf";
+  function shelfRead() {
+    try { return JSON.parse(localStorage.getItem(SHELF_KEY) || "[]") || []; } catch (e) { return []; }
+  }
+  function shelfWrite(list) {
+    try { localStorage.setItem(SHELF_KEY, JSON.stringify(list)); } catch (e) { }
+  }
+  function shelfHas(href) {
+    var list = shelfRead();
+    for (var i = 0; i < list.length; i++) { if (list[i].href === href) { return true; } }
+    return false;
+  }
+  function shelfToggle(item) {
+    var list = shelfRead();
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) { if (list[i].href === item.href) { idx = i; } }
+    if (idx > -1) { list.splice(idx, 1); } else { list.unshift(item); }
+    shelfWrite(list);
+    return idx === -1;   /* true = 刚加入 */
+  }
+  window.SIGNAL_SHELF = { read: shelfRead, write: shelfWrite, has: shelfHas, toggle: shelfToggle };
+
+  Array.prototype.forEach.call(document.querySelectorAll(".post-card:not(.placeholder)"), function (card) {
+    var href = card.getAttribute("href");
+    if (!href) { return; }
+    var h3 = card.querySelector("h3");
+    var dateEl = card.querySelector(".date");
+    var tags = Array.prototype.map.call(card.querySelectorAll(".tag"), function (t) { return t.textContent.trim(); });
+
+    var btn = document.createElement("span");
+    btn.className = "pc-save" + (shelfHas(href) ? " on" : "");
+    btn.setAttribute("role", "button");
+    btn.setAttribute("tabindex", "0");
+    btn.title = "稍后读（存在本机）";
+    btn.textContent = "☆";
+    function sync() {
+      var on = shelfHas(href);
+      btn.classList.toggle("on", on);
+      btn.textContent = on ? "★" : "☆";
+      btn.title = on ? "已在稍后读，点一下移出" : "稍后读（存在本机）";
+    }
+    function flip(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var added = shelfToggle({
+        href: href,
+        title: h3 ? h3.textContent.trim() : href,
+        date: dateEl ? dateEl.textContent.trim() : "",
+        tags: tags
+      });
+      sync();
+      btn.classList.add("pop");
+      setTimeout(function () { btn.classList.remove("pop"); }, 320);
+      if (window.SIGNAL_TOAST) { window.SIGNAL_TOAST(added ? "已加入稍后读 ★" : "已移出稍后读"); }
+    }
+    btn.addEventListener("click", flip);
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { flip(e); }
+    });
+    card.appendChild(btn);
+    sync();
+  });
+
   /* ---------- 管理入口：仅站长浏览器可见 ---------- */
   /* 登录过管理终端的浏览器会在 7 天内显示入口链接；游客浏览器完全无痕迹 */
   var ADMIN_FLAG = "signal-admin-last-auth";

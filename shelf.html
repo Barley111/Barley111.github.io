@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="稍后读 —— 把想看的信号先存起来，存在本机浏览器，随时回来看。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="信号站 SIGNAL.BASE">
+  <meta property="og:title" content="稍后读 // SHELF · 信号站 SIGNAL.BASE">
+  <meta property="og:description" content="稍后读 —— 把想看的信号先存起来。">
+  <meta property="og:url" content="https://barley111.github.io/shelf.html">
+  <link rel="canonical" href="https://barley111.github.io/shelf.html">
+  <meta property="og:image" content="https://barley111.github.io/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0e13">
+  <title>稍后读 // SHELF · 信号站 SIGNAL.BASE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/theme.js"></script>
+  <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
+
+  <main id="main">
+    <section class="article narrow">
+      <div class="article-head">
+        <div class="crumbs"><a href="index.html">HOME</a> / SHELF // 稍后读</div>
+        <h1>稍后读</h1>
+        <div class="article-meta">
+          <span>SHELF.LOCAL</span>
+          <span class="date">只存在你这台浏览器里</span>
+        </div>
+      </div>
+
+      <p class="fb-note reveal">在首页文章卡片右上角点 <b>☆</b>，或在文章页点「☆ 稍后读」，就会存到这里。换设备、换浏览器、清缓存后列表就没了——它不上传、不同步，纯粹是本机的小书架。</p>
+
+      <div class="arch-stats reveal" id="shelfStats"></div>
+
+      <section class="comments-block reveal" style="margin-top: 26px;">
+        <div class="sec-head">
+          <h2>书架内容</h2>
+          <span class="mono-tag">SHELF.LIST</span>
+          <span class="rule"></span>
+          <button class="shelf-clear" id="shelfClear" type="button">清空书架</button>
+        </div>
+        <div class="arch-list" id="shelfList">
+          <div class="sc-empty">&gt; 正在读取本机书架……</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 信号站 SIGNAL.BASE</span>
+      <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/site-nav.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bg-pokemon.js"></script>
+  <script src="assets/js/seo.js" defer></script>
+  <script>
+  (function () {
+    "use strict";
+    var SHELF_KEY = "signal-shelf";
+    var listBox = document.getElementById("shelfList");
+    var statsBox = document.getElementById("shelfStats");
+    var clearBtn = document.getElementById("shelfClear");
+
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) { e.className = cls; }
+      if (text != null) { e.textContent = text; }
+      return e;
+    }
+    function read() {
+      try { return JSON.parse(localStorage.getItem(SHELF_KEY) || "[]") || []; } catch (e) { return []; }
+    }
+    function write(list) {
+      try { localStorage.setItem(SHELF_KEY, JSON.stringify(list)); } catch (e) { }
+    }
+
+    function drawStats(list) {
+      if (!statsBox) { return; }
+      statsBox.textContent = "";
+      var dates = list.map(function (x) { return x.date || ""; }).filter(function (d) { return /^\d{4}/.test(d); }).sort();
+      var cells = [
+        ["COUNT", list.length + " 篇", "书架里的信号数量"],
+        ["LATEST", dates.length ? dates[dates.length - 1] : "—", "书架里最新的一篇"],
+        ["OLDEST", dates.length ? dates[0] : "—", "书架里最早的一篇"],
+        ["NOTE", "本机", "不上传、不同步"]
+      ];
+      cells.forEach(function (c) {
+        var cell = el("div", "arch-stat");
+        cell.appendChild(el("span", "as-k", c[0]));
+        cell.appendChild(el("b", "as-v", c[1]));
+        cell.appendChild(el("em", "as-d", c[2]));
+        statsBox.appendChild(cell);
+      });
+      if (clearBtn) { clearBtn.disabled = !list.length; }
+    }
+
+    function render() {
+      var list = read();
+      drawStats(list);
+      listBox.textContent = "";
+      if (!list.length) {
+        var empty = el("div", "sc-empty");
+        empty.appendChild(document.createTextNode("> 书架是空的。去 "));
+        var a = el("a", null, "首页");
+        a.href = "index.html";
+        empty.appendChild(a);
+        empty.appendChild(document.createTextNode(" 点卡片右上角的 ☆ 试试_"));
+        listBox.appendChild(empty);
+        return;
+      }
+      list.forEach(function (it, i) {
+        var row = el("div", "arch-item shelf-row");
+        var a = el("a", "shelf-link");
+        a.href = it.href;
+        a.appendChild(el("span", "arch-date", it.date || ""));
+        a.appendChild(el("h3", null, it.title || it.href));
+        var wrap = el("span", "arch-tags-in");
+        (it.tags || []).forEach(function (t) { wrap.appendChild(el("span", "tag", t)); });
+        a.appendChild(wrap);
+        row.appendChild(a);
+
+        var del = el("button", "shelf-del", "✕");
+        del.type = "button";
+        del.title = "从书架移出";
+        del.addEventListener("click", function () {
+          var now = read().filter(function (x) { return x.href !== it.href; });
+          write(now);
+          render();
+          if (window.SIGNAL_TOAST) { window.SIGNAL_TOAST("已移出书架"); }
+        });
+        row.appendChild(del);
+        listBox.appendChild(row);
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        if (!read().length) { return; }
+        write([]);
+        render();
+        if (window.SIGNAL_TOAST) { window.SIGNAL_TOAST("书架已清空"); }
+      });
+    }
+
+    render();
+  })();
+  </script>
+</body>
+</html>

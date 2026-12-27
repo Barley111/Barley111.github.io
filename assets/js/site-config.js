@@ -11,7 +11,7 @@ window.SITE = {
   en: "SIGNAL.BASE",
   mark: "▲",
   tagline: "一个接收并转播「热爱」的中继站",
-  version: "1.6.6",
+  version: "1.6.7",
   github: "https://github.com/Barley111",
   footer: "POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES",
 
@@ -25,6 +25,7 @@ window.SITE = {
         { label: "站内归档", en: "ARCHIVE", href: "archive.html", desc: "按标签 / 时间筛选旧文" },
         { label: "标签索引", en: "TAGS", href: "tags.html", desc: "点标签看同一主题的文章" },
         { label: "数据看板", en: "STATS", href: "stats.html", desc: "篇数、字数、年度节奏一次看" },
+        { label: "稍后读", en: "SHELF", href: "shelf.html", desc: "存起来晚点看的信号（本机）" },
         { label: "项目展示", en: "PROJECTS", href: "index.html#projects", desc: "正在折腾的东西" },
         { label: "信号歌单", en: "PLAYLIST", href: "index.html#music", desc: "近期循环的曲子" }
       ]
@@ -74,6 +75,7 @@ window.SITE = {
     { label: "意见箱 MAIL", href: "feedback.html" },
     { label: "归档 ARCHIVE", href: "archive.html" },
     { label: "统计 STATS", href: "stats.html" },
+    { label: "稍后读 SHELF", href: "shelf.html" },
     { label: "日程 SCHEDULE", href: "schedule.html" },
     { label: "倒计时 COUNTDOWN", href: "countdown/index.html" },
     { label: "生活区 LIFE", href: "life.html" },

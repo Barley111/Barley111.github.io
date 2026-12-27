@@ -1,6 +1,6 @@
 /* 信号站 Service Worker —— 离线也能翻旧文章
    改完站点后想把缓存刷掉：把 VER 改一个版本号再发布即可 */
-var VER = "signal-1.6.6";
+var VER = "signal-1.6.7";
 var CORE = [
   "./",
   "index.html",
@@ -9,6 +9,7 @@ var CORE = [
   "archive.html",
   "tags.html",
   "stats.html",
+  "shelf.html",
   "links.html",
   "about.html",
   "assets/css/style.css",
