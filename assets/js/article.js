@@ -377,11 +377,82 @@
     document.head.appendChild(core);
   }
 
+  /* ---------- 8. 文末讨论区：开了 giscus 就挂评论，没开就给留言板入口 ---------- */
+  function comments() {
+    var CFG = window.SITE || {};
+    var c = CFG.comments || {};
+    var anchor = document.querySelector(".article-nav") || document.querySelector(".article-body");
+    if (!anchor || !anchor.parentNode) { return; }
+
+    var sec = document.createElement("section");
+    sec.className = "post-comments";
+
+    var head = el("div", "pc-head");
+    head.appendChild(el("span", "pc-t", "讨论区"));
+    head.appendChild(el("span", "pc-en", "DISCUSS // COMMENTS"));
+    sec.appendChild(head);
+
+    if (c.enabled && c.repoId && c.categoryId) {
+      var holder = el("div", "giscus-holder");
+      sec.appendChild(holder);
+      var s = document.createElement("script");
+      s.src = "https://giscus.app/client.js";
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      s.setAttribute("data-repo", c.repo);
+      s.setAttribute("data-repo-id", c.repoId);
+      s.setAttribute("data-category", c.category || "Announcements");
+      s.setAttribute("data-category-id", c.categoryId);
+      s.setAttribute("data-mapping", "pathname");
+      s.setAttribute("data-strict", "0");
+      s.setAttribute("data-reactions-enabled", "1");
+      s.setAttribute("data-emit-metadata", "0");
+      s.setAttribute("data-input-position", "top");
+      s.setAttribute("data-theme", document.documentElement.dataset.theme === "moe" ? "light" : "dark_dimmed");
+      s.setAttribute("data-lang", "zh-CN");
+      s.setAttribute("data-loading", "lazy");
+      holder.appendChild(s);
+      /* 切主题时同步评论配色 */
+      document.addEventListener("themechange", function (e) {
+        var f = document.querySelector("iframe.giscus-frame");
+        if (!f || !f.contentWindow) { return; }
+        f.contentWindow.postMessage({
+          giscus: { setConfig: { theme: e.detail === "moe" ? "light" : "dark_dimmed" } }
+        }, "https://giscus.app");
+      });
+    } else {
+      var note = el("p", "pc-note", "还没接评论系统（打开 assets/js/site-config.js 里的 comments 就能挂上 GitHub Discussions）。现在有话想说，直接去留言板：");
+      sec.appendChild(note);
+      var a = el("a", "pc-link", "➤ 打开留言板 MAIL");
+      a.href = BASE + "feedback.html";
+      sec.appendChild(a);
+    }
+
+    anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+  }
+
+  /* ---------- 0. 文章头的标签变成可点（跳到 tags.html#标签） ---------- */
+  function linkTags() {
+    var tags = document.querySelectorAll(".article-meta .tag");
+    Array.prototype.forEach.call(tags, function (t) {
+      var name = (t.textContent || "").trim();
+      if (!name) { return; }
+      var a = document.createElement("a");
+      a.className = t.className + " tag-link";
+      a.href = BASE + "tags.html#" + encodeURIComponent(name);
+      a.textContent = name;
+      a.title = "看「" + name + "」下的全部文章";
+      t.parentNode.replaceChild(a, t);
+    });
+  }
+
   buildPostNav();
   enhanceCode();
   enhanceImages();
   readingTime();
   lazyImages();
   maybeMath();
+  linkTags();
+  comments();
   window.addEventListener("load", anchors);
 })();

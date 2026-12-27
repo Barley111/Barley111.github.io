@@ -15,6 +15,7 @@
   <meta name="theme-color" content="#0a0e13">
   <title>标签索引 // TAGS · 信号站 SIGNAL.BASE</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
   <script src="assets/js/theme.js"></script>
   <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
   <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
@@ -68,6 +69,13 @@
       return n;
     }
 
+    function pick(t) {
+      active = t;
+      try { history.replaceState(null, "", t === "全部" ? location.pathname : "#" + encodeURIComponent(t)); } catch (e) { }
+      renderCloud();
+      renderList();
+    }
+
     function renderCloud() {
       var map = {};
       items.forEach(function (it) {
@@ -80,7 +88,7 @@
       all.type = "button";
       all.appendChild(document.createTextNode("全部"));
       all.appendChild(el("b", null, String(items.length)));
-      all.addEventListener("click", function () { active = "全部"; renderCloud(); renderList(); });
+      all.addEventListener("click", function () { pick("全部"); });
       cloud.appendChild(all);
 
       tags.forEach(function (t) {
@@ -88,7 +96,7 @@
         b.type = "button";
         b.appendChild(document.createTextNode(t));
         b.appendChild(el("b", null, String(map[t])));
-        b.addEventListener("click", function () { active = t; renderCloud(); renderList(); });
+        b.addEventListener("click", function () { pick(t); });
         cloud.appendChild(b);
       });
     }
@@ -136,8 +144,23 @@
           });
         });
         items.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+        /* 支持带标签直接进来：tags.html#技术 */
+        try {
+          var h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+          if (h) { active = h; }
+        } catch (e) { }
+        var known = {};
+        items.forEach(function (it) { it.tags.forEach(function (t) { known[t] = 1; }); });
+        if (active !== "全部" && !known[active]) { active = "全部"; }
         renderCloud();
         renderList();
+        window.addEventListener("hashchange", function () {
+          var t = "全部";
+          try { t = decodeURIComponent((location.hash || "").replace(/^#/, "")) || "全部"; } catch (e) { }
+          active = known[t] ? t : "全部";
+          renderCloud();
+          renderList();
+        });
       })
       .catch(function () {
         countEl.textContent = "> 标签索引读取失败：请通过本地服务器或线上地址访问，不要直接双击打开本页_";

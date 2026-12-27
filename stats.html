@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="信号站数据看板 —— 文章数、字数、标签分布与年度发文节奏，全部在你浏览器里现场统计。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="信号站 SIGNAL.BASE">
+  <meta property="og:title" content="数据看板 // STATS · 信号站 SIGNAL.BASE">
+  <meta property="og:description" content="信号站数据看板 —— 文章数、字数、标签分布与年度发文节奏。">
+  <meta property="og:url" content="https://barley111.github.io/stats.html">
+  <link rel="canonical" href="https://barley111.github.io/stats.html">
+  <meta property="og:image" content="https://barley111.github.io/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0e13">
+  <title>数据看板 // STATS · 信号站 SIGNAL.BASE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/theme.js"></script>
+  <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
+
+  <main id="main">
+    <section class="article wrap">
+      <div class="article-head">
+        <div class="crumbs"><a href="index.html">HOME</a> / STATS // 数据看板</div>
+        <h1>信号统计</h1>
+        <div class="article-meta">
+          <span>全部数字在你的浏览器里现场算：抓首页文章列表 + 各篇正文，不依赖任何后台</span>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card"><div class="sc-k">正在接收</div><div class="sc-v">—</div></div>
+      </div>
+
+      <h2 class="stats-h">年度发文 <span>POSTS.PER.YEAR</span></h2>
+      <div class="year-bars" id="yearBars"><p class="stats-empty">统计中…</p></div>
+
+      <h2 class="stats-h">标签分布 <span>TAGS.DIST</span></h2>
+      <div class="tag-bars" id="tagBars"><p class="stats-empty">统计中…</p></div>
+
+      <h2 class="stats-h">最近更新 <span>LATEST.05</span></h2>
+      <div class="arch-list" id="latestList"></div>
+
+      <p class="stats-note" id="statsNote"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 信号站 SIGNAL.BASE</span>
+      <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var grid = document.getElementById("statsGrid");
+    var yearBars = document.getElementById("yearBars");
+    var tagBars = document.getElementById("tagBars");
+    var latestList = document.getElementById("latestList");
+    var note = document.getElementById("statsNote");
+    var BIRTH = new Date("2026-10-01T00:00:00+08:00");
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) { n.className = cls; }
+      if (text != null) { n.textContent = text; }
+      return n;
+    }
+    function card(k, v, d) {
+      var c = el("div", "stat-card");
+      c.appendChild(el("div", "sc-k", k));
+      c.appendChild(el("div", "sc-v", String(v)));
+      if (d) { c.appendChild(el("div", "sc-d", d)); }
+      return c;
+    }
+    function esc(s) { return String(s == null ? "" : s); }
+
+    fetch("index.html", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) { throw new Error("http " + r.status); } return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var items = [];
+        Array.prototype.forEach.call(doc.querySelectorAll(".post-card:not(.placeholder)"), function (c) {
+          var href = c.getAttribute("href"), h = c.querySelector("h3");
+          if (!href || !h) { return; }
+          var tags = [];
+          Array.prototype.forEach.call(c.querySelectorAll(".tag"), function (t) { tags.push(t.textContent.trim()); });
+          items.push({
+            href: href,
+            title: h.textContent.trim(),
+            date: ((c.querySelector(".date") || {}).textContent || "").trim(),
+            tags: tags
+          });
+        });
+        items.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+
+        /* 逐篇抓正文，算总字数（中文字按字、英文按词近似） */
+        var jobs = items.map(function (it) {
+          return fetch(it.href.replace(/^\.\//, ""), { cache: "no-cache" })
+            .then(function (r) { return r.ok ? r.text() : ""; })
+            .then(function (t) {
+              if (!t) { it.words = 0; return; }
+              var d = new DOMParser().parseFromString(t, "text/html");
+              var body = d.querySelector(".article-body");
+              var txt = body ? body.textContent : "";
+              var cjk = (txt.match(/[\u4e00-\u9fa5]/g) || []).length;
+              var en = (txt.replace(/[\u4e00-\u9fa5]/g, " ").match(/[A-Za-z0-9]+/g) || []).length;
+              it.words = cjk + en;
+            })
+            .catch(function () { it.words = 0; });
+        });
+
+        return Promise.all(jobs).then(function () { return items; });
+      })
+      .then(function (items) {
+        var totalWords = items.reduce(function (s, i) { return s + (i.words || 0); }, 0);
+        var tagSet = {};
+        items.forEach(function (i) { i.tags.forEach(function (t) { tagSet[t] = (tagSet[t] || 0) + 1; }); });
+        var tagNames = Object.keys(tagSet);
+        var years = {};
+        items.forEach(function (i) {
+          var y = String(i.date).slice(0, 4) || "未知";
+          years[y] = (years[y] || 0) + 1;
+        });
+        var dayCount = Math.max(1, Math.round((Date.now() - BIRTH.getTime()) / 86400000));
+        var daysPerPost = items.length ? (dayCount / items.length) : 0;
+
+        grid.innerHTML = "";
+        grid.appendChild(card("信号总数", items.length, "POSTS.ALL"));
+        grid.appendChild(card("累计字数", totalWords.toLocaleString("zh-CN"), "约 " + Math.max(1, Math.round(totalWords / 400)) + " 分钟读完"));
+        grid.appendChild(card("标签数量", tagNames.length, tagNames.slice(0, 6).join(" / ") || "暂无"));
+        grid.appendChild(card("建站天数", dayCount, "DAY " + String(dayCount).padStart(3, "0")));
+        grid.appendChild(card("平均篇距", items.length > 1 ? daysPerPost.toFixed(1) + " 天" : "—", "一篇 / N 天"));
+        grid.appendChild(card("最新更新", items.length ? items[0].date : "—", items.length ? items[0].title.slice(0, 10) : ""));
+
+        /* 年度柱状 */
+        yearBars.innerHTML = "";
+        var ys = Object.keys(years).sort();
+        var maxY = Math.max.apply(null, ys.map(function (y) { return years[y]; }).concat([1]));
+        ys.forEach(function (y) {
+          var row = el("div", "yb-row");
+          row.appendChild(el("span", "yb-k", y));
+          var track = el("div", "yb-track");
+          var bar = el("i", "yb-bar");
+          bar.style.width = Math.round((years[y] / maxY) * 100) + "%";
+          track.appendChild(bar);
+          row.appendChild(track);
+          row.appendChild(el("b", "yb-v", years[y] + " 篇"));
+          yearBars.appendChild(row);
+        });
+
+        /* 标签分布 */
+        tagBars.innerHTML = "";
+        var ts = tagNames.sort(function (a, b) { return tagSet[b] - tagSet[a] || a.localeCompare(b, "zh"); });
+        var maxT = Math.max.apply(null, ts.map(function (t) { return tagSet[t]; }).concat([1]));
+        ts.forEach(function (t) {
+          var row = el("div", "yb-row");
+          row.appendChild(el("span", "yb-k", t));
+          var track = el("div", "yb-track");
+          var bar = el("i", "yb-bar tb-bar");
+          bar.style.width = Math.round((tagSet[t] / maxT) * 100) + "%";
+          track.appendChild(bar);
+          row.appendChild(track);
+          row.appendChild(el("b", "yb-v", tagSet[t] + " 篇"));
+          tagBars.appendChild(row);
+        });
+
+        /* 最近更新 */
+        latestList.innerHTML = "";
+        items.slice(0, 5).forEach(function (it) {
+          var a = el("a", "arch-item");
+          a.href = it.href;
+          a.appendChild(el("span", "arch-date", it.date));
+          a.appendChild(el("h3", null, it.title));
+          var w = el("span", "arch-tags-in");
+          it.tags.forEach(function (t) { w.appendChild(el("span", "tag", t)); });
+          a.appendChild(w);
+          latestList.appendChild(a);
+        });
+
+        note.textContent = "> 字数按中文字符 + 英文单词估算；数据来自首页文章列表，新增文章后本页自动更新_";
+      })
+      .catch(function () {
+        grid.innerHTML = "";
+        grid.appendChild(card("读取失败", "×", "请用本地服务器或线上地址打开"));
+        yearBars.innerHTML = '<p class="stats-empty">统计失败：需要用 http(s) 打开本页，不能双击文件_</p>';
+        tagBars.innerHTML = "";
+        latestList.innerHTML = "";
+      });
+  })();
+  </script>
+
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/site-nav.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bg-pokemon.js"></script>
+  <script src="assets/js/seo.js" defer></script>
+</body>
+</html>

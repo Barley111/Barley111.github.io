@@ -11,7 +11,7 @@ window.SITE = {
   en: "SIGNAL.BASE",
   mark: "▲",
   tagline: "一个接收并转播「热爱」的中继站",
-  version: "1.5.0",
+  version: "1.6.0",
   github: "https://github.com/Barley111",
   footer: "POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES",
 
@@ -24,6 +24,7 @@ window.SITE = {
         { label: "全部文章", en: "POSTS.ALL", href: "index.html#posts", desc: "按时间倒序的全部信号" },
         { label: "站内归档", en: "ARCHIVE", href: "archive.html", desc: "按标签 / 时间筛选旧文" },
         { label: "标签索引", en: "TAGS", href: "tags.html", desc: "点标签看同一主题的文章" },
+        { label: "数据看板", en: "STATS", href: "stats.html", desc: "篇数、字数、年度节奏一次看" },
         { label: "项目展示", en: "PROJECTS", href: "index.html#projects", desc: "正在折腾的东西" },
         { label: "信号歌单", en: "PLAYLIST", href: "index.html#music", desc: "近期循环的曲子" }
       ]
@@ -47,11 +48,32 @@ window.SITE = {
     { label: "关于", en: "ABOUT", href: "about.html" }
   ],
 
+  /* ---------- 文章评论（giscus，GitHub Discussions 驱动，可选） ----------
+     开启步骤：
+       1) 仓库 Settings → General → Features 勾上 Discussions
+       2) 打开 https://giscus.app/zh-CN ，仓库填 Barley111/Barley111.github.io
+       3) 分类选 Announcements，把页面里生成的 repo / repoId / categoryId 抄进来
+       4) 把 enabled 改成 true
+     没开也不用管：文章末尾会显示「去留言板说两句」的入口。 */
+  comments: {
+    enabled: false,
+    repo: "Barley111/Barley111.github.io",
+    repoId: "",
+    category: "Announcements",
+    categoryId: ""
+  },
+  // notice: {
+  //   text: "v1.5 已上线：归档分页 / 图片灯箱 / 公式 / 离线可读",
+  //   link: "posts/build-log.html",
+  //   linkText: "看更新 ▸"
+  // },
+
   /* ---------- 左侧导览栏底部的快捷入口 ---------- */
   railFoot: [
     { label: "关于 ABOUT", href: "about.html" },
     { label: "意见箱 MAIL", href: "feedback.html" },
     { label: "归档 ARCHIVE", href: "archive.html" },
+    { label: "统计 STATS", href: "stats.html" },
     { label: "日程 SCHEDULE", href: "schedule.html" },
     { label: "倒计时 COUNTDOWN", href: "countdown/index.html" },
     { label: "生活区 LIFE", href: "life.html" },

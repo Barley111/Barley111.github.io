@@ -30,6 +30,14 @@
     }
   }
 
+  /* ---------- 兜底：1.6 秒后还没露出来的元素直接显示 ----------
+     （IntersectionObserver 失效、被浏览器省电模式拦掉时的保险） */
+  setTimeout(function () {
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal:not(.in)"), function (el) {
+      el.classList.add("in");
+    });
+  }, 1600);
+
   /* ---------- HUD：建站天数 ---------- */
   var startDate = new Date("2026-11-11T00:00:00");
   var days = Math.max(1, Math.floor((Date.now() - startDate.getTime()) / 86400000) + 1);

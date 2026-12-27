@@ -380,8 +380,8 @@ code, pre { font-family: var(--mono); }
 .skill .fill { height: 100%; background: linear-gradient(90deg, var(--teal), rgba(57, 197, 187, 0.35)); box-shadow: 0 0 10px var(--teal-soft); }
 
 /* ---------- 滚动显现动画 ---------- */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.reveal.in { opacity: 1; transform: none; }
+html.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+html.js .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 720px) {
@@ -1777,3 +1777,74 @@ html[data-theme="moe"] .nav { border-bottom-color: #ffd3e4; }
 .footer-rss:hover { background: rgba(57, 197, 187, .1); }
 [data-theme="moe"] .footer-rss { color: #d9648c; border-color: #ffd3e4; }
 [data-theme="moe"] .footer-rss:hover { background: #fff0f6; }
+
+/* ---------- 顶部公告条（v1.41） ---------- */
+.site-notice {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 16px; font-size: 12.5px; line-height: 1.6;
+  font-family: var(--mono); letter-spacing: .02em;
+  color: var(--text-bright);
+  background: linear-gradient(90deg, rgba(57, 197, 187, .14), rgba(57, 197, 187, .03));
+  border-bottom: 1px solid var(--teal-soft);
+}
+.sn-dot { width: 6px; height: 6px; background: var(--teal); box-shadow: 0 0 8px var(--teal); flex: none; }
+.sn-text { flex: 1; min-width: 0; }
+.sn-link { color: var(--teal); text-decoration: none; border-bottom: 1px dashed var(--teal-soft); white-space: nowrap; }
+.sn-x { background: none; border: 0; color: var(--text-dim); cursor: pointer; font-size: 12px; padding: 2px 4px; }
+.sn-x:hover { color: var(--teal); }
+[data-theme="moe"] .site-notice { background: linear-gradient(90deg, #ffeef5, #fffafc); border-bottom-color: #ffd3e4; color: #4a3b45; }
+[data-theme="moe"] .sn-dot { background: #f08bb0; box-shadow: 0 0 8px #f8b6cd; }
+[data-theme="moe"] .sn-link { color: #d9648c; border-bottom-color: #ffd3e4; }
+
+/* ---------- 标签云按篇数分级（v1.42） ---------- */
+.tag-cloud .tg-btn[data-w="2"] { font-size: 14.5px; }
+.tag-cloud .tg-btn[data-w="3"] { font-size: 16px; letter-spacing: .06em; border-color: var(--teal); }
+.tag-cloud .tg-btn[data-w="3"] b { color: var(--yellow); }
+
+/* ---------- 主题按钮上的「跟随系统」角标（v1.6） ---------- */
+.nav-auto-dot { position: absolute; right: 3px; bottom: 1px; font: 700 8px/1 var(--mono); color: var(--teal); letter-spacing: 0; pointer-events: none; }
+.nav-tool { position: relative; }
+[data-theme="moe"] .nav-auto-dot { color: #ff5c9d; }
+/* ---------- 数据看板 STATS（v1.6） ---------- */
+.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 26px; }
+.stat-card { border: 1px solid var(--line); background: var(--panel); padding: 14px 16px; clip-path: var(--clip-corner-sm); }
+.sc-k { font: 10.5px/1 var(--mono); letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; }
+.sc-v { margin-top: 8px; font: 600 22px/1.2 var(--mono); color: var(--text-bright); word-break: break-all; }
+.sc-d { margin-top: 6px; font: 11px/1.4 var(--mono); color: var(--text-dim); opacity: 0.85; }
+.stats-h { margin: 26px 0 10px; font-size: 15px; letter-spacing: 0.06em; color: var(--text-bright); display: flex; align-items: baseline; gap: 10px; }
+.stats-h span { font: 10.5px/1 var(--mono); letter-spacing: 0.16em; color: var(--text-dim); }
+.stats-h::after { content: ""; flex: 1; height: 1px; background: var(--line); opacity: 0.7; }
+.year-bars, .tag-bars { display: grid; gap: 8px; }
+.yb-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) 56px; align-items: center; gap: 10px; }
+.yb-k { font: 11.5px/1 var(--mono); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yb-track { height: 8px; background: var(--panel-2); border: 1px solid var(--line); overflow: hidden; }
+.yb-bar { display: block; height: 100%; background: linear-gradient(90deg, rgba(57, 197, 187, 0.85), rgba(57, 197, 187, 0.35)); min-width: 2px; }
+.yb-bar.tb-bar { background: linear-gradient(90deg, rgba(255, 213, 74, 0.85), rgba(255, 213, 74, 0.3)); }
+.yb-v { font: 11px/1 var(--mono); color: var(--text-dim); text-align: right; }
+.stats-empty { font: 12px/1.6 var(--mono); color: var(--text-dim); }
+.stats-note { margin-top: 22px; font: 11.5px/1.7 var(--mono); color: var(--text-dim); opacity: 0.8; }
+[data-theme="moe"] .stat-card { border-radius: 14px; clip-path: none; background: #fff; border-color: #ffd9e8; }
+[data-theme="moe"] .sc-v { color: #463742; }
+[data-theme="moe"] .yb-bar { background: linear-gradient(90deg, #ff8bbb, rgba(255, 139, 187, 0.45)); border-radius: 6px; }
+[data-theme="moe"] .yb-bar.tb-bar { background: linear-gradient(90deg, #ffc94d, rgba(255, 201, 77, 0.5)); }
+[data-theme="moe"] .yb-track { border-radius: 6px; border-color: #ffd9e8; background: #fff6fa; }
+@media (max-width: 760px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats-grid .stat-card:nth-child(n + 5) { grid-column: span 1; }
+  .yb-row { grid-template-columns: 64px minmax(0, 1fr) 46px; gap: 8px; }
+}
+/* ---------- 文末讨论区（v1.6，giscus 可选） ---------- */
+.post-comments { margin: 34px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+.pc-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.pc-t { font-size: 15px; font-weight: 600; color: var(--text-bright); letter-spacing: 0.04em; }
+.pc-en { font: 10.5px/1 var(--mono); letter-spacing: 0.16em; color: var(--text-dim); }
+.pc-note { font-size: 13px; line-height: 1.8; color: var(--text-dim); margin: 0 0 12px; }
+.pc-link { display: inline-block; padding: 7px 14px; border: 1px solid var(--line); color: var(--teal); font: 12px/1 var(--mono); letter-spacing: 0.08em; text-decoration: none; transition: all .18s; }
+.pc-link:hover { border-color: var(--teal); background: var(--panel-2); }
+.giscus-holder { min-height: 80px; }
+[data-theme="moe"] .pc-link { border-radius: 10px; color: #e0568b; border-color: #ffd3e4; }
+[data-theme="moe"] .pc-link:hover { background: #fff4f8; }
+/* ---------- 文章头标签可点（v1.6） ---------- */
+.article-meta a.tag { text-decoration: none; transition: all .16s; }
+.article-meta a.tag:hover { color: var(--bg); background: var(--teal); border-color: var(--teal); }
+[data-theme="moe"] .article-meta a.tag:hover { color: #fff; background: #ff8bbb; border-color: #ff8bbb; }

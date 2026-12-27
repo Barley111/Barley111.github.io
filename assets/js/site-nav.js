@@ -237,13 +237,29 @@
   function currentTheme() {
     return document.documentElement.dataset.theme || window.SITE_THEME || "terminal";
   }
+  /* 访客选的偏好：terminal / moe / auto */
+  function currentPref() {
+    var saved = null;
+    try { saved = localStorage.getItem("signal-theme"); } catch (e) { }
+    if (saved === "moe" || saved === "terminal" || saved === "auto") { return saved; }
+    return window.SITE_THEME_PREF || "terminal";
+  }
+  var PREF_LABEL = { terminal: "终端", moe: "萌二", auto: "跟随系统" };
+  var PREF_NEXT = { terminal: "moe", moe: "auto", auto: "terminal" };
   function refreshThemeBtn(btn) {
     if (!btn) { return; }
+    var pref = currentPref();
     var moe = currentTheme() === "moe";
     btn.innerHTML = "";
     btn.appendChild(icon(moe ? "sun" : "moon"));
+    if (pref === "auto") {
+      var dot = el("b", "nav-auto-dot");
+      dot.textContent = "A";
+      btn.appendChild(dot);
+    }
     btn.classList.toggle("on", !moe);
-    btn.title = moe ? "当前：萌二 · 点击切回终端" : "当前：终端 · 点击切到萌二";
+    btn.title = "主题：" + PREF_LABEL[pref] + " · 点击切到" + PREF_LABEL[PREF_NEXT[pref]];
+    btn.setAttribute("aria-label", btn.title);
     syncThemeColor();
   }
   /* 手机浏览器地址栏颜色跟着主题走 */
@@ -252,14 +268,28 @@
     if (!m) { return; }
     m.setAttribute("content", currentTheme() === "moe" ? "#fff6fa" : "#0a0e13");
   }
-  function toggleTheme() {
-    var next = currentTheme() === "moe" ? "terminal" : "moe";
+  function applyPref(pref) {
+    var next = pref === "auto"
+      ? ((window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "moe" : "terminal")
+      : pref;
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("signal-theme", next); } catch (e) { }
+    try { localStorage.setItem("signal-theme", pref); } catch (e) { }
     refreshThemeBtn(document.querySelectorAll(".nav-tool")[1]);
-    syncThemeColor();
     document.dispatchEvent(new CustomEvent("themechange", { detail: next }));
   }
+  function toggleTheme() {
+    applyPref(PREF_NEXT[currentPref()] || "moe");
+  }
+  /* 选了「跟随系统」时，系统日夜切换要实时跟上 */
+  (function watchSystem() {
+    if (!window.matchMedia) { return; }
+    var mq = window.matchMedia("(prefers-color-scheme: light)");
+    var onChange = function () {
+      if (currentPref() === "auto") { applyPref("auto"); }
+    };
+    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
+    else if (mq.addListener) { mq.addListener(onChange); }
+  })();
 
   /* ============================================================
      四、站内搜索（Ctrl+K）
@@ -619,7 +649,19 @@
 
 /* ---------- 快捷键：T 切主题、? 看说明（v1.36） ---------- */
 (function () {
-  var box = null, mask = null;
+  var box = null, mask = null, gAt = 0;
+  var GO_PREFIX = /\/(posts|countdown)\//.test(location.pathname) ? "../" : "";
+  var GO = {
+    h: GO_PREFIX + "index.html",
+    a: GO_PREFIX + "archive.html",
+    s: GO_PREFIX + "stats.html",
+    t: GO_PREFIX + "tags.html",
+    l: GO_PREFIX + "life.html",
+    n: GO_PREFIX + "links.html",
+    m: GO_PREFIX + "feedback.html",
+    g: GO_PREFIX + "games.html",
+    p: GO_PREFIX + "index.html#projects"
+  };
 
   function build() {
     mask = document.createElement("div");
@@ -633,7 +675,8 @@
       '<div class="keys-head"><b>快捷键 / KEYMAP</b><button class="keys-x" aria-label="关闭">✕</button></div>' +
       '<ul class="keys-list">' +
       '<li><kbd>/</kbd><kbd>Ctrl</kbd>+<kbd>K</kbd><span>打开站内搜索</span></li>' +
-      '<li><kbd>T</kbd><span>终端 / 萌二 主题互换</span></li>' +
+      '<li><kbd>T</kbd><span>主题循环：终端 → 萌二 → 跟随系统</span></li>' +
+      '<li><kbd>G</kbd><kbd>H</kbd><span>两键跳转：G 后接 H 首页 / A 归档 / S 统计 / T 标签 / L 生活 / N 友链 / M 留言 / G 游戏</span></li>' +
       '<li><kbd>?</kbd><span>打开这份说明</span></li>' +
       '<li><kbd>Esc</kbd><span>关掉搜索 / 灯箱 / 本面板</span></li>' +
       '<li><kbd>←</kbd><kbd>→</kbd><span>文章页：上一篇 / 下一篇；图片灯箱里：翻图</span></li>' +
@@ -660,14 +703,76 @@
     var t = e.target || {};
     var typing = t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable;
     if (typing || e.ctrlKey || e.metaKey || e.altKey) { return; }
+    /* g 开头两键跳转：gh 首页 / ga 归档 / gs 统计 / gt 标签 / gl 生活 / gn 友链 / gm 留言板 / gg 游戏 */
+    var k = String(e.key).toLowerCase();
+    if (k === "g") { gAt = Date.now(); return; }
+    if (gAt && Date.now() - gAt < 1400 && GO[k]) {
+      e.preventDefault();
+      gAt = 0;
+      location.href = GO[k];
+      return;
+    }
+    gAt = 0;
     if (e.key === "?") {
       e.preventDefault();
       if (box && box.classList.contains("show")) { close(); } else { open(); }
     } else if (e.key === "Escape") {
       close();
-    } else if (String(e.key).toLowerCase() === "t") {
+    } else if (k === "t") {
       var btn = document.querySelectorAll(".nav-tool")[1];
       if (btn) { btn.click(); }
     }
   });
+})();
+
+/* ---------- 顶部公告条（v1.41）：在 site-config.js 里写 notice 才会出现 ---------- */
+(function () {
+  var CFG = window.SITE || {};
+  var n = CFG.notice;
+  if (!n || !n.text) { return; }
+  var key = "signal-notice-off:" + n.text.slice(0, 40);
+  try { if (localStorage.getItem(key) === "1") { return; } } catch (e) { }
+  var bar = document.createElement("div");
+  bar.className = "site-notice";
+  bar.innerHTML = '<span class="sn-dot"></span><span class="sn-text"></span>' +
+    (n.link ? '<a class="sn-link"></a>' : "") +
+    '<button class="sn-x" type="button" aria-label="关闭公告">✕</button>';
+  bar.querySelector(".sn-text").textContent = n.text;
+  if (n.link) {
+    var a = bar.querySelector(".sn-link");
+    a.href = (CFG.base || "") + n.link;
+    a.textContent = n.linkText || "查看 ▸";
+  }
+  bar.querySelector(".sn-x").addEventListener("click", function () {
+    bar.remove();
+    try { localStorage.setItem(key, "1"); } catch (e) { }
+  });
+  var host = document.querySelector(".nav");
+  if (host && host.parentNode) { host.parentNode.insertBefore(bar, host.nextSibling); }
+})();
+
+/* ---------- 装到桌面（PWA 安装入口，v1.6）：浏览器支持时才出现 ---------- */
+(function () {
+  if (!window.addEventListener) { return; }
+  var deferred = null, btn = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (btn) { btn.hidden = false; return; }
+    var tools = document.querySelector(".nav-tools") || document.querySelector(".nav-inner");
+    if (!tools) { return; }
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-tool nav-install";
+    btn.title = "把这个站装到桌面 / 主屏幕";
+    btn.setAttribute("aria-label", btn.title);
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4 4.5-4"/><path d="M4 20h16"/></svg>';
+    btn.addEventListener("click", function () {
+      if (!deferred) { return; }
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; btn.remove(); }).catch(function () { });
+    });
+    tools.appendChild(btn);
+  });
+  window.addEventListener("appinstalled", function () { if (btn) { btn.remove(); btn = null; } });
 })();

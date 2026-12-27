@@ -15,6 +15,7 @@
   <meta name="theme-color" content="#0a0e13">
   <title>信号丢失 // 404 · 信号站 SIGNAL.BASE</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
   <script src="assets/js/theme.js"></script>
   <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
   <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
@@ -44,6 +45,13 @@
         <a class="hud-chip" href="tags.html"><span>TAGS</span><b>标签索引</b></a>
         <a class="hud-chip" href="feedback.html"><span>MAIL</span><b>报告问题</b></a>
       </div>
+
+      <div class="sec-head" style="margin-top: 40px;">
+        <h2>最近的信号</h2>
+        <span class="mono-tag">RECENT.03</span>
+        <span class="rule"></span>
+      </div>
+      <div class="arch-list" id="n404"></div>
     </section>
   </main>
 
@@ -59,5 +67,36 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/bg-pokemon.js"></script>
 <script src="assets/js/seo.js" defer></script>
+  <script>
+  /* 404 兜底：把最近三篇摆出来，别让访客白跑 */
+  (function () {
+    var box = document.getElementById("n404");
+    if (!box) { return; }
+    fetch("index.html", { credentials: "same-origin" })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var cards = doc.querySelectorAll(".post-card:not(.placeholder)");
+        if (!cards.length) { if (box.parentNode) { box.parentNode.removeChild(box); } return; }
+        Array.prototype.slice.call(cards, 0, 3).forEach(function (card) {
+          var a = document.createElement("a");
+          a.className = "arch-item";
+          a.href = card.getAttribute("href") || "#";
+          var d = card.querySelector(".date");
+          var t = card.querySelector("h3");
+          var ds = document.createElement("span");
+          ds.className = "arch-date";
+          ds.textContent = d ? d.textContent.trim() : "";
+          var ts = document.createElement("b");
+          ts.className = "arch-title";
+          ts.textContent = t ? t.textContent.trim() : "未命名";
+          a.appendChild(ds);
+          a.appendChild(ts);
+          box.appendChild(a);
+        });
+      })
+      .catch(function () { if (box.parentNode) { box.parentNode.removeChild(box); } });
+  })();
+  </script>
 </body>
 </html>
