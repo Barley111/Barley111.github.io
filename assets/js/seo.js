@@ -73,7 +73,9 @@
     var tags = [].map.call(document.querySelectorAll(".article .tag"), function (t) { return t.textContent.trim(); });
     if (tags.length) { post.keywords = tags.join(", "); }
     var cover = document.querySelector(".article-body img");
-    if (cover && cover.getAttribute("src")) { post.image = cover.src; }
+    post.image = cover && cover.getAttribute("src")
+      ? cover.src
+      : home + "assets/img/og-cover.jpg";
     push(post);
   }
 })();
