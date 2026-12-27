@@ -2166,3 +2166,7 @@ a.sr-chip { text-decoration: none; }
   .rb-x { margin-left: auto; }
 }
 @media print { .resume-bar { display: none; } }
+
+/* ===== 锚点统一避让吸顶导航（v1.7.8） ===== */
+:target, [id]:not(html):not(body) { scroll-margin-top: 86px; }
+@media print { :target { scroll-margin-top: 0; } }

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="信号站 1.7 更新说明：全文搜索、稍后读书架、阅读足迹、手机底部工具条、导航跟手收起、正文提示框组件，以及四个能省事的检查脚本。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="信号站 SIGNAL.BASE">
+  <meta property="og:title" content="信号站 1.7：把手感磨了一遍 · 信号站 SIGNAL.BASE">
+  <meta property="og:description" content="全文搜索、书架、阅读足迹、手机工具条、导航收起、提示框组件，还有几个省事的检查脚本。">
+  <meta property="og:url" content="https://barley111.github.io/posts/site-1-7.html">
+  <link rel="canonical" href="https://barley111.github.io/posts/site-1-7.html">
+  <meta property="og:image" content="https://barley111.github.io/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0e13">
+  <title>信号站 1.7：把手感磨了一遍 · 信号站 SIGNAL.BASE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="../assets/js/theme.js"></script>
+  <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="../feed.xml">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="rail-page">
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
+
+  <aside class="rail" id="rail">
+    <div class="rail-head">TOC.SYSTEM</div>
+    <nav class="rail-nav" id="rail-nav"></nav>
+    <div class="rail-foot">
+      <a href="../index.html">◂ 返回首页</a>
+      <span class="rail-ver">VER 1.7.7</span>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <button class="menu-fab" id="menuBtn">▤ 目录</button>
+
+  <main id="main">
+    <article class="article narrow">
+      <div class="article-head">
+        <div class="crumbs"><a href="../index.html">HOME</a> / POSTS // 004</div>
+        <h1>信号站 1.7：把手感磨了一遍</h1>
+        <div class="article-meta">
+          <span class="date">2026-12-27</span>
+          <span class="tag">技术</span>
+          <span class="tag">搭建记录</span>
+          <span>阅读约 5 分钟</span>
+        </div>
+      </div>
+
+      <div class="article-body">
+        <p>这一版没有大改外观，全是手感：搜得到、找得回、手机上点得着、改起来不容易漏。下面按「你能摸到的」和「我改起来省事的」两部分说，全部已经上线，刷新页面就是新的。</p>
+
+        <div class="callout tip">
+          想直接看结果：首页把手往下一滑，或者手机上看看底部那条工具条；电脑上把导航往上滚一下，它会自己收起来。
+        </div>
+
+        <h2>搜得到：搜索从「标题」扩到「正文」</h2>
+        <p>以前搜索只翻标题、摘要、标签，明明记得某句话在《搭建记录》里，就是搜不出来。现在分两段给结果：先给标题/摘要命中的卡片，再给「正文里也提到了」——带上下文、关键词高亮，点一下直接跳到那句话所在的文章。</p>
+        <ul>
+          <li>标题摘要都没命中时，不会给你一句「没找到」就完事，而是给一排相关标签，点进去按主题翻。</li>
+          <li>地址里可以带词：<code>index.html?s=浏览器</code>，把这条链接发给自己，明天接着搜。</li>
+          <li>快捷键没变：<kbd>/</kbd> 或 <kbd>Ctrl</kbd>+<kbd>K</kbd> 呼出，<kbd>↑</kbd><kbd>↓</kbd> 选，<kbd>Enter</kbd> 打开，<kbd>Esc</kbd> 关。</li>
+        </ul>
+
+        <h2>找得回：书架、足迹、上次读到</h2>
+        <p>三件小事凑成一条「回来接着看」的路，全部只存在你这台浏览器里，不上传、不同步：</p>
+        <ol>
+          <li><strong>稍后读</strong>：首页卡片右上角的 <b>☆</b>，或文章里点「☆ 稍后读」，存进 <a href="../shelf.html">书架</a>。</li>
+          <li><strong>阅读足迹</strong>：往下滚就记进度，<a href="../history.html">足迹页</a>按最近读排好，带进度条，没读完的点一下接着读。</li>
+          <li><strong>上次读到</strong>：上次卡在 8%–92% 的那篇，会在首页直接顶出一条「接着读 ▸」。</li>
+        </ol>
+
+        <div class="callout info">
+          读完的定义是滚到 93% 以上，这时卡片角上会写「已读完」，首页也不再提示你接着读——省得反复骚扰。
+        </div>
+
+        <h2>点得着：手机上那条底部工具条</h2>
+        <p>窄屏时顶部导航收进抽屉，常用的四个动作跑到屏幕底部：首页 / 归档 / 搜索 / 书架，当前页会亮一条短线。工具条避开了 iPhone 底部的安全区，搜索浮层打开时会自动让位，打印时消失。</p>
+        <p>电脑上则反过来：往下读长文时导航自动收起，往上回滚 40 像素立刻回来。下拉菜单正在展开的时候不会被误收，避免手一抖菜单没了。</p>
+
+        <h2>写起来顺手：两种正文组件</h2>
+        <p>写文章时经常需要「提醒一句」和「两张图并排」，以前每次都要现搓样式，现在固定成两个类：</p>
+        <table>
+          <thead><tr><th>组件</th><th>怎么写</th><th>用在哪</th></tr></thead>
+          <tbody>
+            <tr><td>提示框</td><td><code>&lt;div class="callout tip"&gt;一句话&lt;/div&gt;</code></td><td>NOTE / TIP / WARN / QUOTE 四种色条</td></tr>
+            <tr><td>并排图</td><td><code>&lt;div class="figrow"&gt;</code> 里放两个 <code>figure</code></td><td>前后对比、两张截图对照</td></tr>
+          </tbody>
+        </table>
+        <p>你现在看到的这两个彩色框，就是 <code>callout</code>。</p>
+
+        <h2>改起来不漏：四个检查脚本</h2>
+        <p>站点是手写静态页，最容易犯的错是「新加一页，忘了抄公共外壳」，页面能开，但分享卡、主题切换、离线缓存全掉。现在有四道闸门，双击就能跑：</p>
+        <ul>
+          <li><b>检查站点.bat</b>：断链、首页卡片与文章对不对得上、有没有留 TODO。</li>
+          <li><b>检查外壳.bat</b>（这次新加）：17 个页面逐个核对 viewport、description、分享图、canonical、主题/导航脚本、RSS、skip-link。</li>
+          <li><b>冒烟测试.bat</b>：本地起服务，21 项页面与资源是否 200。</li>
+          <li><b>发布博客.bat</b>：先同步卡片与订阅、再跑上面两道检查，任一不过就中止，不会把半成品推上线。</li>
+        </ul>
+
+        <details>
+          <summary>点开看发布链路到底做了什么</summary>
+          <p>同步首页卡片 → 重建 feed.xml 与 sitemap.xml → 检查站点 → 检查外壳 → robocopy 打包到 <code>_site</code>（排除后台与脚本）→ git commit → git push → 等 40 秒去线上核验。失败会停在原地并提示原因，不会带着错推。</p>
+        </details>
+
+        <div class="callout warn">
+          推送依赖 GitHub 连通性。如果卡在 <code>Failed to connect to github.com:443</code>，先把 Watt Toolkit 的加速打开再重跑，别反复点。
+        </div>
+
+        <h2>下一步</h2>
+        <p>评论还没真正开通（giscus 需要去官网取四个参数填进配置），留言板后端也还在挑。这两件都得我拍板，先记着。其余继续按「每次只磨一个点」的节奏来，改了什么都在 <a href="../changelog.html">更新日志</a> 里留档。</p>
+
+        <p style="font-family: var(--mono); color: var(--teal); font-size: 14px;">&gt; TRANSMISSION END_</p>
+      </div>
+
+      <div class="article-nav">
+        <a href="../index.html">◂ 返回首页</a>
+        <a href="../changelog.html">更新日志 ▸</a>
+      </div>
+
+      <section class="comments-block">
+        <div class="sec-head">
+          <h2>评论</h2>
+          <span class="mono-tag">COMMENTS</span>
+          <span class="rule"></span>
+        </div>
+        <div data-signal-comments></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 信号站 SIGNAL.BASE</span>
+      <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site-config.js"></script>
+  <script src="../assets/js/site-nav.js"></script>
+  <script src="../assets/js/article.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/comments.js"></script>
+  <script src="../assets/js/bg-pokemon.js"></script>
+</body>
+</html>
