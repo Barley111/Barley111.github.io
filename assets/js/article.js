@@ -486,6 +486,32 @@
     setTimeout(function () { tip.classList.add("show"); }, 400);
   }
 
+  /* ---------- 10. 正文顶部折叠目录（窄屏没有左侧导览栏，目录就放进正文） ---------- */
+  function inlineToc() {
+    var hs = body.querySelectorAll("h2");
+    if (hs.length < 2) { return; }
+    if (body.querySelector(".art-toc")) { return; }
+
+    var box = el("details", "art-toc");
+    var sum = el("summary", null, "本页目录");
+    sum.appendChild(el("em", null, "TOC // " + hs.length + " 节"));
+    box.appendChild(sum);
+
+    var list = el("ol", "toc-list");
+    Array.prototype.forEach.call(hs, function (h, i) {
+      if (!h.id) { h.id = "post-toc-" + (i + 1); }
+      var li = el("li");
+      var a = el("a", null, h.textContent.replace(/#\s*$/, "").trim());
+      a.href = "#" + h.id;
+      a.addEventListener("click", function () { box.removeAttribute("open"); });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+
+    body.insertBefore(box, body.firstElementChild || null);
+  }
+
   buildPostNav();
   enhanceCode();
   enhanceImages();
@@ -495,5 +521,8 @@
   linkTags();
   comments();
   readMemory();
-  window.addEventListener("load", anchors);
+  window.addEventListener("load", function () {
+    inlineToc();
+    anchors();
+  });
 })();

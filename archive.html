@@ -81,9 +81,23 @@
     var listBox = document.getElementById("archList");
     var qBox = document.getElementById("archQuery");
     var items = [];   /* {href, date, title, tags[]} */
-    var active = "全部";
-    var page = 1;   /* 归档分页：当前页码 */
+    /* 支持深链：archive.html?tag=技术&q=关键字&page=2 */
+    var params = new URLSearchParams(location.search);
+    var active = params.get("tag") || "全部";
+    var page = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);   /* 归档分页：当前页码 */
+    if (qBox && params.get("q")) { qBox.value = params.get("q"); }
     if (qBox) { qBox.addEventListener("input", function () { page = 1; render(); }); }
+
+    /* 把当前筛选写回地址栏，方便复制分享 / 刷新还原 */
+    function syncUrl() {
+      if (!history.replaceState) { return; }
+      var u = new URL(location.href);
+      if (active && active !== "全部") { u.searchParams.set("tag", active); } else { u.searchParams.delete("tag"); }
+      var qv = (qBox && qBox.value ? qBox.value : "").trim();
+      if (qv) { u.searchParams.set("q", qv); } else { u.searchParams.delete("q"); }
+      if (page > 1) { u.searchParams.set("page", String(page)); } else { u.searchParams.delete("page"); }
+      history.replaceState(null, "", u.href);
+    }
 
     function el(tag, cls, text) {
       var e = document.createElement(tag);
@@ -153,6 +167,7 @@
       if (!shown.length) {
         listBox.appendChild(el("div", "sc-empty",
           q ? "> 没有匹配「" + qBox.value.trim() + "」的信号_" : (active === "全部" ? "> 暂无信号记录_" : "> 该标签下暂无信号_")));
+        syncUrl();
         return;
       }
 
@@ -207,6 +222,7 @@
         pager.appendChild(el("em", "arch-pg-info", start + 1 + "–" + Math.min(start + PAGE, shown.length) + " / " + shown.length));
         listBox.appendChild(pager);
       }
+      syncUrl();
     }
 
     fetch("index.html", { credentials: "same-origin" })

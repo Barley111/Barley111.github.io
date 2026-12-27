@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="离线模式 —— 网络断了，但已缓存的页面还能翻。">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0e13">
+  <title>离线模式 // OFFLINE · 信号站 SIGNAL.BASE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/theme.js"></script>
+  <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
+
+  <main id="main">
+    <section class="hero wrap" style="padding-bottom: 32px;">
+      <div class="hero-sys">OFFLINE MODE // NO NETWORK</div>
+      <div class="hero-title-block">
+        <h1>信号中断<span class="en">OFFLINE // CACHE ONLY</span></h1>
+      </div>
+      <p class="hero-desc">网断了，天线收不到新信号。不过你之前看过的页面还留在本机缓存里，这些还能翻。</p>
+
+      <div class="hud">
+        <a class="hud-chip" href="index.html"><span>HOME</span><b>首页</b></a>
+        <a class="hud-chip" href="archive.html"><span>ARCHIVE</span><b>全部归档</b></a>
+        <a class="hud-chip" href="stats.html"><span>STATS</span><b>数据看板</b></a>
+        <a class="hud-chip" href="tags.html"><span>TAGS</span><b>标签索引</b></a>
+        <a class="hud-chip" href="about.html"><span>ABOUT</span><b>关于</b></a>
+      </div>
+
+      <div class="sec-head" style="margin-top: 40px;">
+        <h2>还能翻的页面</h2>
+        <span class="mono-tag">CACHE.LIST</span>
+        <span class="rule"></span>
+      </div>
+      <div class="arch-list" id="cacheList">
+        <div class="sc-empty">&gt; 正在读取本机缓存索引……</div>
+      </div>
+
+      <p class="fb-note" style="margin-top: 22px;">
+        恢复网络后刷新本页即可回到正常模式。<br>
+        想彻底清掉离线缓存：浏览器设置里清除本站数据，或在控制台执行 <code>caches.keys().then(k =&gt; k.forEach(x =&gt; caches.delete(x)))</code>。
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 信号站 SIGNAL.BASE</span>
+      <span>OFFLINE FALLBACK · SERVICE WORKER</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/site-nav.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/seo.js" defer></script>
+  <script>
+  /* 列出本机缓存里能打开的页面，离线时给访客一条路 */
+  (function () {
+    var box = document.getElementById("cacheList");
+    if (!box || !window.caches) { if (box) { box.textContent = ""; box.appendChild(makeNote("> 这个浏览器不支持离线缓存_")); } return; }
+
+    var LABEL = {
+      "index.html": ["首页", "HOME"],
+      "archive.html": ["全部归档", "ARCHIVE"],
+      "tags.html": ["标签索引", "TAGS"],
+      "stats.html": ["数据看板", "STATS"],
+      "schedule.html": ["日程", "SCHEDULE"],
+      "life.html": ["生活区", "LIFE"],
+      "links.html": ["友情链接", "LINKS"],
+      "about.html": ["关于", "ABOUT"],
+      "feedback.html": ["留言板", "MAIL"],
+      "games.html": ["游戏档案", "GAMES"],
+      "404.html": ["404 页", "404"]
+    };
+
+    function makeNote(t) {
+      var d = document.createElement("div");
+      d.className = "sc-empty";
+      d.textContent = t;
+      return d;
+    }
+
+    var seen = {};
+    var rows = [];
+    var done = false;
+
+    /* 某些浏览器在断网/隐私模式下缓存接口会一直挂起，2 秒还没结果就先给提示 */
+    setTimeout(function () {
+      if (done) { return; }
+      done = true;
+      box.textContent = "";
+      box.appendChild(makeNote("> 缓存索引读取超时，直接点上面的按钮试试_"));
+    }, 2000);
+
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (k) {
+        return caches.open(k).then(function (c) { return c.keys(); });
+      })).then(function (lists) {
+        lists.forEach(function (reqs) {
+          reqs.forEach(function (r) {
+            var u = new URL(r.url);
+            if (u.origin !== location.origin) { return; }
+            var file = u.pathname.split("/").pop() || "index.html";
+            if (!/\.html$/.test(file)) { return; }
+            if (seen[file]) { return; }
+            seen[file] = 1;
+            rows.push(file);
+          });
+        });
+        box.textContent = "";
+        if (!rows.length) {
+          box.appendChild(makeNote("> 缓存是空的，联网刷新一次再来_"));
+          return;
+        }
+        done = true;
+        rows.sort();
+        rows.forEach(function (file) {
+          var lab = LABEL[file] || [file.replace(/\.html$/, ""), "PAGE"];
+          var a = document.createElement("a");
+          a.className = "arch-item";
+          a.href = file;
+          var en = document.createElement("span");
+          en.className = "arch-date";
+          en.textContent = lab[1];
+          var zh = document.createElement("b");
+          zh.className = "arch-title";
+          zh.textContent = lab[0];
+          a.appendChild(en);
+          a.appendChild(zh);
+          box.appendChild(a);
+        });
+      });
+    }).catch(function () {
+      box.textContent = "";
+      box.appendChild(makeNote("> 读取缓存失败，直接点上面按钮试试_"));
+    });
+  })();
+  </script>
+</body>
+</html>

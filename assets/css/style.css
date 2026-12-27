@@ -1919,3 +1919,19 @@ html[data-theme="moe"] .nav { border-bottom-color: #ffd3e4; }
 [data-theme="moe"] .ls-lab { color: #e0568b; }
 [data-theme="moe"] .ls-title { color: #463742; }
 @media (max-width: 640px) { .latest-signal { padding: 10px 12px; } .ls-title { font-size: 14px; } }
+
+
+/* ---------- 文章内联目录（窄屏用，宽屏用左侧导览栏） ---------- */
+.art-toc { display: none; }
+@media (max-width: 1079px) {
+  .art-toc { display: block; margin: 0 0 24px; padding: 12px 16px; border: 1px solid var(--line); background: rgba(57, 197, 187, 0.04); }
+  .art-toc > summary { display: flex; align-items: baseline; justify-content: flex-start; gap: 10px; cursor: pointer; font: 11px/1.6 var(--mono); letter-spacing: 0.16em; color: var(--teal); list-style: none; }
+  .art-toc > summary::-webkit-details-marker { display: none; }
+  .art-toc > summary::before { content: "▸ "; }
+  .art-toc[open] > summary::before { content: "▾ "; }
+  .art-toc > summary em { font-style: normal; color: var(--text-dim); letter-spacing: 0.1em; margin-left: auto; }
+  .art-toc .toc-list { margin: 10px 0 0; padding-left: 18px; }
+  .art-toc .toc-list li { margin: 6px 0; font-size: 14px; }
+  .art-toc .toc-list a { color: var(--text); text-decoration: none; }
+  .art-toc .toc-list a:hover { color: var(--teal); }
+}

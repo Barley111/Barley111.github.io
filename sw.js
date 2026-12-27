@@ -1,9 +1,10 @@
 /* 信号站 Service Worker —— 离线也能翻旧文章
    改完站点后想把缓存刷掉：把 VER 改一个版本号再发布即可 */
-var VER = "signal-1.6.5";
+var VER = "signal-1.6.6";
 var CORE = [
   "./",
   "index.html",
+  "offline.html",
   "404.html",
   "archive.html",
   "tags.html",
@@ -54,7 +55,7 @@ self.addEventListener("fetch", function (e) {
         return res;
       }).catch(function () {
         return caches.match(req).then(function (hit) {
-          return hit || caches.match("index.html") || caches.match("./");
+          return hit || caches.match("offline.html") || caches.match("index.html") || caches.match("./");
         });
       })
     );
