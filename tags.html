@@ -40,6 +40,10 @@
         </div>
       </div>
 
+      <div class="tg-search">
+        <input id="tagFilter" type="search" placeholder="过滤标签：输入 技术 / 日记 / 记录" autocomplete="off" aria-label="按关键词过滤标签" />
+        <button type="button" class="tg-clear" id="tagFilterClear" hidden>清空</button>
+      </div>
       <div class="tag-cloud" id="tagCloud"></div>
       <p class="tg-count" id="tagCount">正在接收标签数据…</p>
       <div class="arch-list" id="tagList"></div>
@@ -61,6 +65,36 @@
     var countEl = document.getElementById("tagCount");
     var items = [];
     var active = "全部";
+    var filterEl = document.getElementById("tagFilter");
+    var clearBtn = document.getElementById("tagFilterClear");
+
+    /* 支持 tags.html?q=技术 直接把关键词带进来 */
+    try {
+      var q0 = new URLSearchParams(location.search).get("q");
+      if (q0 && filterEl) { filterEl.value = q0; }
+    } catch (e) { }
+
+    if (filterEl) {
+      filterEl.addEventListener("input", function () { renderCloud(); renderCount(); });
+      filterEl.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { filterEl.value = ""; renderCloud(); renderCount(); }
+      });
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        if (filterEl) { filterEl.value = ""; filterEl.focus(); }
+        renderCloud(); renderCount();
+      });
+    }
+
+    function renderCount() {
+      var q = (filterEl && filterEl.value || "").trim();
+      if (!q) { return; }
+      var map = {}, n = 0;
+      items.forEach(function (it) { it.tags.forEach(function (t) { if (t.toLowerCase().indexOf(q.toLowerCase()) > -1) { map[t] = 1; } }); });
+      n = Object.keys(map).length;
+      countEl.textContent = "> 关键词「" + q + "」命中 " + n + " 个标签";
+    }
 
     function el(tag, cls, text) {
       var n = document.createElement(tag);
@@ -82,6 +116,8 @@
         it.tags.forEach(function (t) { map[t] = (map[t] || 0) + 1; });
       });
       var tags = Object.keys(map).sort(function (a, b) { return map[b] - map[a] || a.localeCompare(b, "zh"); });
+      var q = (filterEl && filterEl.value || "").trim().toLowerCase();
+      var hit = q ? tags.filter(function (t) { return t.toLowerCase().indexOf(q) > -1; }) : tags;
       cloud.innerHTML = "";
 
       var all = el("button", "tg-btn" + (active === "全部" ? " on" : ""));
@@ -92,7 +128,7 @@
       cloud.appendChild(all);
 
       /* 标签按文章数从多到少排，数量越多字越大（1 篇常规 / 2 篇放大 / 3 篇以上最显眼） */
-      tags.slice().sort(function (a, b) { return (map[b] - map[a]) || a.localeCompare(b); }).forEach(function (t) {
+      hit.slice().sort(function (a, b) { return (map[b] - map[a]) || a.localeCompare(b); }).forEach(function (t) {
         var lvl = map[t] >= 3 ? 3 : (map[t] === 2 ? 2 : 1);
         var b = el("button", "tg-btn tg-lv" + lvl + (active === t ? " on" : ""));
         b.type = "button";
@@ -101,6 +137,12 @@
         b.addEventListener("click", function () { pick(t); });
         cloud.appendChild(b);
       });
+
+      if (q && !hit.length) {
+        cloud.appendChild(el("span", "tg-none", "没有匹配「" + q + "」的标签"));
+      }
+      if (clearBtn) { clearBtn.hidden = !q; }
+      if (q) { countEl.textContent = "> 关键词「" + q + "」命中 " + hit.length + " 个标签"; }
     }
 
     function renderList() {

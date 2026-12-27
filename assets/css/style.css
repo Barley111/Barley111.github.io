@@ -2259,3 +2259,36 @@ a.sr-chip { text-decoration: none; }
 .gm-jump a:hover { color: var(--teal); border-color: var(--teal); background: rgba(57, 197, 187, .08); }
 [data-theme="moe"] .gm-jump a:hover { color: #e0518c; border-color: #ff6fa5; background: #fff2f8; }
 @media print { .gm-jump { display: none; } }
+
+/* ===== 标签页关键词过滤（v1.8.7） ===== */
+.tg-search { display: flex; gap: 8px; align-items: center; margin: 0 0 14px; }
+.tg-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .02);
+  color: var(--text);
+  font-size: 14px;
+}
+.tg-search input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(57, 197, 187, .12); }
+.tg-clear {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+.tg-clear:hover { color: var(--teal); border-color: var(--teal); }
+.tg-none { font-family: var(--mono); font-size: 12px; color: var(--text-dim); padding: 6px 2px; }
+[data-theme="moe"] .tg-search input { background: #fff; border-color: #f0c6da; }
+[data-theme="moe"] .tg-search input:focus { border-color: #ff6fa5; box-shadow: 0 0 0 3px rgba(255, 111, 165, .16); }
+[data-theme="moe"] .tg-clear:hover { color: #e0518c; border-color: #ff6fa5; }
+
+.tg-search input[type="search"]::-webkit-search-cancel-button,
+.tg-search input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
