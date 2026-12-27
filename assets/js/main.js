@@ -137,17 +137,22 @@
         return t.textContent.trim();
       }).filter(Boolean);
 
-      var lab = document.createElement("span");
-      lab.className = "ls-lab";
-      lab.textContent = "最新信号 LATEST";
+      var lab = document.createElement("div");
+      lab.className = "ls-head";
+      var labT = document.createElement("span");
+      labT.className = "ls-lab";
+      labT.textContent = "最新信号 LATEST";
+      lab.appendChild(labT);
+      if (fd) {
+        var meta = document.createElement("span");
+        meta.className = "ls-meta";
+        meta.textContent = fd + (tagNames.length ? " · " + tagNames.join(" / ") : "");
+        lab.appendChild(meta);
+      }
 
       var link = document.createElement("a");
       link.className = "ls-link";
       link.href = first.getAttribute("href") || "#posts";
-
-      var meta = document.createElement("span");
-      meta.className = "ls-meta";
-      meta.textContent = fd + (tagNames.length ? " · " + tagNames.join(" / ") : "");
 
       var title = document.createElement("b");
       title.className = "ls-title";
@@ -157,7 +162,6 @@
       go.className = "ls-go";
       go.textContent = "读这一篇 ▸";
 
-      link.appendChild(meta);
       link.appendChild(title);
       link.appendChild(go);
       boxLatest.appendChild(lab);

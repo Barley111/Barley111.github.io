@@ -1904,3 +1904,18 @@ html[data-theme="moe"] .nav { border-bottom-color: #ffd3e4; }
 .to-top::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: conic-gradient(var(--teal) calc(var(--p) * 1%), rgba(255, 255, 255, 0.08) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); opacity: 0.85; pointer-events: none; }
 .to-top:hover::after { opacity: 1; }
 [data-theme="moe"] .to-top::after { background: conic-gradient(#ff7eb0 calc(var(--p) * 1%), rgba(255, 126, 176, 0.14) 0); }
+
+/* ---------- 首页「最新信号」条（v1.6.2） ---------- */
+.latest-signal { display: block; margin: 20px 0 0; padding: 12px 16px; border: 1px solid var(--line); background: linear-gradient(90deg, rgba(57, 197, 187, 0.09), transparent 65%); clip-path: var(--clip-corner-sm); }
+.latest-signal[hidden] { display: none; }
+.ls-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.ls-lab { font: 10px/1 var(--mono); letter-spacing: 0.18em; color: var(--teal); white-space: nowrap; }
+.ls-meta { font: 10.5px/1 var(--mono); letter-spacing: 0.1em; color: var(--text-dim); }
+.ls-link { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; flex-wrap: wrap; text-decoration: none; color: inherit; }
+.ls-title { font-size: 15px; color: var(--text-bright); letter-spacing: 0.02em; flex: 1 1 auto; min-width: 0; }
+.ls-go { font: 10.5px/1 var(--mono); letter-spacing: 0.1em; color: var(--text-dim); font-style: normal; white-space: nowrap; }
+.ls-link:hover .ls-title, .ls-link:hover .ls-go { color: var(--teal); }
+[data-theme="moe"] .latest-signal { border-radius: 14px; clip-path: none; background: linear-gradient(90deg, rgba(255, 139, 187, 0.14), rgba(255, 255, 255, 0.7)); border-color: #ffd3e4; }
+[data-theme="moe"] .ls-lab { color: #e0568b; }
+[data-theme="moe"] .ls-title { color: #463742; }
+@media (max-width: 640px) { .latest-signal { padding: 10px 12px; } .ls-title { font-size: 14px; } }
