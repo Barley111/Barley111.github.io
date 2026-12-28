@@ -78,6 +78,55 @@
       </div>
     </section>
 
+    <!-- ===== v1.11 大站化：频道导航 + 焦点轮播 + 视频分区 ===== -->
+    <section class="section wrap feed-hero" id="feed">
+      <nav class="feed-channels" id="feedChannels" aria-label="频道导航">
+        <a href="#posts" class="on">首页</a>
+        <a href="#posts">文章</a>
+        <a href="#videos">视频</a>
+        <a href="gallery.html">影像</a>
+        <a href="life.html">生活</a>
+        <a href="games.html">游戏</a>
+        <a href="archive.html">归档</a>
+        <a href="tags.html">标签</a>
+        <a href="search.html">搜索</a>
+      </nav>
+
+      <div class="feed-top">
+        <!-- 焦点轮播：三张图轮着来，可点、可拖、可键盘 -->
+        <div class="spot" id="spot" tabindex="0" role="region" aria-roledescription="carousel" aria-label="焦点推荐">
+          <a class="spot-slide on" href="posts/site-1-8.html" aria-label="焦点：信号站 1.8">
+            <img src="assets/media/site/home.png" alt="信号站首页截图">
+            <span class="spot-cap"><b>信号站 1.8：把能想到的边角都补上</b><i>九个版本 · 搭建记录</i></span>
+          </a>
+          <a class="spot-slide" href="gallery.html" aria-label="焦点：影像墙">
+            <img src="assets/media/site/mobile.png" alt="影像墙与手机端">
+            <span class="spot-cap"><b>影像墙上线</b><i>截图 / 立绘 / 日常，一墙看完</i></span>
+          </a>
+          <a class="spot-slide" href="search.html" aria-label="焦点：站内搜索">
+            <img src="assets/media/site/sitemap.png" alt="站点总览截图">
+            <span class="spot-cap"><b>全站搜索，不引库</b><i>标题 + 摘要 + 正文，Ctrl+K 直达</i></span>
+          </a>
+          <div class="spot-dots" id="spotDots"></div>
+          <span class="spot-num" id="spotNum">1 / 3</span>
+        </div>
+
+        <!-- 右侧推荐位：像大站首页右栏，最新两条 + 一条功能入口 -->
+        <div class="feed-side" id="feedSide"></div>
+      </div>
+    </section>
+
+    <!-- ===== 视频分区：封面卡片，点进去再播，不在首页塞 iframe ===== -->
+    <section class="section wrap" id="videos">
+      <div class="sec-head">
+        <h2>视频</h2>
+        <span class="mono-tag">VIDEO.CHANNEL</span>
+        <span class="rule"></span>
+        <a class="sec-more" href="life.html">全部 ▸</a>
+      </div>
+      <div class="vc-grid" id="videoGrid"></div>
+    </section>
+
     <!-- ===== 文章列表 ===== -->
     <section class="section wrap" id="posts">
       <div class="sec-head">
@@ -322,6 +371,7 @@
     <div class="wrap footer-inner">
       <span>© 2026 信号站 SIGNAL.BASE</span>
       <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+      <nav class="foot-cols" aria-label="站点地图"><a href="index.html">首页</a><a href="archive.html">文章</a><a href="search.html">搜索</a><a href="gallery.html">影像</a><a href="life.html">生活</a><a href="games.html">游戏</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a><a href="feed.xml">RSS</a><a href="map.html">站点总览</a></nav>
     </div>
   </footer>
 
@@ -330,6 +380,7 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/bg-pokemon.js"></script>
 <script src="assets/js/seo.js" defer></script>
-<script src="assets/js/eco.js" defer></script>
+<script src="assets/js/home.js" defer></script>
+  <script src="assets/js/eco.js" defer></script>
 </body>
 </html>

@@ -361,7 +361,7 @@
     box.appendChild(list);
 
     var foot = el("div", "search-foot");
-    foot.appendChild(el("span", null, "↑↓ 选择 · Enter 打开 · Esc 关闭 · 按 / 或 Ctrl+K 呼出"));
+    foot.appendChild(el("span", null, "↑↓ 选择 · Enter 打开 · 没选中就跳完整搜索页 · Esc 关闭"));
     foot.appendChild(el("span", null, "索引自动读取首页文章"));
     box.appendChild(foot);
 
@@ -380,6 +380,11 @@
       else if (e.key === "Enter") {
         var cur = list.querySelector(".sr-item.sel") || items[0];
         if (cur) { saveRecent(input.value); location.href = cur.getAttribute("href"); }
+        else if (input.value.trim()) {
+          /* 没有选中项时，带着关键词去完整结果页（v1.11，大站式搜索入口） */
+          saveRecent(input.value);
+          location.href = BASE + "search.html?q=" + encodeURIComponent(input.value.trim());
+        }
       }
     });
 
@@ -527,6 +532,9 @@
         hint.appendChild(b);
       });
       searchList.appendChild(hint);
+      var allEntry = el("a", "sr-all", "打开完整搜索页（支持标签筛选与分享）▸");
+      allEntry.href = BASE + "search.html";
+      searchList.appendChild(allEntry);
       loadPosts().catch(function () { });
       return;
     }
@@ -621,6 +629,9 @@
           });
         }).catch(function () { });
       }
+      var more = el("a", "sr-all", "在完整搜索页查看「" + q + "」的全部结果 ▸");
+      more.href = BASE + "search.html?q=" + encodeURIComponent(q);
+      searchList.appendChild(more);
     }).catch(function () {
       searchList.innerHTML = "";
       searchList.appendChild(el("div", "sr-empty", "索引读取失败：用 file:// 直接打开时浏览器会拦截读取，请用「启动博客.bat」启动本地服务器后再搜索。"));

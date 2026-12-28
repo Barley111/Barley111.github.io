@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="信号站站内搜索 —— 标题、摘要、标签和正文全文一次搜遍，支持标签筛选与结果分享。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="信号站 SIGNAL.BASE">
+  <meta property="og:title" content="站内搜索 // SEARCH · 信号站 SIGNAL.BASE">
+  <meta property="og:description" content="标题、摘要、标签和正文全文一次搜遍，支持标签筛选与结果分享。">
+  <meta property="og:url" content="https://barley111.github.io/search.html">
+  <link rel="canonical" href="https://barley111.github.io/search.html">
+  <meta property="og:image" content="https://barley111.github.io/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0e13">
+  <title>站内搜索 // SEARCH · 信号站 SIGNAL.BASE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/theme.js"></script>
+  <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
+
+  <main id="main">
+    <section class="article narrow">
+      <div class="article-head">
+        <div class="crumbs"><a href="index.html">HOME</a> / SEARCH // 站内搜索</div>
+        <h1>站内搜索</h1>
+        <div class="article-meta">
+          <span>SEARCH.FULLTEXT</span>
+          <span class="date">标题 / 摘要 / 标签 / 正文</span>
+        </div>
+      </div>
+
+      <!-- 搜索大框：和 Ctrl+K 那套用同一份 posts.json 数据 -->
+      <form class="sch-form" id="schForm" role="search">
+        <input id="schInput" type="search" placeholder="搜标题、标签、正文……比如「搜索」「克苏鲁」「搭建」" autocomplete="off" aria-label="站内搜索关键词">
+        <button type="submit" class="sch-go">搜索</button>
+      </form>
+
+      <div class="sch-chips" id="schTags" role="group" aria-label="按标签筛选"></div>
+      <div class="sch-status" id="schStatus" role="status">正在准备索引…</div>
+
+      <div class="sch-results" id="schResults"></div>
+
+      <div class="sch-foot">
+        <span>搜索历史只存本机</span>
+        <button type="button" class="sch-copy" id="schCopy">复制本页链接</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 信号站 SIGNAL.BASE</span>
+      <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+      <nav class="foot-cols" aria-label="站点地图"><a href="index.html">首页</a><a href="archive.html">文章</a><a href="search.html">搜索</a><a href="gallery.html">影像</a><a href="life.html">生活</a><a href="games.html">游戏</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a><a href="feed.xml">RSS</a><a href="map.html">站点总览</a></nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/site-nav.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bg-pokemon.js"></script>
+  <script src="assets/js/eco.js" defer></script>
+  <script src="assets/js/seo.js" defer></script>
+  <script>
+  (function () {
+    "use strict";
+    var form = document.getElementById("schForm");
+    var input = document.getElementById("schInput");
+    var tagBox = document.getElementById("schTags");
+    var status = document.getElementById("schStatus");
+    var box = document.getElementById("schResults");
+    var copyBtn = document.getElementById("schCopy");
+    var items = [], full = {}, activeTag = "全部", seq = 0, q = "";
+
+    function el(t, c, s) {
+      var n = document.createElement(t);
+      if (c) { n.className = c; }
+      if (s != null) { n.textContent = s; }
+      return n;
+    }
+    function esc(s) { return String(s || "").toLowerCase(); }
+
+    function params() {
+      try { return new URLSearchParams(location.search); } catch (e) { return null; }
+    }
+    function syncUrl() {
+      var sp = [];
+      if (q) { sp.push("q=" + encodeURIComponent(q)); }
+      if (activeTag !== "全部") { sp.push("tag=" + encodeURIComponent(activeTag)); }
+      var url = location.pathname + (sp.length ? "?" + sp.join("&") : "");
+      try { history.replaceState(null, "", url); } catch (e) { }
+    }
+    function saveRecent() {
+      if (!q) { return; }
+      try {
+        var arr = JSON.parse(localStorage.getItem("signal-search-recent") || "[]");
+        arr = arr.filter(function (x) { return x !== q; });
+        arr.unshift(q);
+        localStorage.setItem("signal-search-recent", JSON.stringify(arr.slice(0, 4)));
+      } catch (e) { }
+    }
+
+    function mark(text, word) {
+      var frag = document.createDocumentFragment();
+      text = String(text || "");
+      if (!word) { frag.appendChild(document.createTextNode(text)); return frag; }
+      var lower = text.toLowerCase(), i = 0, guard = 0;
+      while (guard++ < 50) {
+        var k = lower.indexOf(word, i);
+        if (k === -1) { frag.appendChild(document.createTextNode(text.slice(i))); break; }
+        if (k > i) { frag.appendChild(document.createTextNode(text.slice(i, k))); }
+        var m = el("mark", "sr-mark");
+        m.textContent = text.substr(k, word.length);
+        frag.appendChild(m);
+        i = k + word.length;
+      }
+      return frag;
+    }
+
+    function metaHit(it) {
+      var word = esc(q);
+      if (!word) { return true; }
+      return esc(it.title + " " + it.desc + " " + it.tags.join(" ") + " " + it.date).indexOf(word) > -1;
+    }
+    function tagHit(it) { return activeTag === "全部" || it.tags.indexOf(activeTag) > -1; }
+
+    function renderTags() {
+      var seen = [], counts = {};
+      items.forEach(function (it) {
+        it.tags.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; if (seen.indexOf(t) === -1) { seen.push(t); } });
+      });
+      tagBox.innerHTML = "";
+      var all = el("button", "sch-chip" + (activeTag === "全部" ? " on" : ""), "全部");
+      all.type = "button";
+      all.addEventListener("click", function () { activeTag = "全部"; syncUrl(); renderTags(); render(); });
+      tagBox.appendChild(all);
+      seen.forEach(function (t) {
+        var b = el("button", "sch-chip" + (activeTag === t ? " on" : ""), t + " " + counts[t]);
+        b.type = "button";
+        b.addEventListener("click", function () { activeTag = t; syncUrl(); renderTags(); render(); });
+        tagBox.appendChild(b);
+      });
+    }
+
+    function card(it, ctx) {
+      var a = el("a", "post-card sch-card");
+      a.href = it.href;
+      var meta = el("div", "post-meta");
+      meta.appendChild(el("span", "date", it.date));
+      it.tags.forEach(function (t) { meta.appendChild(el("span", "tag", t)); });
+      a.appendChild(meta);
+      var h = document.createElement("h3");
+      h.appendChild(mark(it.title, esc(q)));
+      a.appendChild(h);
+      var p = document.createElement("p");
+      p.appendChild(mark(ctx || it.desc, esc(q)));
+      a.appendChild(p);
+      a.appendChild(el("span", "go", "READ ▸"));
+      return a;
+    }
+
+    function render() {
+      seq += 1;
+      var my = seq;
+      var word = esc(q);
+      box.innerHTML = "";
+      var hits = items.filter(function (it) { return tagHit(it) && metaHit(it); });
+
+      if (!word && activeTag === "全部") {
+        status.textContent = "> 输入关键词开始搜；也可以直接点上面的标签逛。当前共 " + items.length + " 篇。";
+        hits = items.slice();
+      } else {
+        status.textContent = "> 「" + (q || "全部") + "」" + (activeTag === "全部" ? "" : " · 标签 " + activeTag) + " 命中 " + hits.length + " 篇（标题/摘要/标签）";
+      }
+      hits.forEach(function (it) { box.appendChild(card(it)); });
+
+      if (word.length >= 2) {
+        var pending = el("div", "sr-loading", "再翻一遍正文……");
+        box.appendChild(pending);
+        Promise.all(items.filter(tagHit).map(function (it) {
+          if (full[it.href] != null) { return Promise.resolve(full[it.href]); }
+          return fetch(it.href, { cache: "no-cache" })
+            .then(function (r) { return r.ok ? r.text() : ""; })
+            .then(function (t) {
+              var d = new DOMParser().parseFromString(t, "text/html");
+              var b = d.querySelector(".article-body");
+              var txt = b ? b.textContent.replace(/\s+/g, " ").trim() : "";
+              full[it.href] = txt;
+              return txt;
+            })
+            .catch(function () { full[it.href] = ""; return ""; });
+        })).then(function (texts) {
+          if (my !== seq) { return; }
+          if (pending.parentNode) { pending.remove(); }
+          var extra = 0;
+          items.filter(tagHit).forEach(function (it, i) {
+            var txt = texts[i];
+            if (!txt || hits.indexOf(it) > -1) { return; }
+            var at = txt.toLowerCase().indexOf(word);
+            if (at < 0) { return; }
+            extra += 1;
+            box.appendChild(card(it, "…" + txt.slice(Math.max(0, at - 40), at + word.length + 90) + "…"));
+          });
+          var total = hits.length + extra;
+          status.textContent = "> 「" + q + "」共命中 " + total + " 篇" + (extra ? "（含正文命中 " + extra + " 篇）" : "");
+          if (!total) {
+            box.appendChild(el("div", "sr-empty", "没有找到「" + q + "」。换个短一点的词，或者去掉标签筛选再试一次。"));
+          }
+        });
+      } else if (!hits.length) {
+        box.appendChild(el("div", "sr-empty", "这个标签下还没有内容。"));
+      }
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      q = input.value.trim();
+      saveRecent();
+      syncUrl();
+      render();
+    });
+    copyBtn.addEventListener("click", function () {
+      var url = location.href;
+      function done() { copyBtn.textContent = "已复制 ✓"; setTimeout(function () { copyBtn.textContent = "复制本页链接"; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () { });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { }
+        ta.remove();
+      }
+    });
+
+    fetch("assets/posts.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+      .then(function (data) {
+        items = (data.items || []).slice();
+        var p = params();
+        if (p) {
+          q = (p.get("q") || p.get("s") || "").trim();
+          var t = p.get("tag");
+          if (t) { activeTag = t; }
+        }
+        input.value = q;
+        renderTags();
+        render();
+      })
+      .catch(function () {
+        status.textContent = "> 索引读取失败：请用本地服务器或线上地址打开（不要 file:// 双击）。";
+        box.appendChild(el("div", "sr-empty", "找不到 assets/posts.json？在电脑上双击「同步数据.bat」再刷新。"));
+      });
+  })();
+  </script>
+</body>
+</html>

@@ -44,6 +44,20 @@
       <div class="log-list" id="logList">
 
         <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.11.0</span><span class="log-date">2026-12-28</span><span class="log-tag">大改版</span></div>
+          <h2>按大站的做法重排首页，并补上独立搜索页</h2>
+          <ul>
+            <li>首页新增<b>频道导航条</b>：首页 / 文章 / 视频 / 影像 / 生活 / 游戏 / 归档 / 标签 / 搜索，手机上横向滑。</li>
+            <li>新增<b>焦点轮播</b>：三张推荐自动切（5.5 秒），可点圆点、← → 键、触屏左右划，悬停暂停，系统减少动效时不自动播。</li>
+            <li>右侧<b>推荐位</b>：最新两篇 + 全站搜索入口；数据来自 <code>assets/posts.json</code>，双击「同步数据.bat」刷新。</li>
+            <li>新增<b>视频分区</b>：生活区里填了 BV 号的动态自动变成封面卡片，点进去再播，首页不塞 iframe。</li>
+            <li>新增 <b>search.html</b> 独立搜索页：大搜索框 + 标签筛选 + 正文全文命中 + 「复制本页链接」，支持 <code>?q=关键词&amp;tag=标签</code> 分享。</li>
+            <li>Ctrl+K 搜索层：没选中结果时回车直接跳完整搜索页，结果底部也有「看全部结果」。</li>
+            <li>全站页脚加一排<b>站点地图链接</b>（首页 / 文章 / 搜索 / 影像 / 生活 / 游戏 / 关于 / 日志 / RSS / 总览），找不到的页面不再靠猜。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
           <div class="log-head"><span class="log-ver">v1.10.0</span><span class="log-date">2026-12-28</span><span class="log-tag">页面</span></div>
           <h2>影像墙上线 + 无障碍 / 省电一整套</h2>
           <ul>
@@ -397,6 +411,7 @@
     <div class="wrap footer-inner">
       <span>© 2026 信号站 SIGNAL.BASE</span>
       <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+      <nav class="foot-cols" aria-label="站点地图"><a href="index.html">首页</a><a href="archive.html">文章</a><a href="search.html">搜索</a><a href="gallery.html">影像</a><a href="life.html">生活</a><a href="games.html">游戏</a><a href="about.html">关于</a><a href="changelog.html">更新日志</a><a href="feed.xml">RSS</a><a href="map.html">站点总览</a></nav>
     </div>
   </footer>
 
