@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 由 tools/build_feed.py 自动生成，别手改 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://barley111.github.io/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://barley111.github.io/archive.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://barley111.github.io/tags.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://barley111.github.io/stats.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://barley111.github.io/shelf.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://barley111.github.io/history.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://barley111.github.io/changelog.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://barley111.github.io/map.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://barley111.github.io/life.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://barley111.github.io/games.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://barley111.github.io/schedule.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://barley111.github.io/about.html</loc><lastmod>2026-12-27</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://barley111.github.io/feedback.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://barley111.github.io/links.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://barley111.github.io/countdown/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
+  <url><loc>https://barley111.github.io/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://barley111.github.io/archive.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://barley111.github.io/tags.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://barley111.github.io/stats.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://barley111.github.io/shelf.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://barley111.github.io/history.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://barley111.github.io/changelog.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://barley111.github.io/map.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://barley111.github.io/gallery.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://barley111.github.io/life.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://barley111.github.io/games.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://barley111.github.io/schedule.html</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://barley111.github.io/about.html</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://barley111.github.io/feedback.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://barley111.github.io/links.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://barley111.github.io/countdown/</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
   <url><loc>https://barley111.github.io/posts/site-1-8.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://barley111.github.io/posts/site-1-7.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://barley111.github.io/posts/search-without-library.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>

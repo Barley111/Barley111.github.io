@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="信号站的影像墙 —— 站点截图、立绘与日常照片，按分类筛，点开能放大。图放 assets/media 后双击「同步影像.bat」就会出现在这里。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="信号站 SIGNAL.BASE">
+  <meta property="og:title" content="影像墙 // GALLERY · 信号站 SIGNAL.BASE">
+  <meta property="og:description" content="站点截图、立绘与日常照片，按分类筛，点开能放大。">
+  <meta property="og:url" content="https://barley111.github.io/gallery.html">
+  <link rel="canonical" href="https://barley111.github.io/gallery.html">
+  <meta property="og:image" content="https://barley111.github.io/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0e13">
+  <title>影像墙 // GALLERY · 信号站 SIGNAL.BASE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e13'/%3E%3Cpath d='M16 5 L27 25 L5 25 Z' fill='none' stroke='%2339c5bb' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='2.5' fill='%2339c5bb'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/theme.js"></script>
+  <script>document.documentElement.dataset.theme = window.SITE_THEME || "terminal";</script>
+  <link rel="alternate" type="application/rss+xml" title="信号站 RSS" href="feed.xml">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav"><div class="wrap nav-inner" id="siteNav"></div></header>
+
+  <main id="main">
+    <section class="article narrow">
+      <div class="article-head">
+        <div class="crumbs"><a href="index.html">HOME</a> / GALLERY // 影像墙</div>
+        <h1>影像墙</h1>
+        <div class="article-meta">
+          <span>GALLERY.STILL</span>
+          <span class="date">截图 / 立绘 / 日常照片</span>
+        </div>
+      </div>
+
+      <p class="fb-note reveal">这里的图全部来自本机的 <code>assets/media</code>：新图丢进去，双击 <b>同步影像.bat</b> 生成清单，再发布一次就出现在墙上。点任意一张能放大、左右翻、Esc 关掉。</p>
+
+      <div class="gal-bar">
+        <div class="gal-chips" id="galChips" role="group" aria-label="按分类筛选"></div>
+        <span class="gal-count" id="galCount">正在扫描影像…</span>
+      </div>
+
+      <div class="gal-grid" id="galGrid"></div>
+
+      <p class="gal-tip">想把新图加进来：把文件放进 <code>assets/media/</code>（可以分子文件夹）→ 双击 <b>同步影像.bat</b> → 双击 <b>发布博客.bat</b>。想给图配标题和分类，编辑 <code>assets/media/photos.json</code>。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 信号站 SIGNAL.BASE</span>
+      <span>POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/site-nav.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bg-pokemon.js"></script>
+  <script src="assets/js/seo.js" defer></script>
+  <script>
+  (function () {
+    var grid = document.getElementById("galGrid");
+    var chips = document.getElementById("galChips");
+    var countEl = document.getElementById("galCount");
+    var items = [];
+    var active = "全部";
+    var box = null, big = null, cap = null, cur = 0, zoomed = false;
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) { n.className = cls; }
+      if (text != null) { n.textContent = text; }
+      return n;
+    }
+
+    function tagsOf() {
+      var seen = {}, list = [];
+      items.forEach(function (it) {
+        if (!seen[it.tag]) { seen[it.tag] = 1; list.push(it.tag); }
+      });
+      return list;
+    }
+
+    function renderChips() {
+      chips.innerHTML = "";
+      var all = el("button", "gal-chip" + (active === "全部" ? " on" : ""), "全部 " + items.length);
+      all.type = "button";
+      all.addEventListener("click", function () { pick("全部"); });
+      chips.appendChild(all);
+      tagsOf().forEach(function (t) {
+        var n = items.filter(function (i) { return i.tag === t; }).length;
+        var b = el("button", "gal-chip" + (active === t ? " on" : ""), t + " " + n);
+        b.type = "button";
+        b.addEventListener("click", function () { pick(t); });
+        chips.appendChild(b);
+      });
+    }
+
+    function pick(t) {
+      active = t;
+      try { history.replaceState(null, "", t === "全部" ? location.pathname : "?tag=" + encodeURIComponent(t)); } catch (e) { }
+      renderChips();
+      renderGrid();
+    }
+
+    function visible() {
+      return items.filter(function (it) { return active === "全部" || it.tag === active; });
+    }
+
+    function renderGrid() {
+      var list = visible();
+      grid.innerHTML = "";
+      countEl.textContent = "> 共 " + list.length + " 张" + (active === "全部" ? "" : "（" + active + "）");
+      if (!list.length) {
+        grid.appendChild(el("div", "gal-empty", "> 这一类还没有图。把图放进 assets/media，双击「同步影像.bat」试试_"));
+        return;
+      }
+      list.forEach(function (it, i) {
+        var fig = el("button", "gal-item");
+        fig.type = "button";
+        fig.title = it.title;
+        var img = document.createElement("img");
+        img.src = it.src;
+        img.alt = it.title;
+        img.loading = "lazy";
+        img.decoding = "async";
+        fig.appendChild(img);
+        var meta = el("span", "gal-meta");
+        meta.appendChild(el("b", null, it.title));
+        meta.appendChild(el("i", null, it.tag));
+        fig.appendChild(meta);
+        fig.addEventListener("click", function () { open(it, list); });
+        grid.appendChild(fig);
+      });
+    }
+
+    /* ---------- 灯箱：复用文章页那套 .lightbox 样式 ---------- */
+    function buildBox(list) {
+      box = el("div", "lightbox");
+      big = document.createElement("img");
+      big.className = "lb-img";
+      cap = el("span", "lb-cap");
+      box.appendChild(big);
+      box.appendChild(cap);
+      box.appendChild(el("span", "lb-hint", "← → 切换 · 点图放大 · Esc 关闭"));
+      box.addEventListener("click", function (e) { if (e.target === box) { close(); } });
+      big.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var r = big.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width) * 100;
+        var y = ((e.clientY - r.top) / r.height) * 100;
+        zoomed = !zoomed;
+        big.style.transformOrigin = x + "% " + y + "%";
+        big.style.transform = zoomed ? "scale(2)" : "";
+      });
+      document.body.appendChild(box);
+      document.addEventListener("keydown", function (e) {
+        if (!box || box.hidden) { return; }
+        if (e.key === "Escape") { close(); }
+        else if (e.key === "ArrowRight") { step(1, list); }
+        else if (e.key === "ArrowLeft") { step(-1, list); }
+      });
+    }
+
+    var currentList = [];
+
+    function step(d, list) {
+      currentList = list || currentList;
+      cur = (cur + d + currentList.length) % currentList.length;
+      paint();
+    }
+
+    function paint() {
+      var it = currentList[cur];
+      big.src = it.src;
+      big.alt = it.title;
+      big.style.transform = "";
+      zoomed = false;
+      cap.textContent = it.title + "  ·  " + it.tag + "  ·  " + (cur + 1) + " / " + currentList.length;
+    }
+
+    function close() {
+      if (!box) { return; }
+      box.classList.remove("show");
+      setTimeout(function () { if (box && !box.classList.contains("show")) { box.hidden = true; } }, 260);
+    }
+
+    function open(it, list) {
+      currentList = list;
+      cur = list.indexOf(it);
+      if (cur < 0) { cur = 0; }
+      if (!box) { buildBox(list); }
+      paint();
+      box.hidden = false;
+      requestAnimationFrame(function () { box.classList.add("show"); });
+    }
+
+    fetch("assets/media/manifest.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) { throw new Error("http " + r.status); } return r.json(); })
+      .then(function (data) {
+        items = (data.items || []).slice();
+        try {
+          var t = new URLSearchParams(location.search).get("tag");
+          if (t) { active = t; }
+        } catch (e) { }
+        renderChips();
+        renderGrid();
+      })
+      .catch(function () {
+        countEl.textContent = "> 影像清单还没生成";
+        grid.innerHTML = "";
+        grid.appendChild(el("div", "gal-empty", "> 找不到 assets/media/manifest.json。先在电脑上双击「同步影像.bat」，再刷新这一页_"));
+      });
+  })();
+  </script>
+<script src="assets/js/eco.js" defer></script>
+</body>
+</html>

@@ -2299,3 +2299,138 @@ a.sr-chip { text-decoration: none; }
 .map-keys li b { color: var(--text); }
 .map-keys kbd { font-size: 12px; }
 #mapNav .hud, #mapPosts { margin-top: 10px; }
+
+/* ============================================================
+   v1.10 · 影像墙 gallery.html + 无障碍 / 省电
+   ============================================================ */
+
+/* ---------- 影像墙筛选条 ---------- */
+.gal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 14px;
+}
+.gal-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.gal-chip {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color .16s, border-color .16s, background .16s;
+}
+.gal-chip:hover { color: var(--teal); border-color: var(--teal); }
+.gal-chip.on { color: #04110f; background: var(--teal); border-color: var(--teal); font-weight: 600; }
+.gal-count { font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+
+/* ---------- 网格（CSS 多列瀑布，窄屏自动减列） ---------- */
+.gal-grid { columns: 3 210px; column-gap: 12px; margin-top: 4px; }
+.gal-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .02);
+  break-inside: avoid;
+  cursor: zoom-in;
+  position: relative;
+  text-align: left;
+}
+.gal-item img { display: block; width: 100%; height: auto; }
+.gal-item:hover { border-color: var(--teal); }
+.gal-meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 26px 10px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: linear-gradient(to top, rgba(6, 9, 12, .86), rgba(6, 9, 12, 0));
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.gal-item:hover .gal-meta,
+.gal-item:focus-visible .gal-meta { opacity: 1; }
+.gal-meta b { font-size: 12.5px; color: #fff; font-weight: 600; line-height: 1.4; }
+.gal-meta i { font-style: normal; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; color: #8ee9e1; }
+.gal-empty { font-family: var(--mono); font-size: 12.5px; color: var(--text-dim); padding: 18px 2px; line-height: 1.8; }
+.gal-tip { margin-top: 18px; font-size: 13px; color: var(--text-dim); line-height: 1.9; }
+.gal-tip code { font-size: 12px; }
+
+@media (hover: none) {
+  .gal-meta { opacity: 1; }
+}
+[data-theme="moe"] .gal-chip { border-color: #f0c6da; color: #8b6271; }
+[data-theme="moe"] .gal-chip:hover { color: #e0518c; border-color: #ff6fa5; }
+[data-theme="moe"] .gal-chip.on { background: #ff6fa5; border-color: #ff6fa5; color: #fff; }
+[data-theme="moe"] .gal-item { border-color: #f3d3e1; background: #fff; }
+[data-theme="moe"] .gal-item:hover { border-color: #ff6fa5; }
+
+/* ---------- 无障碍：统一的键盘焦点环 ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+[data-theme="moe"] a:focus-visible,
+[data-theme="moe"] button:focus-visible,
+[data-theme="moe"] input:focus-visible,
+[data-theme="moe"] summary:focus-visible,
+[data-theme="moe"] [tabindex]:focus-visible {
+  outline-color: #ff6fa5;
+}
+
+/* ---------- 省电 / 减少动效：系统设置与手动 eco 都生效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  #pk-bg, #pk-girl { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+html.eco #pk-bg,
+html.eco #pk-girl { display: none !important; }
+html.eco .reveal { opacity: 1 !important; transform: none !important; }
+html.eco .typer::after { animation: none !important; }
+html.asleep .typer::after { animation-play-state: paused; }
+
+/* 标签页切到后台时，把纯装饰动画停住，回来再继续 */
+html.asleep .grid-bg,
+html.asleep #pk-bg,
+html.asleep #pk-girl { animation-play-state: paused !important; }
+
+/* ---------- 高对比偏好：弱化灰字、加粗边框 ---------- */
+@media (prefers-contrast: more) {
+  :root { --text-dim: #cbd7de; }
+  .post-card, .arch-item, .hud-chip, .gal-item { border-color: #3f5461 !important; }
+}
+
+/* ---------- 打印：影像墙不打图，只留标题 ---------- */
+@media print {
+  .gal-bar, .gal-tip { display: none; }
+  .gal-grid { columns: auto; }
+  .gal-item { border: 0; }
+  .gal-item img { display: none; }
+  .gal-meta { position: static; opacity: 1; background: none; padding: 4px 0; }
+  .gal-meta b { color: #000; }
+}

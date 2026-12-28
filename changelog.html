@@ -44,6 +44,20 @@
       <div class="log-list" id="logList">
 
         <article class="log-item">
+          <div class="log-head"><span class="log-ver">v1.10.0</span><span class="log-date">2026-12-28</span><span class="log-tag">页面</span></div>
+          <h2>影像墙上线 + 无障碍 / 省电一整套</h2>
+          <ul>
+            <li>新增 <b>gallery.html</b> 影像墙：瀑布流 + 分类胶囊 + 灯箱（← → 翻、点图放大、Esc 关）。图片清单由 <b>同步影像.bat</b> 扫 <code>assets/media</code> 生成，往文件夹丢图就能上墙。</li>
+            <li>想给图配标题和分类，编辑 <code>assets/media/photos.json</code>，键名是相对 media 的路径。</li>
+            <li>全站统一 <b>键盘焦点环</b>（<code>:focus-visible</code>），Tab 走到哪儿一眼看得见。</li>
+            <li>尊重系统<b>减少动效</b>：开了就关背景粒子与渐显；也可在地址后加 <code>?eco=1</code> 手动省电。</li>
+            <li>标签页切到后台时装饰动画自动暂停（<code>html.asleep</code>），回来接着跑。</li>
+            <li>图片补上懒加载（<code>eco.js</code> 兜底），首屏更省流量。</li>
+            <li>支持系统<b>高对比</b>偏好：灰字提亮、卡片描边加深。</li>
+          </ul>
+        </article>
+
+        <article class="log-item">
           <div class="log-head"><span class="log-ver">v1.9.2</span><span class="log-date">2026-12-27</span><span class="log-tag">打磨</span></div>
           <h2>游戏页跳转胶囊在动态背景上也看得清了</h2>
           <ul>
@@ -391,5 +405,6 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/bg-pokemon.js"></script>
   <script src="assets/js/seo.js" defer></script>
+<script src="assets/js/eco.js" defer></script>
 </body>
 </html>

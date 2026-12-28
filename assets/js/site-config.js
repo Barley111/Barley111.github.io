@@ -11,7 +11,7 @@ window.SITE = {
   en: "SIGNAL.BASE",
   mark: "▲",
   tagline: "一个接收并转播「热爱」的中继站",
-  version: "1.9.2",
+  version: "1.10.0",
   github: "https://github.com/Barley111",
   footer: "POWERED BY HTML/CSS · DEPLOYING TO GITHUB PAGES",
 
@@ -30,7 +30,8 @@ window.SITE = {
         { label: "更新日志", en: "CHANGELOG", href: "changelog.html", desc: "站点每次改了什么" },
         { label: "项目展示", en: "PROJECTS", href: "index.html#projects", desc: "正在折腾的东西" },
         { label: "信号歌单", en: "PLAYLIST", href: "index.html#music", desc: "近期循环的曲子" },
-        { label: "站点总览", en: "SITEMAP", href: "map.html", desc: "全部入口一页看完，含快捷键与维护清单" }
+        { label: "站点总览", en: "SITEMAP", href: "map.html", desc: "全部入口一页看完，含快捷键与维护清单" },
+        { label: "影像墙", en: "GALLERY", href: "gallery.html", desc: "站点截图、立绘与日常照片，按分类筛" }
       ]
     },
     {
